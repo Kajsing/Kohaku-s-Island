@@ -1,0 +1,63 @@
+RÆVEØEN   ·   KOHAKU & KANI                         DEMO 0.5
+
+Øen husker
+
+Åbn Raeveoen.html i Edge eller Chrome. Lad musen ligge et øjeblik,
+så forsvinder knapperne. Første besøg begynder med nr. 36, hvor
+Kohaku læser, og Kani bygger sit helt eget sandslot.
+
+Se historien til ende. Gå med dem videre og kig tilbage på stranden.
+En anden dag kan en kokosnød være begyndt at spire. Kom gerne igen.
+
+
+På opdagelse
+
+    H             Øens minder, tidevand og fire besøg fra hav og himmel
+    G             Galleri med 39 historier og filter til de fire nye
+    N             Start med nr. 36, En bog og et sandslot
+    1             Tilbage til nr. 1, Frokost på afveje
+    ←  →          Skift historie
+    Mellemrum     Pause eller afspil
+    L             Skift mellem historierne i rækkefølge og Øliv
+    D             Skift mellem automatisk lys, dag, solnedgang og nat
+    M             Slå bølger og lydeffekter til eller fra
+    F             Fuld skærm
+    −  +          Gør figurerne mindre eller større
+    0             Gendan standardstørrelsen på 30 %
+    P             Gem det aktuelle billede som PNG uden knapper
+
+Prøv et klik i vandet foran øen, mens historien kører. Der er
+fire andre steder at opdage. Fisk og klikreaktioner følger figurerne
+fra 20 til 100 %. Det er kun i browseren, du kan ændre størrelsen.
+
+Historierne varer tilsammen 14 minutter og 51 sekunder plus gåture.
+I Øliv er rækkefølgen blandet. Her kan du også opleve seks små
+mellemspil, og lyset har indflydelse på, hvad der sker næste gang.
+
+Solnedgang, regn, nordlys og hvaler har hver deres rytme.
+Kig efter et usædvanligt besøg for hver fem timers samlet afspilning.
+
+
+Det husker øen
+
+En historie skal spille færdig, før den kan efterlade noget på øen.
+Se efter spor fra nr. 2, 16 og 36. Der kan også komme en fisk på krogen.
+Palmen vokser over tre rigtige dage. Vand og besøg følger afspilningstiden.
+I browseren bliver minderne gemt lokalt, når browseren tillader det.
+Bliv ved samme fil og browserprofil. Hvis du flytter filen eller åbner
+den i en anden browser, kan du møde en ny ø.
+
+Windows-udgaven har sin egen ø. Lukker du pauseskærmen midt i noget,
+kan de sidste sekunder mangle. Din egen ø påvirkes ikke af dommerbogen
+eller af filmen. Dommernoter.md rummer kommentarer til hele visningen.
+
+
+Prøv pauseskærmen
+
+Pak hele ZIP-filen ud. Lad filerne ligge sammen, og dobbeltklik på
+Raeveoen.scr for at starte Øliv lydløst på alle skærme. Flyt musen,
+klik eller tryk på en tast for at stoppe. Der sker ingen installation.
+
+Se Windows.txt om det usignerede Windows-program og systemkravene.
+Kildekoden til animationen ligger i kilde\oe sammen med en dansk
+vejledning. Windows-delen er beskrevet i kilde\BUILD.md.

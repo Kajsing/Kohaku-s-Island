@@ -1,0 +1,1343 @@
+{
+  "sha": "47b7b39166cec823ba548d6861a76a7417c01c1f9a187765114d8fdf77f22335",
+  "frames": 70640,
+  "fps": 30,
+  "seconds": 2354.6666666666665,
+  "groups": 854,
+  "walks": 88,
+  "reviews": 540,
+  "agents": {
+    "art": {
+      "groups": 854,
+      "frameCount": 70640,
+      "dupes": [],
+      "missed": [],
+      "medianMs": 1582,
+      "p95": 45023,
+      "longestMs": 66843,
+      "grades": {
+        "favorit": [
+          1,
+          3,
+          11,
+          13,
+          17,
+          22,
+          23,
+          27,
+          33,
+          34,
+          35,
+          36,
+          42,
+          45,
+          53,
+          55,
+          61,
+          63,
+          65,
+          69,
+          78,
+          80,
+          88
+        ],
+        "virker": [
+          2,
+          4,
+          9,
+          12,
+          14,
+          15,
+          18,
+          21,
+          25,
+          28,
+          29,
+          37,
+          40,
+          41,
+          43,
+          46,
+          49,
+          50,
+          52,
+          60,
+          62,
+          64,
+          66,
+          68,
+          70,
+          71,
+          76,
+          77,
+          81,
+          82,
+          84,
+          86,
+          90
+        ],
+        "justér": [
+          5,
+          6,
+          7,
+          8,
+          10,
+          16,
+          19,
+          20,
+          24,
+          26,
+          30,
+          31,
+          32,
+          38,
+          39,
+          44,
+          47,
+          48,
+          51,
+          54,
+          56,
+          57,
+          58,
+          59,
+          67,
+          72,
+          73,
+          74,
+          75,
+          79,
+          83,
+          85,
+          87,
+          89
+        ]
+      },
+      "view": {
+        "median": 10474.94775390625,
+        "p95": 46917.318115234375,
+        "max": 67056.65478515625,
+        "within10s": 413
+      }
+    },
+    "personality": {
+      "groups": 854,
+      "frameCount": 70640,
+      "dupes": [],
+      "missed": [],
+      "medianMs": 4152,
+      "p95": 57944,
+      "longestMs": 86820,
+      "grades": {
+        "favorit": [
+          1,
+          2,
+          4,
+          11,
+          14,
+          17,
+          18,
+          22,
+          24,
+          28,
+          30,
+          33,
+          39,
+          43,
+          48,
+          55,
+          56,
+          59,
+          60,
+          61,
+          64,
+          66,
+          68,
+          69,
+          80,
+          85
+        ],
+        "virker": [
+          3,
+          5,
+          7,
+          8,
+          9,
+          10,
+          13,
+          15,
+          16,
+          20,
+          21,
+          23,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          34,
+          35,
+          36,
+          37,
+          40,
+          42,
+          44,
+          45,
+          47,
+          49,
+          50,
+          52,
+          53,
+          57,
+          62,
+          65,
+          67,
+          70,
+          71,
+          73,
+          75,
+          77,
+          78,
+          82,
+          83,
+          84,
+          86,
+          89
+        ],
+        "justér": [
+          6,
+          12,
+          19,
+          38,
+          41,
+          46,
+          51,
+          54,
+          58,
+          63,
+          72,
+          74,
+          76,
+          79,
+          81,
+          87,
+          88,
+          90
+        ]
+      },
+      "view": {
+        "median": 12350.56298828125,
+        "p95": 59551.027587890625,
+        "max": 87070.72045898438,
+        "within10s": 369
+      }
+    },
+    "motion": {
+      "groups": 854,
+      "frameCount": 70640,
+      "dupes": [],
+      "missed": [],
+      "medianMs": 1056,
+      "p95": 38010,
+      "longestMs": 60568,
+      "grades": {
+        "favorit": [
+          1,
+          2,
+          5,
+          11,
+          17,
+          21,
+          22,
+          24,
+          28,
+          34,
+          36,
+          43,
+          48,
+          55,
+          56,
+          59,
+          61,
+          64,
+          65,
+          68,
+          77,
+          85
+        ],
+        "virker": [
+          3,
+          7,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          18,
+          19,
+          25,
+          26,
+          29,
+          30,
+          32,
+          35,
+          37,
+          39,
+          44,
+          45,
+          46,
+          47,
+          49,
+          50,
+          52,
+          58,
+          60,
+          62,
+          66,
+          69,
+          70,
+          74,
+          75,
+          76,
+          78,
+          80,
+          81,
+          83,
+          84,
+          86,
+          88,
+          89
+        ],
+        "justér": [
+          4,
+          6,
+          8,
+          15,
+          20,
+          23,
+          27,
+          31,
+          33,
+          38,
+          40,
+          41,
+          42,
+          51,
+          53,
+          54,
+          57,
+          63,
+          67,
+          71,
+          72,
+          73,
+          79,
+          82,
+          87,
+          90
+        ]
+      },
+      "view": {
+        "median": 9579.40185546875,
+        "p95": 40807.666015625,
+        "max": 60783.65478515625,
+        "within10s": 431
+      }
+    },
+    "audience": {
+      "groups": 854,
+      "frameCount": 70640,
+      "dupes": [],
+      "missed": [],
+      "medianMs": 1075,
+      "p95": 35869,
+      "longestMs": 64231,
+      "grades": {
+        "favorit": [
+          1,
+          2,
+          5,
+          11,
+          13,
+          17,
+          18,
+          21,
+          22,
+          27,
+          28,
+          33,
+          35,
+          36,
+          41,
+          43,
+          45,
+          51,
+          55,
+          59,
+          60,
+          61,
+          62,
+          64,
+          68,
+          69,
+          70,
+          78
+        ],
+        "virker": [
+          3,
+          4,
+          9,
+          12,
+          14,
+          15,
+          16,
+          20,
+          23,
+          24,
+          25,
+          26,
+          29,
+          30,
+          34,
+          37,
+          39,
+          40,
+          42,
+          46,
+          49,
+          50,
+          52,
+          53,
+          56,
+          63,
+          65,
+          66,
+          71,
+          74,
+          76,
+          77,
+          79,
+          80,
+          82,
+          83,
+          87,
+          88,
+          90
+        ],
+        "justér": [
+          6,
+          7,
+          8,
+          10,
+          19,
+          31,
+          32,
+          38,
+          44,
+          47,
+          48,
+          54,
+          57,
+          58,
+          67,
+          72,
+          73,
+          75,
+          81,
+          84,
+          85,
+          86,
+          89
+        ]
+      },
+      "view": {
+        "median": 9848.08056640625,
+        "p95": 40252.1123046875,
+        "max": 64444.980712890625,
+        "within10s": 432
+      }
+    },
+    "long": {
+      "groups": 854,
+      "frameCount": 70640,
+      "dupes": [],
+      "missed": [],
+      "medianMs": 3194,
+      "p95": 51822,
+      "longestMs": 79673,
+      "grades": {
+        "favorit": [
+          2,
+          5,
+          11,
+          12,
+          13,
+          17,
+          18,
+          21,
+          22,
+          27,
+          34,
+          35,
+          36,
+          41,
+          42,
+          53,
+          56,
+          59,
+          60,
+          65,
+          67,
+          70,
+          78,
+          88
+        ],
+        "virker": [
+          1,
+          4,
+          9,
+          10,
+          15,
+          19,
+          20,
+          23,
+          25,
+          26,
+          29,
+          30,
+          32,
+          33,
+          38,
+          39,
+          40,
+          44,
+          46,
+          49,
+          51,
+          52,
+          55,
+          61,
+          62,
+          64,
+          66,
+          68,
+          69,
+          73,
+          74,
+          76,
+          77,
+          79,
+          82,
+          83,
+          87,
+          89,
+          90
+        ],
+        "justér": [
+          3,
+          6,
+          7,
+          8,
+          14,
+          16,
+          24,
+          28,
+          31,
+          37,
+          43,
+          45,
+          47,
+          48,
+          50,
+          54,
+          57,
+          58,
+          63,
+          71,
+          72,
+          75,
+          80,
+          81,
+          84,
+          85,
+          86
+        ]
+      },
+      "view": {
+        "median": 11910.13525390625,
+        "p95": 55311.0205078125,
+        "max": 79887.98071289062,
+        "within10s": 379
+      }
+    },
+    "world": {
+      "groups": 854,
+      "frameCount": 70640,
+      "dupes": [],
+      "missed": [],
+      "medianMs": 2469,
+      "p95": 49935,
+      "longestMs": 81470,
+      "grades": {
+        "favorit": [
+          1,
+          2,
+          3,
+          5,
+          11,
+          17,
+          18,
+          21,
+          27,
+          34,
+          37,
+          40,
+          43,
+          55,
+          59,
+          60,
+          67,
+          69,
+          75
+        ],
+        "virker": [
+          6,
+          8,
+          10,
+          12,
+          14,
+          15,
+          20,
+          23,
+          24,
+          25,
+          26,
+          28,
+          29,
+          30,
+          31,
+          33,
+          35,
+          36,
+          39,
+          42,
+          44,
+          46,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          56,
+          58,
+          62,
+          63,
+          64,
+          66,
+          68,
+          71,
+          74,
+          77,
+          79,
+          82,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "justér": [
+          4,
+          7,
+          9,
+          13,
+          16,
+          19,
+          22,
+          32,
+          38,
+          41,
+          45,
+          47,
+          54,
+          57,
+          61,
+          65,
+          70,
+          72,
+          73,
+          76,
+          78,
+          80,
+          81,
+          83,
+          90
+        ]
+      },
+      "view": {
+        "median": 11336.922119140625,
+        "p95": 53083.794189453125,
+        "max": 81657.98071289062,
+        "within10s": 395
+      }
+    }
+  },
+  "screenings": {
+    "first": {
+      "elapsed": 2354.6772396,
+      "code": 0,
+      "index": 70640,
+      "sha": "47b7b39166cec823ba548d6861a76a7417c01c1f9a187765114d8fdf77f22335",
+      "started": "2026-12-28T06:13:08.504Z",
+      "finished": "2026-12-28T06:52:23.183Z",
+      "maxLag": 42
+    },
+    "second": {
+      "elapsed": 2354.6697613999995,
+      "code": 0,
+      "index": 70640,
+      "sha": "47b7b39166cec823ba548d6861a76a7417c01c1f9a187765114d8fdf77f22335",
+      "started": "2026-12-28T06:53:54.691Z",
+      "finished": "2026-12-28T07:33:09.362Z",
+      "maxLag": 42
+    }
+  },
+  "stories": [
+    {
+      "n": 1,
+      "episode": 61,
+      "title": "Hvor blev havet af?",
+      "favs": 5,
+      "edits": 0
+    },
+    {
+      "n": 2,
+      "episode": 62,
+      "title": "Trædesten",
+      "favs": 5,
+      "edits": 0
+    },
+    {
+      "n": 3,
+      "episode": 63,
+      "title": "Velkommen hjem",
+      "favs": 2,
+      "edits": 1
+    },
+    {
+      "n": 4,
+      "episode": 64,
+      "title": "En anelse for stor",
+      "favs": 1,
+      "edits": 2
+    },
+    {
+      "n": 5,
+      "episode": 65,
+      "title": "Flyttedag",
+      "favs": 4,
+      "edits": 1
+    },
+    {
+      "n": 7,
+      "episode": 66,
+      "title": "Spejlbilledet",
+      "favs": 0,
+      "edits": 4
+    },
+    {
+      "n": 8,
+      "episode": 67,
+      "title": "Perlen på afveje",
+      "favs": 0,
+      "edits": 4
+    },
+    {
+      "n": 9,
+      "episode": 68,
+      "title": "De generte blomster",
+      "favs": 0,
+      "edits": 1
+    },
+    {
+      "n": 10,
+      "episode": 69,
+      "title": "Den knækkede mølle",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 11,
+      "episode": 70,
+      "title": "Kuglefisken",
+      "favs": 6,
+      "edits": 0
+    },
+    {
+      "n": 13,
+      "episode": 71,
+      "title": "Bobleekspeditionen",
+      "favs": 3,
+      "edits": 1
+    },
+    {
+      "n": 14,
+      "episode": 72,
+      "title": "Søhestens vals",
+      "favs": 1,
+      "edits": 1
+    },
+    {
+      "n": 15,
+      "episode": 73,
+      "title": "En arm for lidt",
+      "favs": 0,
+      "edits": 1
+    },
+    {
+      "n": 17,
+      "episode": 74,
+      "title": "Kapløb med havet",
+      "favs": 6,
+      "edits": 0
+    },
+    {
+      "n": 18,
+      "episode": 75,
+      "title": "Den sidste sten",
+      "favs": 4,
+      "edits": 0
+    },
+    {
+      "n": 21,
+      "episode": 46,
+      "title": "Boblerne svarer",
+      "favs": 4,
+      "edits": 0
+    },
+    {
+      "n": 22,
+      "episode": 47,
+      "title": "En spand med ben",
+      "favs": 5,
+      "edits": 1
+    },
+    {
+      "n": 23,
+      "episode": 48,
+      "title": "Den tredje skygge",
+      "favs": 1,
+      "edits": 1
+    },
+    {
+      "n": 24,
+      "episode": 49,
+      "title": "En fingerspids fra hinanden",
+      "favs": 2,
+      "edits": 2
+    },
+    {
+      "n": 25,
+      "episode": 50,
+      "title": "En stjerne i sandet",
+      "favs": 0,
+      "edits": 0
+    },
+    {
+      "n": 27,
+      "episode": 51,
+      "title": "Bare én til",
+      "favs": 4,
+      "edits": 1
+    },
+    {
+      "n": 28,
+      "episode": 52,
+      "title": "Hvem er højest?",
+      "favs": 3,
+      "edits": 1
+    },
+    {
+      "n": 29,
+      "episode": 53,
+      "title": "Haler til låns",
+      "favs": 0,
+      "edits": 0
+    },
+    {
+      "n": 30,
+      "episode": 54,
+      "title": "En dråbe for meget",
+      "favs": 1,
+      "edits": 1
+    },
+    {
+      "n": 31,
+      "episode": 55,
+      "title": "En sløjfe om Kani",
+      "favs": 0,
+      "edits": 4
+    },
+    {
+      "n": 33,
+      "episode": 56,
+      "title": "En mølle for meget",
+      "favs": 3,
+      "edits": 1
+    },
+    {
+      "n": 34,
+      "episode": 57,
+      "title": "Tre under ét blad",
+      "favs": 4,
+      "edits": 0
+    },
+    {
+      "n": 35,
+      "episode": 58,
+      "title": "Månekaninen",
+      "favs": 3,
+      "edits": 0
+    },
+    {
+      "n": 36,
+      "episode": 59,
+      "title": "Med rokkeekspressen",
+      "favs": 4,
+      "edits": 0
+    },
+    {
+      "n": 37,
+      "episode": 60,
+      "title": "Her bor vi tre",
+      "favs": 1,
+      "edits": 1
+    },
+    {
+      "n": 39,
+      "episode": 40,
+      "title": "Huset, der løb om kap",
+      "favs": 1,
+      "edits": 1
+    },
+    {
+      "n": 40,
+      "episode": 41,
+      "title": "Banke, banke på",
+      "favs": 1,
+      "edits": 1
+    },
+    {
+      "n": 41,
+      "episode": 42,
+      "title": "To på et frimærke",
+      "favs": 2,
+      "edits": 3
+    },
+    {
+      "n": 42,
+      "episode": 39,
+      "title": "Herfra kan vi se det hele",
+      "favs": 2,
+      "edits": 1
+    },
+    {
+      "n": 43,
+      "episode": 43,
+      "title": "Et svar fra dybet",
+      "favs": 4,
+      "edits": 1
+    },
+    {
+      "n": 44,
+      "episode": 44,
+      "title": "Små spor af morild",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 45,
+      "episode": 45,
+      "title": "Fra alle os på havet",
+      "favs": 2,
+      "edits": 2
+    },
+    {
+      "n": 46,
+      "episode": 36,
+      "title": "En bog og et sandslot",
+      "favs": 0,
+      "edits": 1
+    },
+    {
+      "n": 47,
+      "episode": 37,
+      "title": "På opdagelse i middagsluren",
+      "favs": 0,
+      "edits": 4
+    },
+    {
+      "n": 48,
+      "episode": 38,
+      "title": "En gæst i halerne",
+      "favs": 2,
+      "edits": 3
+    },
+    {
+      "n": 49,
+      "episode": 1,
+      "title": "Frokost på afveje",
+      "favs": 0,
+      "edits": 0
+    },
+    {
+      "n": 50,
+      "episode": 2,
+      "title": "Bid på krogen",
+      "favs": 0,
+      "edits": 1
+    },
+    {
+      "n": 51,
+      "episode": 3,
+      "title": "Rævetaxa",
+      "favs": 1,
+      "edits": 3
+    },
+    {
+      "n": 52,
+      "episode": 4,
+      "title": "To små vifter",
+      "favs": 0,
+      "edits": 0
+    },
+    {
+      "n": 53,
+      "episode": 5,
+      "title": "Et ønske i det blå",
+      "favs": 2,
+      "edits": 1
+    },
+    {
+      "n": 55,
+      "episode": 6,
+      "title": "Stor i slaget",
+      "favs": 5,
+      "edits": 0
+    },
+    {
+      "n": 56,
+      "episode": 7,
+      "title": "Te til to",
+      "favs": 3,
+      "edits": 1
+    },
+    {
+      "n": 57,
+      "episode": 8,
+      "title": "Kaptajn Kani",
+      "favs": 0,
+      "edits": 5
+    },
+    {
+      "n": 58,
+      "episode": 9,
+      "title": "Den store vandmelon",
+      "favs": 0,
+      "edits": 4
+    },
+    {
+      "n": 59,
+      "episode": 10,
+      "title": "En byge på øen",
+      "favs": 5,
+      "edits": 1
+    },
+    {
+      "n": 60,
+      "episode": 11,
+      "title": "En lur i solen",
+      "favs": 4,
+      "edits": 0
+    },
+    {
+      "n": 61,
+      "episode": 23,
+      "title": "Løvbunken blinker",
+      "favs": 4,
+      "edits": 1
+    },
+    {
+      "n": 62,
+      "episode": 12,
+      "title": "Luftpost",
+      "favs": 1,
+      "edits": 0
+    },
+    {
+      "n": 63,
+      "episode": 13,
+      "title": "Sommerfesten",
+      "favs": 1,
+      "edits": 3
+    },
+    {
+      "n": 64,
+      "episode": 14,
+      "title": "Hvem sagde bøh?",
+      "favs": 3,
+      "edits": 0
+    },
+    {
+      "n": 65,
+      "episode": 15,
+      "title": "Medvind",
+      "favs": 3,
+      "edits": 1
+    },
+    {
+      "n": 66,
+      "episode": 16,
+      "title": "Muslingekongen",
+      "favs": 1,
+      "edits": 0
+    },
+    {
+      "n": 68,
+      "episode": 17,
+      "title": "En uventet serv",
+      "favs": 3,
+      "edits": 0
+    },
+    {
+      "n": 69,
+      "episode": 18,
+      "title": "Sandslottet stikker af",
+      "favs": 4,
+      "edits": 0
+    },
+    {
+      "n": 70,
+      "episode": 19,
+      "title": "Den fjerde skildpadde",
+      "favs": 2,
+      "edits": 1
+    },
+    {
+      "n": 71,
+      "episode": 24,
+      "title": "Med hatten som faldskærm",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 72,
+      "episode": 20,
+      "title": "Kys med flaskepost",
+      "favs": 0,
+      "edits": 6
+    },
+    {
+      "n": 73,
+      "episode": 21,
+      "title": "To på én bølge",
+      "favs": 0,
+      "edits": 4
+    },
+    {
+      "n": 75,
+      "episode": 22,
+      "title": "En oppustelig redningsmand",
+      "favs": 1,
+      "edits": 3
+    },
+    {
+      "n": 76,
+      "episode": 28,
+      "title": "Kani på højkant",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 77,
+      "episode": 26,
+      "title": "Prosit, solsikke!",
+      "favs": 1,
+      "edits": 0
+    },
+    {
+      "n": 78,
+      "episode": 27,
+      "title": "Den fjerde vindklokke",
+      "favs": 3,
+      "edits": 1
+    },
+    {
+      "n": 79,
+      "episode": 25,
+      "title": "Papirkrabber på stribe",
+      "favs": 0,
+      "edits": 3
+    },
+    {
+      "n": 80,
+      "episode": 29,
+      "title": "Skyggeteater ved templet",
+      "favs": 2,
+      "edits": 2
+    },
+    {
+      "n": 82,
+      "episode": 30,
+      "title": "Ildfluernes dans",
+      "favs": 0,
+      "edits": 1
+    },
+    {
+      "n": 83,
+      "episode": 31,
+      "title": "Det sidste hop",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 84,
+      "episode": 32,
+      "title": "En kort genvej",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 86,
+      "episode": 33,
+      "title": "En ræv for meget",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 87,
+      "episode": 34,
+      "title": "Flyvende pandekager",
+      "favs": 0,
+      "edits": 3
+    },
+    {
+      "n": 88,
+      "episode": 35,
+      "title": "Med stjernerne hjem",
+      "favs": 2,
+      "edits": 1
+    }
+  ],
+  "rests": [
+    {
+      "n": 6,
+      "episode": 0,
+      "title": "En side mere",
+      "favs": 0,
+      "edits": 5
+    },
+    {
+      "n": 12,
+      "episode": 0,
+      "title": "En lur i solen",
+      "favs": 1,
+      "edits": 1
+    },
+    {
+      "n": 16,
+      "episode": 0,
+      "title": "Den sidste brise",
+      "favs": 0,
+      "edits": 3
+    },
+    {
+      "n": 19,
+      "episode": 0,
+      "title": "Hvor dybt er her?",
+      "favs": 0,
+      "edits": 4
+    },
+    {
+      "n": 20,
+      "episode": 0,
+      "title": "Med udsigt til havet",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 26,
+      "episode": 0,
+      "title": "Det klør lige dér",
+      "favs": 0,
+      "edits": 1
+    },
+    {
+      "n": 32,
+      "episode": 0,
+      "title": "En hale i vejen",
+      "favs": 0,
+      "edits": 3
+    },
+    {
+      "n": 38,
+      "episode": 0,
+      "title": "Vejret på snuden",
+      "favs": 0,
+      "edits": 5
+    },
+    {
+      "n": 54,
+      "episode": 0,
+      "title": "En lille pause",
+      "favs": 0,
+      "edits": 6
+    },
+    {
+      "n": 67,
+      "episode": 0,
+      "title": "Sejl i det fjerne",
+      "favs": 2,
+      "edits": 3
+    },
+    {
+      "n": 74,
+      "episode": 0,
+      "title": "Morgengymnastik",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 81,
+      "episode": 0,
+      "title": "Et åndehul",
+      "favs": 0,
+      "edits": 4
+    },
+    {
+      "n": 85,
+      "episode": 0,
+      "title": "Et fnug på næsen",
+      "favs": 2,
+      "edits": 3
+    },
+    {
+      "n": 89,
+      "episode": 0,
+      "title": "Sommerfuglen",
+      "favs": 0,
+      "edits": 2
+    },
+    {
+      "n": 90,
+      "episode": 0,
+      "title": "Langs vandkanten",
+      "favs": 0,
+      "edits": 3
+    }
+  ]
+}

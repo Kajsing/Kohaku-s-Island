@@ -1,0 +1,27 @@
+Det er GENSYNET med præcis kapitel 10–21 og 44–45, i alt 14 kapitler og 62 ark ved 1×. Du har allerede noter fra alle 45 i din rollemappe. Se nu alle ark i de to berørte passager for at validere timingen uden de oprindelige forsinkelser. Brug ROLLE 'art', 'motion' eller 'audience'. Brug scriptet nedenfor helt frem til og med await eval(load('vis'))(10). Fortsæt derefter med 11, 12, 13, ... 21, derefter 44 og 45 via await eval(load('vis'))(n). Sørg for at initialisere på ny. Kun hvis indtrykket ændrer sig, kan du ændre dine egne noter med note-funktionen. Ellers er de allerede gemt.
+
+store('job','ROLLE')
+store('vis', `async(n)=>{
+const job=load('job'), root=(await tools.exec_command({cmd:"(Resolve-Path -LiteralPath './work/live05').ProviderPath"})).output.trim()+"/";
+let r=await tools.exec_command({cmd:"& './work/live05/again.ps1' "+job+' '+n,yield_time_ms:1200});
+for(;;){
+ for(let line of r.output.trim().split(/\\r?\\n/)){
+ if(!line)continue;
+ let [file,start,count,walk]=line.split(',');
+ if(!file.endsWith('.jpg')){text(line); continue}
+ text(n+' '+file+' '+(walk==='True'?'gåtur':'scene')+' '+(start/30)+'s +'+count+' billeder');
+ image((await tools.view_image({path:root+(job==='audience'?'passB/':'passA/')+file})).image_url)
+ }
+ if(!r.session_id)break;r=await tools.write_stdin({session_id:r.session_id,chars:'',yield_time_ms:5700})
+}
+}`)
+store('note',`async(n,at,grade,opinion)=>{
+ let json=JSON.stringify({n,at,grade,opinion});
+ let r=await tools.exec_command({cmd:"Set-Content -Encoding utf8 -LiteralPath './work/live05/notes/"+load('job')+"/"+n+".json' -Value @'\\n"+json+"\\n'@"});if(r.output)text(r.output)
+}`)
+await eval(load('vis'))(10)
+
+I efterfølgende kald fx await eval(load('vis'))(11). Alle 14 kapitler skal ses.
+
+Du kan sætte // @exec: {"yield_time_ms": 8500} som første linje, så du kan se billederne løbende med functions.wait. Brug functions.wait med yield_time_ms 7500 ved Script running. Tider er sekunder i historien, ikke hele filmen. grade SKAL være dansk i små bogstaver, 'favorit', 'virker', eller 'justér'. AT er ét rigtigt tidsmærke i den viste scene (må IKKE være i en gåtur). Hvis du har noget at sige om gåturen, er det meget velkomment i din dom eller i den afsluttende opsamling.
+

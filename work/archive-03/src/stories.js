@@ -1,0 +1,851 @@
+/* A reel of little pantomimes. Phase and poses are functions of time, so that
+   the live saver, viewer and frame exporter play exactly the same drawings. */
+(() => {
+'use strict';
+const {min,max,sin,cos,sqrt,abs,hypot,atan2,PI,floor,pow}=Math;
+const TAU=2*PI, ink='#4c2041', gold='#ffbd47', cream='#fff8e4';
+const clamp=x=>max(0,min(1,x)), smooth=x=>(x=clamp(x),x*x*(3-2*x));
+const lerp=(a,b,f)=>a+(b-a)*f, fract=x=>x-floor(x), seed=i=>fract(sin(23.4+i*121.38)*1234.56);
+let c,t,u,env,variant,duration,actorSize=1;
+// Two coordinate systems meet on the sand. The actors, shadows and props
+// share the same scale. The shoreline, sky and horizon stay in island space.
+const pivotX=1040,pivotY=805;
+let baseX=pivotX,baseY=pivotY;
+const islandX=x=>pivotX+(x-baseX)/actorSize;
+const islandY=y=>pivotY+(y-baseY)/actorSize;
+function actorTransform(k){
+  c.translate(baseX,baseY);c.scale(k,k);c.translate(-pivotX,-pivotY)
+}
+function worldSpace(){
+  c.save();c.translate(pivotX,pivotY);c.scale(1/actorSize,1/actorSize);c.translate(-baseX,-baseY)
+}
+const phase=(a,b)=>clamp((t-a)/(b-a)), ease=(a,b)=>smooth((t-a)/(b-a));
+const arch=(a,b)=>sin(PI*phase(a,b));
+const gate=(a,b,d=.35)=>ease(a,a+d)*(1-ease(b-d,b));
+const win=(a,b)=>t>=a&&t<b;
+const get=(keys,k=lerp)=>{
+  let old=keys[0];
+  for(let i=1;i<keys.length;i++){
+    const next=keys[i];
+    if(t<next[0])return k(old[1],next[1],smooth((t-old[0])/(next[0]-old[0])));
+    old=next;
+  }
+  return old[1];
+};
+const key=(...keys)=>get(keys), arm=(...keys)=>get(keys,mixArm);
+function pick(...keys){
+  let r=keys[0][1];for(let q of keys){if(q[0]>t)break;r=q[1]}return r;
+}
+function save(x=0,y=0,a=0,w=1,h=w){c.save();c.translate(x,y);if(a)c.rotate(a);if(w!==1||h!==1)c.scale(w,h)}
+function end(){c.restore()}
+function path(d,f,s,w=2){
+  const q=typeof d==='string'?new Path2D(d):d;
+  if(f){c.fillStyle=f;c.fill(q)}
+  if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke(q)}
+}
+function line(d,s,w=2){path(d,null,s,w)}
+function e(x,y,a,b,f,s,w=1.5,r=0){
+  if(a<=0||b<=0)return;
+  const q=new Path2D();q.ellipse(x,y,a,b,r,0,TAU);path(q,f,s,w)
+}
+function dot(x,y,r,f,s,w=1.5){e(x,y,r,r,f,s,w)}
+function shade(x,y,r,b=.21){
+  e(x,y,r*1.35,r*.23,'rgba(87,38,78,'+b*.51+')');e(x,y,r,r*.18,'rgba(91,38,65,'+b+')')
+}
+function glow(x,y,r,col,a){
+  if(a<=.001||r<.2)return;
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');
+  c.save();c.globalAlpha*=a;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore();
+}
+function star(x,y,r,col='#fffcd3',a=0){
+  if(r<.1)return;
+  save(x,y,a,r);
+  path('M0 -1Q.05 -.08 .72 0Q.06 .09 0 1Q-.06 .09 -.72 0Q-.05 -.08 0 -1',col);end();
+}
+function prop(id,x,y,scale=1,angle=0,mirror=false){
+  if(scale<=.002)return;
+  if(mirror){save(x,y,angle,-scale,scale);drawProp(c,id,0,0,1,0,u);end()}
+  else drawProp(c,id,x,y,scale,angle,u)
+}
+function littleHeart(x,y,s,a=0){
+  if(s<.01)return;
+  save(x,y,a,s);
+  path('M0 19C-6 14 -27 1 -18 -12Q-10 -23 0 -10Q9 -23 18 -13C28 0 5 16 0 19','#ff4b62','#9d2448',2.2);
+  e(-11,-9,4,2.4,'#ffdea9',null,0,-.55);end();
+}
+function heart(x,y,start,scale=1){
+  const d=phase(start,start+2.25);if(!d||d===1)return;
+  littleHeart(x+13*sin(8*d),y-92*d,scale*min(1,d*9,(1-d)*5),.09+.18*sin(d*8))
+}
+function shock(x,y,start,side=1,size=1){
+  const d=phase(start,start+.9);if(!d||d===1)return;
+  save(x,y+.9*sin(d*4),.15*side,side*size*min(1,d*11,(1-d)*6),size*min(1,d*11,(1-d)*6));
+  for(let i=0;i<3;i++){save(0,0,-.78+i*.85);path('M-3 -18L-8 -44Q-3 -52 6 -47L2 -18Z','#ffdc4c','#a63731',2.6);end()}end();
+}
+function doubt(x,y,start){
+  const f=gate(start,start+2,.28);if(!f)return;
+  save(x,y+5*cos(3*u),-.13+.2*sin(t*4),f);
+  for(const [color,w] of [[ink,14],['#fff8dd',9]])line('M-14 -14C-12 -37 18 -31 14 -12Q12 -5 1 -1L0 8',color,w);
+  dot(0,22,6.6,cream,ink,3);end()
+}
+function burst(x,y,age,r=120,cool=false){
+  const d=clamp(age/.79);if(!d||d===1)return;
+  const col=cool?'#44f5fb':'#ffb326';
+  glow(x,y,r*(.42+.8*d),col,sin(PI*sqrt(d))*.52);
+  save(x,y);
+  c.globalAlpha*=1-d;
+  e(0,0,r*.65*sqrt(d),r*.65*sqrt(d),null,cool?'#dcffff':'#fff9b9',6*(1-d));
+  for(let i=0;i<18;i++){
+    const a=TAU*(i/18+seed(i)*.055),m=r*sqrt(d)*(.58+.48*seed(i+2));
+    const dx=m*cos(a),dy=m*sin(a)+56*d*d;
+    star(dx,dy,(12+13*seed(43+i))*(1-d),i%2?col:'#fffde4',a-d);
+    dot(dx*.78,dy*.78,3*(1-d),'#fffae7')
+  }
+  end()
+}
+function magic(x,y,scale=1,k=0){
+  if(scale<.002)return;
+  save(x,y,0,scale);
+  const a=sin(5*u+.72*k),b=sin(8*u-1.6*k);
+  glow(0,-12,112,'#6fffff',.73);glow(0,0,64,'#22c4ff',.82);
+  save(0,0,.115*a);
+  const q='M0 31 C-42 26 -41 -4 -28 -30Q-24 -9 -19 -15C-10 -33 -30 -45 '+(16+b*7)+' -77Q4 -44 20 -35Q24 -22 27 -17Q35 -20 36 -29Q43 25 0 31Z';
+  const g=c.createLinearGradient(0,-66,0,31);g.addColorStop(0,'#5b64f7');g.addColorStop(.4,'#009fe7');g.addColorStop(1,'#6effff');
+  path(q,g,'#e1ffff',2.7);
+  path('M0 24Q-30 20 -19 -10L-12 -6Q-15 -19 6 -39C0 -15 32 -17 22 10Q18 23 0 24','#bffff8');
+  path('M-2 19 Q-11 13 3 -9Q6 1 11 8Q16 18 -2 19','#fffdf0');
+  e(-28,-48+6*a,4,8,'#48f3ff',cream,1,.28);
+  end();
+  for(let i=0;i<9;i++){
+    let p=fract(.6*u+seed(14+i)),dx=cos(i*13+1.5*t)*61,dy=40-147*p;
+    star(dx,dy,(6+7*seed(i))*sin(PI*p),i%2?'#ffffd3':'#4dfaf0',.18*sin(u*3));
+  }
+  end()
+}
+function halo(x,y,r,alpha=1){
+  if(alpha<.005)return;
+  save(x,y);c.globalAlpha*=alpha;
+  for(let i=0;i<12;i++){
+    const a=i/12*TAU+u*1.55,dx=cos(a)*r,dy=sin(a)*r*.85;
+    star(dx,dy,3.8+9*pow(sin(u*3.1+i),4),i%3?'#fff39c':'#fff',a*.25)
+  }end()
+}
+function puff(x,y,age,r=200){
+  const d=clamp((age+.35)/1.08);if(!d||d===1)return;
+  const a=sin(PI*pow(d,.67)),v=r*(1-(1-d)**2);
+  save(x,y);c.globalAlpha*=min(1,a*3.6);
+  for(let i=0;i<14;i++){
+    const h=TAU*i/14,m=v*(.74+.25*seed(61+i)),size=r*(.26+.24*seed(i))*a;
+    dot(m*cos(h),m*sin(h),size,'#f9ddea','#c495cc',1.8);
+    dot(m*cos(h),m*sin(h)-9,size*.92,'#fff6f1')
+  }
+  if(d<.58)dot(0,0,min(v*1.1,r*.97)*min(1,(.58-d)*6),'#fff7ea');
+  for(let j=0;j<12;j++){let h=TAU*(j+.45)/12;star(1.33*v*cos(h),1.33*v*sin(h),22*a,'#ffec79',h+d)}
+  end()
+}
+function splash(x,y,a,s=1){
+  let d=clamp(a/.96);if(!d||d===1)return;
+  save(x,y,0,s);c.globalAlpha*=1-d;
+  e(0,0,140*sqrt(d),26*sqrt(d),null,'#f3ffff',4);
+  e(0,0,105*sqrt(d),20*sqrt(d),null,'#acecff',2.5);
+  for(let i=0;i<21;i++){
+    const p=(seed(3+i)-.5)*230,q=4*d*(1-d)*(28+94*seed(120+i)),w=3+seed(11-i)*6;
+    e(p*d,-q,w*.66,w*1.46,i%2?'#5ad4f4':'#fff','#e8ffff',1.6,p*.007);
+  }end()
+}
+const S=1.07, B=1.24, X=921,Y=805, C=1330,H=813;
+function locate(role,x,y,s,dir){
+  if(!env.track||env.track[role])return;
+  const m=c.getTransform();
+  env.track[role]={x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f,s,dir}
+}
+function girl(o={},x=X,y=Y,s=S){
+  if(!o.measure)locate('girl',x,y,s,o.dir||1);
+  return drawKohaku(c,x,y,s,u,{mood:'neutral',lead:'hang',near:'hip',lookX:.38,lookY:.25,wind:env.wind,...o})
+}
+function crab(o={},x=C,y=H,s=B){locate('crab',x,y,s,o.direction||-1);drawCrab(c,x,y,s,u,{direction:-1,...o})}
+const acts=[];
+function act(name,seconds,draw,still=seconds/2){acts.push({name,seconds,draw,still})}
+
+// 1 • A conjured lunch and a particularly determined little thief.
+act('Frokost på afveje',19,()=>{
+  const snatch=ease(4.5,5.3),caught=ease(5.3,5.48);
+  const cx=key([0,C],[2.5,C],[5,1123],[6.4,1123],[8.65,1515],[10.45,1515],[12.35,1340],[15.4,1340],[18,C]);
+  const fly=arch(4.5,5.3),run=gate(6.32,8.94,.39),retry=gate(10.44,12.58,.5);
+  const oops=arch(6.18,7.15),lift=gate(4.19,13.4,.51);
+  const gift=gate(11.9,17.33,.75);
+  const p=girl({
+    lead:arm([0,'spell'],[2.62,'spell'],[3.34,'tea'],[3.88,'tea'],[4.55,'throw'],[5,'reach'],[6.1,'reach'],[6.52,'wave'],[7.38,'point'],[9.61,'point'],[10.4,'hang'],[11.66,'spell'],[14.9,'spell'],[16.1,'tea'],[17.45,'tea'],[18.84,'hang']),
+    near:arm([0,'hip'],[4,'hip'],[4.5,'out'],[6.1,'hip'],[6.67,'surprise'],[7.5,'hip'],[10.8,'hip'],[11.58,'shy'],[14.5,'shy'],[15.33,'hip']),
+    mood:pick([0,'smug'],[.9,'wink'],[1.36,'happy'],[3.6,'curious'],[4.34,'happy'],[5.5,'curious'],[6.22,'surprised'],[7.36,'annoyed'],[9.77,'sad'],[10.87,'smug'],[12.42,'happy'],[14.1,'laugh'],[15.35,'wink'],[15.8,'happy'],[18,'neutral']),
+    lean:key([0,-.04],[3.6,0],[4.12,-.14],[4.62,.21],[5.3,.09],[6.14,.28],[6.52,-.13],[7.6,.33],[9.41,.19],[10.53,0],[13,.08],[15.6,-.05],[19,0]),
+    tilt:.12*sin(t*1.8)+.22*gate(5,10.4),lookY:snatch*(1-gift)*.73,
+    jump:42*oops,bend:14*arch(5.65,6.23)+12*arch(7.14,7.53),energy:run*.44+oops
+  });
+  const a=p.lead[0]+16,b=p.lead[1]-80+8*sin(u*3.1);
+  const bob=sin(PI*phase(5.09,5.81))*49;
+  crab({lift,walk:run+retry+gate(2.6,5.23),direction:run>.2?1:-1,mood:pick([0,'surprised'],[2.5,'sly'],[5.22,'happy'],[6.3,'sly'],[9.32,'sad'],[11.58,'surprised'],[13,'happy']),dance:gate(14,18.3)},cx,H-bob);
+  const endY=H-bob-B*87-36;
+  const qx=lerp(a,cx,snatch),qy=lerp(b,endY,snatch)-163*fly+3*sin(13*t)*run;
+  if(t<2.13)magic(a,b,1-ease(1.65,2.13));
+  let scale=(.94+.16*arch(1.82,2.42))*ease(1.8,2.12)*(1-ease(12.85,13.42));
+  prop('onigiri',qx,qy,scale,.17*sin(2*t)*(1-caught)+TAU*snatch+.1*sin(t*9)*run);
+  if(t<4.6)halo(qx,qy,65,gate(1.9,4.52));
+  burst(qx,qy,t-1.82,108);burst(cx,H-122,t-13.11,82);
+  shock(p.head[0]+70,p.head[1]-43,6.24);shock(cx,H-141,11.38,-1,.79);
+  heart(cx-26,H-112,13.46);heart(cx+25,H-112,13.82,.74);
+  if(t>11.32){
+
+    magic(a,b,gate(11.39,12.32,.34)*.83);burst(a,b,t-12.14,113);
+    prop('onigiri',a,b,gate(12.05,17.2,.39)*.93,.11*sin(t*3));
+    halo(a,b,64,gate(12.13,16.75,.34));burst(a,b,t-16.95,77,true)
+  }
+},2.45);
+
+// 2 • A bamboo rod, a slippery catch and the wrong kind of sole.
+function fishingRod(x,y,a,s,bend){
+  const pos=(u,v)=>[x+s*(u*cos(a)-v*sin(a)),y+s*(u*sin(a)+v*cos(a))];
+  if(s<.01)return pos(0,0);
+  save(x,y,a,s);
+  const endY=bend+11;
+  const g='M-39 1 Q140 -15 300 2 Q348 6 418 '+endY;
+  line(g,ink,7);line(g,'#d08141',4.4);line(g,'#ffde7f',1.8);
+  line('M-42 2L8 -2',ink,13);line('M-43 2L8 -2','#863439',9);
+  for(let i=0;i<6;i++)line('M'+(-42+i*8)+' -3l3 9',gold,2);
+  dot(29,6,16,'#6a415c',ink,2.4);dot(29,6,11,gold,ink);dot(29,6,4,'#653348');
+  line('M29 6l12 12',ink,5);dot(41,18,4,redColor,ink);
+  for(let i of [63,131,199,267,329,386]){
+    const v=i<300?-6+8*((i-150)/150)**2:2+(endY-2)*(i-300)/118;
+    line('M'+i+' '+(v-4)+'l-1 8',ink,5);line('M'+i+' '+(v-3)+'l-1 6','#ff5449',2.5);
+    dot(i-1,v+6,3,'#ffda92',ink,1.3);
+  }
+  dot(418,endY,4,redColor,ink);
+  end();return pos(418,endY)
+}
+const redColor='#f34238';
+act('Bid på krogen',24,()=>{
+  const pull=ease(8.15,9.25),cast=ease(2,3.55),strike=gate(7.43,8.35,.24);
+  const rod=gate(.42,20,.78),reel=gate(1.05,19.5,.9);
+  const a=key([0,-.7],[1.3,-.68],[2,-.77],[2.94,-.1],[4,-.23],[7.5,-.23],[8.08,.04],[8.93,-.62],[9.88,-.41],[13.84,-.35],[14.5,-.59],[15.3,-.25],[19.8,-.4]);
+  const settle=sin(21*(t-8.3))*gate(8.25,9.45,.42);
+  const girlX=X-53*gate(.1,22.64,1.2);
+  const p=girl({
+    lead:arm([0,'hang'],[.82,'grip'],[1.9,'grip'],[2.76,'far'],[4.15,'grip'],[7.94,'far'],[8.76,'grip'],[14.12,'grip'],[14.52,'grip'],[15.33,'far'],[17.45,'grip'],[19.8,'grip'],[21.1,'hang']),
+    near:arm([0,'hip'],[1.75,'waist'],[3,'out'],[4.5,'hip'],[7.2,'hip'],[8,'waist'],[9.2,'fist'],[11,'hip'],[15.45,'hip'],[16.8,'shy'],[21,'hip']),
+    lean:key([0,0],[1.9,-.15],[2.8,.22],[4,.047],[7,.066],[8.08,.26],[8.8,-.28],[9.8,-.04],[11,.19],[13.72,.05],[14.46,-.14],[15.3,.24],[17.1,0],[20.7,-.02],[23,.03]),
+    bend:22*arch(7.5,8.4)+7*gate(8.66,9.85),stance:12*reel,
+    tilt:.17*gate(3.37,8.2)+.18*gate(10.3,13.55)+.05*sin(t*2),
+    lookY:gate(2.4,8.34)*.84+gate(10.2,17.1)*.52,
+    mood:pick([0,'neutral'],[1.3,'smug'],[2.6,'happy'],[4.3,'neutral'],[6.1,'curious'],[7.7,'surprised'],[8.27,'annoyed'],[9.1,'happy'],[10.37,'sad'],[12.71,'annoyed'],[15,'surprised'],[16.56,'laugh'],[18.4,'smug'],[20.05,'happy'],[22.62,'neutral']),
+    energy:strike*.67
+  },girlX);
+  const [rx,ry]=p.lead;
+  const [topX,topY]=fishingRod(rx,ry,a+.019*sin(u*3.48)+settle*.063,rod,41*strike+10*sin(t*2));
+  burst(rx+40,ry,t-.55,87,true);burst(rx+62,ry,t-19.35,89,true);
+  const bobX=1535+sin(t*3)*6,bobY=islandY(env.panorama?975:945)+sin(t*4.8)*6+strike*16;
+  const loose=.28*sin(t*3.4)*Math.exp(-max(t-9,0)*.44);
+  const mx=lerp(topX+30*cos(u*3),bobX,cast),my=lerp(topY+106*rod,bobY,cast)-115*arch(2.18,3.51);
+  const hookX=lerp(mx,topX+56*sin(t*3.94)*gate(8.2,12.41,.4)+22*cos(t*2),pull);
+  const hookY=lerp(my,topY+251*rod+12*sin(u*3),pull);
+  const booted=variant%3!==1;
+  const drop=ease(14.66,15.92);
+  const cx=key([0,C],[1.82,1190],[5.3,1190],[7.76,1286],[9.23,1204],[13.31,1204],[15.84,1420],[18,1484],[21.5,C]);
+  const yes=gate(14.21,21.21,.62);
+  const cy=H-24*arch(15.7,16.3);
+  crab({lift:yes,walk:gate(0,2)+gate(5.3,7.77)+gate(7.9,9.32)+gate(13.45,16.25)+gate(18,21.68),
+    mood:pick([0,'normal'],[3.5,'happy'],[7.63,'surprised'],[10.17,'sly'],[14.31,'surprised'],[15.84,'happy'],[20.45,'sly'],[22,'normal']),
+    direction:win(3,8)||win(13.4,15.78)?1:-1},cx,cy);
+  if(rod>0){
+    const l='M'+topX+' '+topY+'Q'+((topX+hookX)*.5+17*(1-strike))+' '+((topY+hookY)*.5+12)+' '+hookX+' '+hookY;
+    line(l,'#18234aab',2.8);line(l,'#fffdfa',1.23);
+    const underwater=gate(3.38,8.4,.16);
+    if(underwater){
+      e(bobX,bobY,58+14*sin(6*t),9,null,'#efffffcd',2);
+      e(bobX,bobY+3,41,7,null,'#1157876b',2)
+    }
+    save(hookX,hookY,.16*sin(u*5),rod);
+    e(0,-6,9,16,cream,ink,1.8);path('M-9 -6Q-8 -22 0 -22Q9 -22 9 -6Z',redColor);line('M0 -22V-30',ink,3);end();
+    const lured=gate(8.22,21.12,.33);
+    if(lured){
+      const giftX=lerp(hookX,cx,drop)+131*arch(14.66,15.92);
+      const giftY=lerp(hookY+50,cy-87*B-(booted?43:32),drop)-171*arch(14.66,15.92);
+      prop(booted?'boot':'fish',giftX,giftY,lured*(booted?1:.91),loose*(1-drop)+TAU*drop*1.01, !booted);
+    }
+  }
+  if(t>=20&&t<21.12)prop(booted?'boot':'fish',cx,cy-87*B-(booted?43:32),(booted?1:.91)*(1-ease(20.79,21.12)),.0628,!booted);
+  shock(p.head[0]+74,p.head[1]-58,7.74);doubt(p.head[0]+96,p.head[1]-86,10.36);
+  splash(bobX,bobY,t-3.32,.68);splash(bobX,bobY,t-8.21,1);
+  heart(cx-20,cy-200,16.66,.91);burst(cx,cy-142,t-20.79,99,true);
+  if(win(10.8,14.4)){
+    let k=phase(10.8,14.4);
+    if(k<.95)prop('fish',1460+323*k,islandY(env.panorama?998:970)+34-126*sin(PI*k),.72*gate(10.84,14.13,.36),-.9*cos(k*PI));
+    splash(1470,islandY(env.panorama?982:966),t-10.86,.51);splash(1741,islandY(env.panorama?966:942),t-13.84,.64)
+  }
+},11.7);
+
+// 3 • Fox taxi. The passenger boards just before the sprint.
+act('Rævetaxa',22,()=>{
+  const turn=4.05,back=18.41;
+  const shift=gate(1.35,4.35,.51)+gate(17.7,19.7,.54);
+  const here=win(turn,back);
+  const foxX=key([0,X],[4.67,X],[6.62,roamX(1108)],[8.07,roamX(1108)],[10.27,roamX(1604)],[10.98,roamX(1604)],[14.66,roamX(303)],[15.16,roamX(303)],[17.23,X],[22,X]);
+  const jump=105*arch(8.72,9.7)+58*arch(11.57,12.6)+83*arch(13.15,14.03);
+  const dir=win(10.62,14.92)?-1:1;
+  const move=gate(4.63,6.78,.44)+gate(7.96,10.34,.4)+gate(10.9,14.73,.54)+gate(15.16,17.3,.54);
+  const d=dir*foxX/1.26;
+  const step=d*TAU/(112+290*(1-actorSize));
+  const fY=Y-jump;
+  if(!here){
+    const p=girl({lead:arm([0,'hang'],[.81,'wave'],[1.46,'wave'],[2.2,'spell'],[3.6,'raise'],[4,'up'],[18,'up'],[19,'reach'],[19.78,'wave'],[20.6,'spell'],[21.83,'hang']),
+      near:arm([0,'hip'],[2,'shy'],[3.65,'fist'],[4,'out'],[18,'out'],[19.31,'shy'],[21,'hip']),
+      mood:pick([0,'happy'],[1.63,'wink'],[1.98,'smug'],[3.24,'laugh'],[18,'happy'],[19.38,'wink'],[19.87,'happy'],[21.2,'neutral']),
+      lean:-.13*shift,energy:shift,bend:37*arch(3.13,3.94)+19*arch(18.47,19.1),
+      jump:35*arch(3.74,4.2),tilt:.1*sin(t*2.83),lookY:.5});
+    if(t<turn)magic(p.lead[0]+26,p.lead[1]-75,gate(1.82,3.7,.58)*.76)
+  }else{
+    if(jump>1)shade(foxX,Y,112-jump*.43,.21);
+    drawFox(c,foxX,fY,1.26,u,{dir,walk:move,step,tilt:.07*sin(t*3),shadow:jump<=1,
+      mood:pick([0,'smug'],[6.32,'surprised'],[7.45,'happy'],[12.3,'smug'],[14.19,'happy'],[16.27,'surprised'],[17.1,'smug'])})
+  }
+  const onboard=gate(6.41,16.75,.91);
+  const cx=lerp(C,foxX-dir*25,onboard);
+  const cy=lerp(H,fY-103+4*cos(2*step)*move,onboard)-147*arch(6.41,7.32)-146*arch(15.84,16.75);
+  crab({mood:pick([0,'normal'],[3.61,'surprised'],[5.6,'sly'],[6.42,'happy'],[8.88,'surprised'],[10,'happy'],[14.56,'surprised'],[16.83,'happy'],[20,'normal']),
+    direction:onboard>.5?dir:-1,shadow:onboard<.01,wave:gate(5,6.51)+gate(7.52,10.44)+gate(12.05,15.54),dance:gate(17.8,21)},cx,cy,lerp(B,1.02,onboard));
+  for(let a of [turn,back]){
+    puff(X-18,Y-237,t-a,352);burst(X,Y-170,t-a,344,true);
+  }
+  for(const a of [10.64,14.92])puff(foxX,Y-90,t-a,151);
+  if(move>.2){
+    for(let i=0;i<7;i++){
+      const d=fract(t*2.55+i*.23);
+      dot(foxX-dir*(109+d*90),Y-9-33*d,9*sin(PI*d)*move,'#fff6dcb3')
+    }
+  }
+  shock(C-39,H-95,4.12,-1);heart(C-10,H-128,19.3,.9);
+},9.24);
+
+// 4 • A dance lesson. Kani watches for two beats before his own fans appear.
+function fan(x,y,scale,a){
+  prop('fan',x+43*scale*sin(a),y-43*scale*cos(a),scale,a)
+}
+act('To små vifter',20,()=>{
+  const move=gate(1.34,17.92,1.3),f=gate(.82,18.75,.65),tempo=3.36;
+  const beat=sin(tempo*t),swing=cos(tempo*t),turn=sin(tempo*t*.5);
+  const danceL=[-.93-.7*swing, -1.97-.79*turn,-2.16-.37*turn,'fist'];
+  const danceR=[1.49+.69*swing,2.52+.72*turn,2.35+.5*turn,'fist'];
+  const pause=gate(7.5,10.64,.52);
+  const amp=move*(1-pause);
+  const jump=gate(11.02,16.74,.61)*max(0,sin(tempo*t))**1.8;
+  const p=girl({
+    sway:22*turn*amp,stance:17*move,bend:amp*(14-14*beat),jump:28*jump,
+    lead:mixArm(mixArm('hang','grip',f),danceR,amp),near:mixArm(mixArm('hip','fan',f),danceL,amp),
+    lean:turn*.18*amp+pause*.1,tilt:-swing*.14*amp+pause*.2,energy:move*(.55+.33*swing),
+    mood:pick([0,'neutral'],[.7,'smug'],[1.9,'wink'],[2.32,'happy'],[4.64,'laugh'],[5.13,'happy'],[7.93,'curious'],[9.02,'surprised'],[10.33,'laugh'],[11,'happy'],[14.12,'wink'],[14.55,'laugh'],[16.62,'happy'],[18.5,'neutral']),
+    lookY:pause*.93
+  });
+  const ra=.33+.52*amp*beat,la=-.68+.65*amp*swing;
+  if(f>0){fan(...p.lead,1.16*f,ra);fan(...p.near,1.04*f,la)}
+  if(t>0.72&&t<1.6){burst(...p.lead,t-.82,100);burst(...p.near,t-.91,90)}
+  const copy=gate(8.35,18.35,.39);
+  const cx=C+37*turn*copy,cy=H-22*jump;
+  crab({mood:pick([0,'normal'],[2,'surprised'],[5.4,'sly'],[8.3,'happy'],[18.7,'normal']),dance:copy,wave:gate(3,5.9)},cx,cy);
+  for(let i of [-1,1]){
+    const fY=cy-B*(45+10*sin(7.6*u)*i+4*abs(sin(7.6*u)));
+    fan(cx+i*56,fY,.62*copy,i*(.91+.58*sin(5.5*t)));
+    burst(cx+i*62,fY-29,t-8.47,69)
+  }
+  shock(p.head[0]+91,p.head[1]-46,8.96);heart(cx,cy-133,15.2,.92);
+  for(let i=0;i<15;i++){
+    const m=i*.78+u*1.76, r=150+198*seed(i);
+    const x=X+cos(m)*r, y=Y-178+sin(m)*r*.52-76*turn;
+    if(x>770&&x<1041&&y<492)continue;
+    save(x,y,m*1.9,amp);
+    e(0,0,8,4,i%3?'#ffc9df':'#ff829c','#fff0e6',1.3);end()
+  }
+},13.52);
+
+// 5 • A lantern and a wish. Lights leave at slightly different speeds.
+function lightBalloon(x,y,scale,a){
+  if(scale<.008)return;
+  glow(x,y,137*scale,'#ffb642',.36+.07*sin(3*u));
+  prop('lantern',x,y,scale,a);glow(x,y,57*scale,'#fff690',.48);
+}
+act('Et ønske i det blå',26,()=>{
+  const fly=ease(4.64,16.5),small=ease(7.02,18.6),reach=gate(2.82,7.34,1.53);
+  if(t>6.5){
+    worldSpace();
+    for(let i=0;i<18;i++){
+      const d=phase(6.6+seed(i)*6,18.52+seed(i)*6.8);
+      const x=470+seed(i+11)*1450-d*205+sin(t*.72+i)*16;
+      const y=542-d*631+22*sin(seed(i)*TAU);
+      const sc=(.099+.37*seed(55+i))*min(1,d*11,(1-d)*11);
+      lightBalloon(x,y,sc*(.48+.52*actorSize),.11*sin(t*1.18+i))
+    }
+    end()
+  }
+  const p=girl({
+    lead:arm([0,'hang'],[1.7,'spell'],[3.28,'spell'],[4.53,'lift'],[5.92,'lift'],[7.81,'grip'],[10.34,'hang'],[12.28,'wave'],[14.07,'wave'],[15.37,'hang'],[21.62,'hang'],[22.92,'spell'],[25.91,'hang']),
+    near:arm([0,'hip'],[2.9,'shy'],[6.1,'shy'],[7.7,'hip'],[10.42,'shy'],[23.14,'shy'],[25.72,'hip']),
+    lean:-.065*reach-.072*gate(8.4,22,1.42),tilt:-.19*gate(4.3,21.32,2.4)+.04*sin(t*1.73),lookY:-.93*gate(3.12,21.9,2.56),lookX:.39+.38*sin(.6*t),
+    mood:pick([0,'neutral'],[1.02,'happy'],[3.32,'smug'],[4.74,'happy'],[7.16,'neutral'],[9.12,'curious'],[10.6,'happy'],[14.62,'wink'],[15.02,'neutral'],[19.8,'happy'],[22.5,'laugh'],[23.2,'happy'],[25.5,'neutral'])
+  });
+  const cx=C-60*gate(1.72,24.33,1.6);
+  crab({mood:pick([0,'normal'],[2,'surprised'],[4.8,'happy'],[9.6,'surprised'],[13.7,'happy'],[24,'normal']),wave:gate(10.24,14.2),lift:gate(3.8,8.36,.8),walk:gate(1.7,3.54)+gate(22.7,24.54)},cx,H);
+  let [x,y]=p.lead;
+  const release=ease(4.46,5.76);
+  const dx=lerp(lerp(x+48,1152,release),islandX(1372),fly)+13*sin(1.9*t);
+  const dy=lerp(lerp(y-118,216,release),islandY(-124),fly)+8*sin(1.32*u);
+  magic(x+21,y-62,.71*gate(.75,2.23,.52));burst(dx,dy,t-1.84,117);
+  lightBalloon(dx,dy,gate(1.8,16,.72)*1.01,.12*sin(t*2.39));
+  const sx=lerp(cx,islandX(1478),small)+15*sin(2*t),sy=lerp(H-169,islandY(-110),small);
+  lightBalloon(sx,sy,.73*gate(4.5,18.6,.6),.16*sin(t*2));
+  burst(cx,H-170,t-4.58,72);heart(cx,H-115,20.44,.9);
+  if(win(18.64,20.7)){
+    worldSpace();
+    for(let i=0;i<22;i++){
+      const f=clamp((t-18.64-.018*i)/1.53);
+      star(1570-493*f,79+224*f,19*(1-i/22)*sin(PI*f),i%2?'#fff':'#ffe6a3',.49)
+    }
+    end()
+  }
+},10.72);
+
+// 6 • A very literal application of a growth spell.
+act('Stor i slaget',21,()=>{
+  const start=ease(4.3,5.25),shrink=ease(12.38,12.95),right=ease(17.06,17.64);
+  const big=start-shrink,tiny=shrink-right;
+  const size=B+3.26*big-.78*tiny+.49*arch(4.89,5.54)+.22*arch(17.38,17.91);
+  const jump=72*arch(7.51,8.34)+62*arch(9.55,10.37)+43*arch(17.28,18.1);
+  const cx=C+42*big+big*20*sin(4*t)-109*gate(12.1,19.4,1.1);
+  const retreat=gate(4.95,12.82,1.78),girlX=X-retreat*139;
+  const p=girl({mood:pick([0,'neutral'],[.74,'smug'],[2.63,'wink'],[3.18,'happy'],[4.91,'surprised'],[7.37,'annoyed'],[9.16,'surprised'],[10.72,'smug'],[12.77,'curious'],[14.15,'sad'],[15.66,'smug'],[17.45,'laugh'],[18.49,'happy'],[20.23,'neutral']),
+    lead:arm([0,'hang'],[1.72,'spell'],[2.68,'lift'],[3.31,'throw'],[4.41,'reach'],[5.33,'wave'],[6.42,'hang'],[7.42,'point'],[9.8,'wave'],[10.54,'spell'],[11.65,'throw'],[13.21,'point'],[15.37,'spell'],[16.41,'throw'],[18,'wave'],[19.83,'hang']),
+    near:arm([0,'hip'],[2.6,'shy'],[3.5,'out'],[4.72,'hip'],[5.5,'surprise'],[6.87,'hip'],[9.47,'hip'],[10.21,'surprise'],[11.17,'hip'],[13.91,'shy'],[16.31,'out'],[17.68,'hip']),
+    tilt:.25*tiny+.08*sin(t*2),lean:key([0,0],[3.3,.15],[4.52,.04],[5.41,-.29],[6.92,-.1],[8.49,.18],[10,-.18],[11.68,.15],[13.62,.45],[14.81,.42],[15.63,-.04],[16.4,.11],[19,0]),
+    lookY:.63-.48*big+.23*tiny,jump:42*arch(4.92,5.61)+16*arch(8.35,8.68)+14*arch(10.38,10.8),
+    walk:.64*(gate(4.93,6.83,.42)+gate(11.09,12.92,.43)),step:-retreat*3.22,stance:15*big,
+    bend:25*tiny*gate(12,15.78,.74),energy:.5*big},girlX);
+  if(jump>1)shade(cx,H,36*size,.19);
+  crab({mood:pick([0,'normal'],[2.66,'surprised'],[5.76,'sly'],[7.21,'happy'],[11.45,'surprised'],[13.6,'sad'],[17.42,'happy'],[20,'normal']),
+    dance:gate(6.5,11.44,.61)+gate(17.53,20.21),wave:gate(14.1,16),shadow:jump<=1},cx,H-jump,size);
+  for(const [a,b] of [[3.06,4.32],[11.26,12.38],[16.07,17.06]]){
+    const progress=ease(a,b);
+    const px=lerp(p.lead[0]+24,cx,progress),py=lerp(p.lead[1]-71,H-70*size,progress)-122*arch(a,b);
+    magic(px,py,.71*gate(a-1.6,b+.18,.42),a);burst(cx,H-size*44,t-b,146,true)
+  }
+  shock(p.head[0]+84,p.head[1]-39,5.16);doubt(cx,H-105,13.66);
+  for(let j of [8.34,10.37])if(win(j,j+.52)){
+    let a=phase(j,j+.52);
+    for(let i=0;i<16;i++)dot(cx+(i%2?1:-1)*(150+105*a+43*seed(i)),H-54*sin(PI*a)*seed(i+11),14*(1-a),'#fff4cdce')
+  }
+  heart(cx-19,H-111,18.24,.93)
+},7.85);
+
+// 7 • Tea for two. A parasol, a cup and a crab-sized copy.
+function umbrella(hand,s,angle,shield=false){
+  if(s<.004)return;
+  const length=162*s;
+  const px=hand[0]+sin(angle)*length,py=hand[1]-cos(angle)*length;
+  prop('parasol',px,py,s,angle);
+  if(shield)glow(px,py-5,100*s,'#ffc05b',.06)
+}
+act('Te til to',25,()=>{
+  const sit=gate(.42,24.34,2),cup=gate(3.43,21.64,.77),shadeOn=gate(1.47,23.54,1);
+  const sip=gate(6.7,10.6,1.08)+gate(15.91,19.5,.97);
+  const cx=C-154*gate(1.52,23.8,2.4);
+  const opt={rest:sit,sip,tilt:.15*sip+.11*sin(t*1.21),
+    lead:arm([0,'hang'],[2.62,'hang'],[3.57,'spell'],[4.84,'tea'],[6.39,'tea'],[8,[.21,3.43,1.8,'palm']],[9.65,[.21,3.43,1.8,'palm']],[11.3,'tea'],[12.4,'spell'],[14.18,'spell'],[15.74,'tea'],[16.85,[.21,3.43,1.8,'palm']],[18.6,[.21,3.43,1.8,'palm']],[19.85,'tea'],[21.44,'tea'],[23.06,'hang']),
+    near:arm([0,'hip'],[1.82,[-.65,-2.62,-2.78,'fist']],[22.75,[-.65,-2.62,-2.78,'fist']],[24.57,'hip']),
+    lookY:.69-.61*sip,lean:.06*sit,leadFront:win(6.5,10.9)||win(15.8,19.5),
+    mood:pick([0,'neutral'],[3.14,'happy'],[5.46,'neutral'],[7.94,'sleep'],[9.9,'happy'],[11,'curious'],[12.05,'smug'],[13.12,'happy'],[14.15,'wink'],[14.53,'neutral'],[16.81,'sleep'],[18.5,'laugh'],[19.8,'happy'],[22.34,'neutral'])};
+  const p=girl({...opt,afterTails:m=>umbrella(m.near,shadeOn*1.34,.185+.036*sin(t*1.23))});
+  const [x,y]=p.lead;
+  const teaX=lerp(x+2,p.mouth[0]+7,.91*sip),teaY=lerp(y-26,p.mouth[1]+18,.92*sip);
+  prop('teacup',teaX,teaY,cup*1.11,-.18*sip);
+  burst(teaX,teaY,t-3.65,68,true);burst(teaX,teaY,t-21.14,53);
+  const plead=gate(9.12,11.43), pour=gate(11.9,21.14,.55);
+  crab({walk:gate(1.42,3.93,.44)+gate(21.3,23.8,.47),wave:plead,lift:pour,
+      mood:pick([0,'normal'],[5.5,'surprised'],[7.7,'sad'],[11.75,'surprised'],[12.79,'happy'],[16.48,'sleep'],[18.2,'happy'],[22.23,'normal'])},cx,H);
+  if(pour>0){
+    const d=ease(11.97,13.43);
+    const qx=lerp(teaX+32,cx,d),qy=lerp(teaY,H-B*87-23,d)-106*arch(11.97,13.43);
+    prop('teacup',qx,qy,pour*1.03,.095*sin(t*3));
+    burst(qx,qy,t-12.09,71,true);burst(qx,qy,t-20.92,50,true)
+  }
+  heart(cx-20,H-177,14.05,.82);heart(p.head[0]+73,p.head[1]-32,18.64,.7);
+},14.6);
+
+// 8 • A paper boat is a perfect size for the smallest member of the crew.
+act('Kaptajn Kani',24,()=>{
+  const craft=gate(.93,22,.58),cast=ease(3.11,4.78),jump=ease(5.52,6.83),returning=ease(17.37,18.82),sail=jump-returning;
+  const x=key([0,X],[4.2,X],[5.3,X],[7.25,roamX(660)],[8.79,roamX(660)],[12.78,roamX(1348)],[13.93,roamX(1348)],[17.47,X]);
+  const walk=gate(5.44,7.29,.34)+gate(8.82,12.76,.49)+gate(13.9,17.42,.51);
+  const p=girl({mood:pick([0,'neutral'],[1,'smug'],[3.1,'happy'],[5.7,'surprised'],[6.96,'laugh'],[8.75,'happy'],[13.56,'curious'],[15.5,'surprised'],[17.11,'happy'],[18.8,'laugh'],[20.65,'neutral']),
+    lead:arm([0,'hang'],[1.32,'spell'],[2.45,'spell'],[3.23,'throw'],[4.42,'point'],[5.6,'point'],[6.91,'wave'],[8.43,'wave'],[9.15,'hang'],[12.68,'point'],[13.76,'point'],[15.71,'wave'],[17.27,'lift'],[18.86,'reach'],[20.64,'hang']),
+    near:arm([0,'hip'],[2.6,'hip'],[3.5,'back'],[5.33,'hip'],[6.5,'shy'],[8.9,'hip'],[18.15,'hip'],[19.45,'shy'],[22.44,'hip']),
+    tilt:.24*gate(4.66,18.82,.8),lean:.26*arch(2.84,4.86)+.21*gate(13,15.92,.49),lookY:.88,lookX:sin(.48*t),
+    dir:win(5.3,7.37)||win(13.9,17.42)?-1:1,walk,step:(x-X)*PI/144*(win(5.3,7.37)||win(13.9,17.42)?-1:1),energy:walk*.37},x);
+  const heave=gate(4.62,21.28,.6);
+  const depart=roamX(1302),turn=roamX(442),harbour=roamX(1296);
+  let bx=key([0,depart],[6.71,depart],[11.81,turn],[13.3,turn],[17.4,harbour],[21,roamX(1692)],[22,roamX(1786)]);
+  const wake=islandY(env.panorama?993:963);
+  let by=wake-37+13*sin(3.19*t)*heave-77*arch(11.73,12.93);
+  const rock=.095*sin(3.02*t)*cast-.21*arch(11.67,12.89);
+  const tx=lerp(p.lead[0]+21,bx,cast),ty=lerp(p.lead[1]-62,by,cast)-176*arch(3.11,4.78);
+  const cX=lerp(C,bx,sail),cY=lerp(H,by-2,sail)-197*arch(5.52,6.83)-226*arch(17.37,18.82);
+  if(sail<.99)crab({wave:gate(1.72,3.64),direction:t<9?1:-1,mood:sail>.001?'happy':win(4.58,5.51)?'surprised':'normal',shadow:sail<.01},cX,cY,lerp(B,1.06,sail));
+  if(craft>0){
+    const s=1.28*craft;
+    if(heave>.01){
+      e(bx,by+37,111*heave,15,'#1849783d','#d5ffffa6',2);
+      for(let i=0;i<8;i++){
+        const d=fract(t*1.51+i*.13),z=win(6.72,12.42)?1:-1;
+        e(bx+z*(72+d*100),by+33+6*sin(3*t+i),18*(1-d),2.6*(1-d),'#dbffffb0')
+      }
+    }
+    if(cast>.6){
+      const size=s*smooth((cast-.6)/.4);
+      save(tx,ty,rock,size);
+      line('M57 0L58 -140',ink,5.6);line('M57 0L58 -140','#ffdb93',2.8);
+      const edge=9*sin(6*t);
+      path('M58 -142Q81 -152 113 -140L144 '+(-149+edge)+'L121 '+(-118+edge)+'L144 '+(-100+edge)+'Q86 -85 58 -96Z','#fa3330','#fff3c8',4);
+      star(88,-119,15,cream,.23);end()
+    }
+    // Rear fold, then passenger, then a clip of the gunwale.
+    prop('boat',tx,ty,s,rock-.11*(1-cast));burst(tx,ty,t-1.11,90);
+    if(sail>=.99){
+      crab({direction:t<12.36?-1:1,shadow:false,mood:win(11.62,13.35)?'surprised':'happy',wave:gate(7.7,10.8)+gate(14,17)},cX,cY,lerp(B,1.06,sail));
+      c.save();c.beginPath();c.rect(bx-140,by-14,280,84);c.clip();prop('boat',tx,ty,s,rock);c.restore();
+    }
+  }
+  splash(depart,wake,t-4.69,.99);splash(depart,wake,t-6.73,.63);
+  splash(turn,wake,t-12.83,.9);splash(harbour,wake,t-17.35,.64);splash(roamX(1765),wake,t-21.64,.88);
+  shock(p.head[0]+63,p.head[1]-40,5.65);heart(C,H-115,19)
+},9.78);
+
+// 9 • One perfectly ripe watermelon, divided with a flash of foxfire.
+act('Den store vandmelon',20,()=>{
+  const cx=C-92*gate(1.2,18.93,1.76),hold=gate(4.39,15.72,.7);
+  const p=girl({
+    lead:arm([0,'hang'],[1.56,'spell'],[3.29,'lift'],[4.7,'reach'],[5.54,'point'],[6.41,'raise'],[7.02,'point'],[7.8,'spell'],[11.66,'tea'],[13.1,'tea'],[15.16,'tea'],[16.5,'spell'],[18.07,'hang']),
+    near:arm([0,'hip'],[3.44,'hip'],[5.19,'shy'],[6.36,'out'],[7.11,'back'],[8.1,'hip'],[13.73,'shy'],[17.65,'hip']),
+    lean:-.13*arch(5.69,6.82)+.26*arch(6.56,7.84)-.05*gate(8.36,16.3),tilt:.08*sin(2*t),
+    mood:pick([0,'neutral'],[1,'smug'],[3,'happy'],[5.01,'curious'],[6.01,'annoyed'],[7.1,'wink'],[7.63,'smug'],[9,'happy'],[13.31,'laugh'],[14.6,'happy'],[16,'surprised'],[17.12,'laugh'],[18.9,'neutral']),
+    energy:gate(6,7.8),lookY:.44
+  });
+  const a=ease(2.87,4.97),drop=ease(7.02,8.48),hop=arch(7.02,8.48);
+  const bx=lerp(p.lead[0]+24,cx,a),by=lerp(p.lead[1]-100,509,a)+8*sin(3*t)-97*arch(2.87,4.97);
+  crab({mood:pick([0,'normal'],[1.42,'surprised'],[4,'sly'],[6.45,'surprised'],[8.49,'happy'],[12.57,'sleep'],[13.7,'happy'],[19,'normal']),
+    walk:gate(1.21,3.11,.41)+gate(17.44,19.01,.35),lift:hold,dance:gate(16,18.43)},cx,H);
+  if(t<7.06){
+    prop('melon',bx,by,1.43*ease(.98,1.78),-.42*sin(2*t)+TAU*a);
+    halo(bx,by,95,gate(1.07,6.96,.5));burst(bx,by,t-1.11,107);
+    magic(p.lead[0]+28,p.lead[1]-57,.71*gate(5.62,7.16,.33));
+  }else{
+    prop('slice',lerp(bx,p.lead[0]+17,drop)-77*hop,lerp(by,p.lead[1]-45,drop)-174*hop,1.28*(1-ease(13.91,14.53)),TAU*drop+.07*sin(3*t));
+    prop('slice',bx+99*hop,lerp(by,H-B*87-29,drop)-128*hop,1.22*(1-ease(12.88,13.64)),-TAU*drop-.08*sin(3*t))
+  }
+  if(win(6.79,7.44)){
+    let m=phase(6.79,7.44);save(cx,511,-.7);c.globalAlpha=sin(PI*m);
+    e(0,0,66+179*m,8,'#5cf5ff');e(0,0,52+163*m,4,'#fffff8');end()
+  }
+  burst(cx,509,t-7.03,153,true);
+  burst(cx,H-122,t-13.25,73);burst(p.lead[0]+15,p.lead[1]-42,t-14.29,70);
+  if(win(14.98,18.82)){
+    for(let i=0;i<8;i++){
+      const d=phase(14.98+i*.17,15.93+i*.17);
+      const x=cx+139*d+39*seed(i)*d,y=H-24-168*d*(1-d)*4+27*d;
+      if(d<1&&d>0)e(x,y,3.6,6.2,ink,null,0,t*8+i);
+      if(d>=1){
+        const scale=gate(15.93+i*.17,18.76,.31);
+        e(x-7,y-8,13*scale,5*scale,'#629446','#324e52',1,.63);e(x+6,y-9,11*scale,5*scale,'#9bcd47','#324e52',1,-.82)
+      }
+    }
+  }
+  heart(cx,H-114,13.72,.84)
+},3.78);
+
+// 10 • A brief summer shower. Two parasols, one much too small.
+act('En byge på øen',22,()=>{
+  const move=gate(4.31,18.67,2.22),cx=C-228*move,shade=gate(3.58,17.56,.74);
+  const petite=gate(7.3,15.85,.56);
+  const opt={mood:pick([0,'neutral'],[1.6,'curious'],[2.8,'surprised'],[4.34,'happy'],[6.3,'sad'],[7.14,'smug'],[8.17,'happy'],[13.7,'curious'],[14.7,'happy'],[16.1,'wink'],[16.7,'happy'],[20.85,'neutral']),
+    lead:arm([0,'hang'],[2.24,'spell'],[3.51,'wave'],[4.34,[1.26,2.84,2.82,'fist']],[16.66,[1.26,2.84,2.82,'fist']],[18.86,'spell'],[21.51,'hang']),
+    near:arm([0,'hip'],[2.76,'shy'],[3.45,'surprise'],[4.44,'hip'],[6.8,'waist'],[7.82,'fan'],[9.57,'hip'],[14.86,'shy'],[20.32,'hip']),
+    tilt:key([0,0],[1.68,-.24],[3,-.08],[5.36,.1],[6.48,.22],[8.74,.19],[13,-.11],[14.5,-.21],[19,-.12],[21,0]),
+    lookY:-.67+.1*sin(t*2.7)+1.58*gate(4.6,12.23,.7),lean:.12*gate(4.74,9.42,.8),bend:20*arch(2.71,3.65)+6*shade,
+    energy:gate(2.57,4.25,.25)*.46,wind:env.wind
+  };
+  const p=girl({...opt,afterTails:m=>umbrella(m.lead,shade*1.34,-.38+.029*sin(4*t),true)});
+  crab({walk:gate(4.33,6.46,.42)+gate(16.42,18.84,.5),mood:pick([0,'normal'],[2.3,'surprised'],[3.8,'sad'],[7.55,'surprised'],[8.1,'happy'],[20.83,'normal']),
+    lift:petite,dance:gate(16.19,20.36),direction:win(14.67,18.81)?1:-1},cx,H);
+  umbrella([cx-29*B,H-82*B],petite*.64,.21+.037*sin(3.11*t));
+  burst(cx,H-174,t-7.49,87,true);heart(cx+46,H-268,9.3,.99);
+  shock(p.head[0]+88,p.head[1]-36,2.73);heart(p.head[0]+83,p.head[1]-84,17.26,.68);
+},9.84);
+acts.at(-1).rain=true;
+
+// 11 • Dreams are drawn in drifting soap bubbles.
+function dream(x,y,s,fromX,fromY,inside){
+  if(s<.015)return;
+  for(let i=1;i<=3;i++){
+    const f=i*.19;
+    dot(lerp(fromX,x,f)+7*sin(1.7*t+i),lerp(fromY,y,f),s*(5+4*i),'#fffbefcf','#8d647b',1.8)
+  }
+  save(x,y,.035*sin(u*2),s);
+  dot(0,0,89,'#fffaedf0','#815068',2.4);
+  line('M-66 -32Q-55 -58 -24 -69','#fff',8);dot(-72,-12,4,'#fff');
+  inside();end()
+}
+act('En lur i solen',27,()=>{
+  const ready=3.12,back=23.79;
+  const cx=C-224*gate(4.79,22.94,2.52);
+  if(win(ready,back)){
+    const snooze=win(5.33,20.63);
+    const p=drawFox(c,X-31,Y,1.52,u,{mood:snooze?'sleep':t<6?'happy':win(20.64,21.61)?'surprised':'smug',tilt:.11*sin(1.8*u)});
+    if(win(7.5,20.92)){
+      const d=gate(7.5,20.84,.85);
+      dream(802+16*sin(t),444+8*cos(2*t),d*1.17,941,666,()=>{
+        if(t<14.19)prop('onigiri',0,0,1.27+.055*sin(t*4),.15*sin(u*2));
+        else crab({mood:'sly',lift:1,shadow:false},0,58,.93);
+        if(t>=14.19)prop('onigiri',0,-44,.53,-.06);
+        burst(0,0,t-14.19,74)
+      });
+      dream(1242+9*cos(t),493+13*sin(1.27*t),gate(9.3,19.86,.79),cx,H-107,()=>{
+        if(t<14.15)prop('fish',2,2,1.09,.16*sin(2*t),true);
+        else prop('boot',0,-3,1.06,.21*sin(t*3));
+        burst(2,2,t-14.11,65)
+      })
+    }
+    if(t>20)shock(1032,535,20.7,-1,.89)
+  }else{
+    girl({rest:.7*gate(1.14,25,.89),lead:arm([0,'hang'],[1.9,'tea'],[3.4,'hang'],[23,'hang'],[25.63,'wave'],[26.7,'hang']),
+      near:arm([0,'hip'],[1.12,'shy'],[1.82,'yawn'],[3.4,'shy'],[24.7,'shy'],[26.4,'hip']),
+      mood:pick([0,'neutral'],[.93,'sleep'],[23.78,'happy'],[25,'wink'],[25.74,'happy'],[26.34,'neutral']),
+      tilt:.22*gate(1.26,24.45),lean:-.14*gate(1.43,24.36,.74)
+    })
+  }
+  crab({walk:gate(4.8,7.53)+gate(20.34,23.12),mood:pick([0,'normal'],[3.1,'surprised'],[4.64,'happy'],[7.94,'sleep'],[19.96,'surprised'],[21.51,'annoyed'],[24,'happy'],[26,'normal']),direction:win(20.09,22.7)?1:-1},cx,H);
+  for(let v of [ready,back]){puff(X-40,Y-177,t-v,267);burst(X,Y-245,t-v,204,true)}
+  shock(cx+54,H-111,19.95,.5,.75);
+  heart(C+14,H-128,24.43,.7)
+},12.55);
+
+// 12 • Island air mail. A goggled gull steals lunch but gets a stowaway.
+act('Luftpost',25,()=>{
+  const visit=gate(2.56,22.4,.51);
+  const left=islandX(env.panorama?-1190:-201),right=islandX(env.panorama?3110:2185);
+  const dive=key([0,left],[2.43,left],[6.88,C],[7.56,C],[10.23,islandX(704)],[11.28,islandX(704)],[14.5,islandX(1543)],[15.4,islandX(1543)],[17.71,C],[18.89,C],[22.87,right]);
+  const dir=win(7.43,10.76)||win(14.86,18.18)?-1:1;
+  const sky=y=>islandY(y+112*(1-actorSize));
+  const height=key([0,sky(234)],[3.83,sky(235)],[5,sky(241)],[6.85,625],[7.41,625],[9.87,sky(229)],[11.16,sky(234)],[13.17,sky(231)],[14.28,sky(272)],[15.36,sky(308)],[17.8,625],[19.1,625],[21.5,sky(194)])+9*sin(t*4.05);
+
+  const glide=gate(6.9,18.34,.62);
+  const duck=gate(8.08,10.6,.59)+gate(11.44,13.69,.47);
+  const p=girl({
+    lead:arm([0,'hang'],[1.26,'spell'],[2.5,'reach'],[3.27,'point'],[4.92,'hang'],[5.46,'hang'],[6.1,'point'],[7.4,'wave'],[8.45,'hang'],[12.6,'hang'],[13.82,'raise'],[17.4,'point'],[19.53,'wave'],[22.62,'wave'],[24.48,'hang']),
+    near:arm([0,'hip'],[3.94,'hip'],[6.03,'shy'],[7.53,'surprise'],[8.4,'shy'],[13.19,'shy'],[15.37,'hip'],[22.13,'shy'],[24.1,'hip']),
+    lookX:lerp(.42,(dive-X)/430,visit),lookY:.75-1.6*glide,tilt:.13*cos(1.8*t)-glide*.13,
+    lean:.19*gate(2,4.14,.6)-.12*gate(7,8.2)+.18*duck,bend:0,rest:duck,
+    mood:pick([0,'neutral'],[1.2,'happy'],[5.14,'curious'],[6.56,'surprised'],[8.27,'annoyed'],[11,'surprised'],[13.77,'annoyed'],[17.84,'happy'],[19.59,'laugh'],[22.62,'wink'],[23.23,'neutral'])
+  });
+  const cx=lerp(C,dive,glide),cy=lerp(H,height+188,glide);
+  if(glide>.1)shade(cx,H,51,.1);
+  crab({lift:gate(2.34,20.71,.66),mood:pick([0,'normal'],[1.76,'happy'],[6.49,'surprised'],[9.01,'angry'],[13.9,'sly'],[17.54,'happy'],[23,'normal']),
+    shadow:glide<.09,direction:glide>.12?dir:-1,dance:gate(21.3,24.51)},cx,cy,B);
+  const f=ease(1.75,3.47);
+  const bx=lerp(p.lead[0]+23,cx,f),by=lerp(p.lead[1]-74,cy-147,f)-208*arch(1.75,3.47);
+  prop('onigiri',bx,by,.99*gate(.75,20.62,.49),TAU*f+.1*sin(t*3.2));
+  burst(bx,by,t-.81,79);burst(cx,cy-138,t-20.3,95);
+  if(win(2.45,22.88)){
+    const s=1.18;
+    drawGull(c,dive,height,s,u,{dir,fly:1,shadow:false,tilt:.15*sin(t*2.7),mood:pick([0,'smug'],[8.11,'surprised'],[10.24,'annoyed'],[15.64,'surprised'],[17.1,'annoyed'],[19.25,'happy'])});
+    for(let n of [7.43,10.76,14.86,18.18])if(win(n-.31,n+.64))puff(dive,height-65,t-n,95);
+    shock(dive+dir*94,height-147,8.32,dir,.66)
+  }
+  shock(p.head[0]+78,p.head[1]-39,6.82);heart(cx,cy-108,21.44,.78)
+},14.2);
+
+// 13 • The summer festival. Every spark has a ballistic trajectory.
+function chrysanthemum(x,y,age,r,colors,style){
+  if(age<-.95||age>2.91)return;
+  if(age<0){
+    for(let j=0;j<14;j++){
+      const d=clamp(1+(age-j*.012)/.95),q=1-(1-d)**1.56;
+      const X=x+46*(1-q),Y=lerp(519,y,q);
+      if(d>0)dot(X,Y,(1-j/15)*4.2,colors[j%2])
+    }
+    return;
+  }
+  const time=age/2.88,fade=1-easeFraction(time,.43,1);
+  glow(x,y,r*.84,colors[0],.46*max(0,1-age*1.76));
+  for(let ring=0;ring<2;ring++){
+    let count=ring?28:51;
+    for(let i=0;i<count;i++){
+      const a=i/count*TAU+.02*seed(i)+ring*.16;
+      const size=r*(ring?.58:1)*(.88+.21*seed(i+61*ring));
+      const shape=style===1?.79+.215*cos(a*5-.74):1;
+      const vx=cos(a)*size*shape,vy=sin(a)*size*shape;
+      const move=f=>1-Math.exp(-max(f,0)*2.12);
+      const ix=x+vx*move(age),iy=y+vy*move(age)+18*age*age;
+      const co=colors[(ring+i%2)%colors.length];
+      save();c.globalAlpha*=fade*(.62+.37*abs(sin(t*11+i)));
+      const d=max(0,age-.16);
+      line('M'+(x+vx*move(d))+' '+(y+vy*move(d)+18*d*d)+'L'+ix+' '+iy,co,3.15*fade+.5);
+      if(!(i%5))star(ix,iy,(10+5*sin(14*t+i))*fade,cream,.42);
+      else dot(ix,iy,2.62*fade,co);
+      end()
+    }
+  }
+}
+function easeFraction(t,a,b){return smooth((t-a)/(b-a))}
+act('Sommerfesten',26,()=>{
+  const golds=['#ffaf53','#fff7a4','#fff0d6'],pinks=['#ff848d','#ffe4f9','#ef84f7'],blue=['#6cffff','#eeffff','#5fabff'];
+  const shots=[[1320,223,3.3,191,golds],[560,206,5.25,155,pinks],[1544,261,6.43,143,blue],
+    [1141,153,8.4,135,pinks],[1433,217,9.34,202,golds],[602,243,11.31,184,blue],
+    [1288,311,13,121,blue],[1592,156,14.1,145,pinks],[691,147,15.46,136,golds],[495,273,16.9,121,pinks],
+    [1124,185,18.21,151,blue],[1532,178,18.8,154,pinks],[1341,231,19.36,212,golds]];
+  worldSpace();
+  for(let i=0;i<shots.length;i++){
+    const [x,y,a,r,col]=shots[i];chrysanthemum(x,y,t-a,r,col,(i+variant)%2)
+  }
+  end();
+  const rest=gate(4.53,24.81,1.84),cx=C-218*gate(5.87,24.42,2.73);
+  const p=girl({rest,tilt:-.18*sin(.71*t)**2-.05,lean:-.08*rest,lookY:-.96,lookX:.43+.4*sin(1.58*t),
+    mood:pick([0,'neutral'],[1.48,'smug'],[3.11,'happy'],[6.27,'surprised'],[6.98,'happy'],[10.32,'neutral'],[12.4,'happy'],[14.23,'wink'],[14.66,'neutral'],[16.52,'surprised'],[17.28,'happy'],[19.76,'laugh'],[21.61,'happy'],[24.9,'neutral']),
+    lead:arm([0,'hang'],[1.09,'spell'],[2.1,'lift'],[2.44,'raise'],[3.62,'wave'],[4.7,'hang'],[9.62,'hang'],[11.12,'point'],[12.66,'hang'],[17.74,'hang'],[18.4,'wave'],[20.87,'wave'],[22.36,'hang']),
+    near:arm([0,'hip'],[2.12,'back'],[3.3,'shy'],[5.9,'hip'],[9.32,'shy'],[22.78,'shy'],[25,'hip'])
+  });
+  if(t<3.49)magic(lerp(p.lead[0]+15,islandX(1320),ease(2.16,3.34)),lerp(p.lead[1]-58,islandY(223),ease(2.16,3.34))-81*arch(2.16,3.34),.83*gate(.51,3.39,.31));
+  crab({walk:gate(5.86,8.62)+gate(21.61,24.53),wave:gate(9.34,11.5),dance:gate(15.8,21.5),
+    mood:pick([0,'normal'],[3.25,'surprised'],[5.54,'happy'],[9,'surprised'],[11.61,'happy'],[18.2,'surprised'],[19.8,'happy'],[24.91,'normal'])},cx,H);
+  heart(cx-30,H-132,20.21,.88);heart(p.head[0]+66,p.head[1]-42,21.06,.83)
+},19.94);
+
+// 14 • The world's least convincing ghost.
+function ghost(x,y,s,a,mood){
+  if(s<.01)return;
+  save(x,y,a,s);
+  const g=c.createLinearGradient(-55,-114,42,12);g.addColorStop(0,'#fffef3');g.addColorStop(.52,'#eff5ff');g.addColorStop(1,'#bdb3eb');
+  const q=new Path2D('M-80 2Q-72 -12 -65 -72C-60 -145 54 -160 65 -73Q73 -14 80 2');
+  for(let i=0;i<5;i++){
+    let h=8+6*sin(5*t+i);
+    q.quadraticCurveTo(64-i*32,h*2,48-i*32,0)
+  }q.closePath();
+  path(q,g,'#49395e',2.45);
+  path('M-51 -77Q-27 -128 17 -120Q-26 -115 -51 -77','#fff');
+  for(let i of [-1,1]){
+    save(38*i,-70,.31*i);
+    e(0,0,10,mood==='sleep'?2:16,'#30244a');if(mood!=='sleep')dot(-3,-6,3,'#fff');
+    end();e(i*44,-48,11,5,'#ffb4b1')
+  }
+  if(mood==='surprised')e(0,-46,10,14,'#413558');
+  else line('M-17 -50Q-8 -35 0 -48Q8 -35 17 -50','#442e53',4);
+  path('M0 -131Q-32 -128 -26 -151Q-10 -156 0 -131Q29 -148 33 -130Q18 -116 0 -131','#9ac74c','#354437',2.3);
+  line('M-17 -144L0 -131L21 -132','#537332',2.1);
+  end()
+}
+act('Hvem sagde bøh?',28,()=>{
+  const hiding=gate(1.7,23.57,1.32);
+  const hideX=key([0,C],[1.84,C],[3.22,1757],[5.91,1757],[10.23,1185],[11.27,1185],[14.12,1023],[15.48,1023],[17.31,1415],[20.7,1415],[23.53,1757],[24.52,1757],[27.31,C]);
+  const cx=hideX+9*sin(t*4)*hiding;
+  const hover=gate(5.52,20.44,.68);
+  const y=H-(37+24*sin(3.76*t))*hover-82*arch(14.1,14.95)-19*gate(2.26,6,.42);
+  const spooked=arch(14.16,15.11),look=gate(9.68,16.75,1.42);
+  const p=girl({
+    lead:arm([0,'hang'],[1.41,'spell'],[4.13,'lift'],[6.7,'hang'],[11.51,'hang'],[12.64,'point'],[13.82,'point'],[14.57,'wave'],[15.44,'grip'],[16.96,'point'],[19.15,'point'],[20.16,'wave'],[22.13,'wave'],[23.18,'hang'],[26.19,'hang']),
+    near:arm([0,'hip'],[2.3,'shy'],[6.87,'hip'],[12.81,'shy'],[13.87,'shy'],[14.5,'surprise'],[15.8,'hip'],[17.23,'hip'],[18.84,'shy'],[23.1,'shy'],[25.19,'hip']),
+    lookY:-.65+1.5*gate(9.59,26.61,1.21),
+    lean:.2*gate(10.43,14.49,.5)-spooked*.38+ .21*gate(16,19,.68),
+    tilt:-.15+.2*look+.08*sin(2*t),jump:78*spooked,bend:27*arch(15.06,15.48),
+    mood:pick([0,'neutral'],[.76,'curious'],[2.76,'happy'],[4.88,'neutral'],[7.06,'sleep'],[9.47,'curious'],[13.94,'surprised'],[15.36,'annoyed'],[17.28,'smug'],[18.34,'laugh'],[19.82,'wink'],[20.4,'happy'],[25.2,'neutral']),
+    energy:spooked,rest:gate(5.49,14.22,1.6)*.92
+  },X-78*gate(13.71,17.92,1.1));
+  if(t<10){
+    const flight=ease(3.12,9.52);
+    for(let i=0;i<3;i++){
+      const a=i/3*TAU+2*u;
+      magic(lerp(p.lead[0]+28,islandX(1428),flight)+56*cos(a),lerp(p.lead[1]-71,islandY(58),flight)+39*sin(a*1.04),gate(1.27+i*.21,8.35+i*.32,.63)*.39,i*6)
+    }
+  }
+  if(!win(3.8,17.45)){
+    crab({direction:win(1.7,4.2)||win(19,24)?1:-1,walk:gate(1.73,3.54)+gate(20.62,23.7)+gate(24.4,27.5),
+      mood:pick([0,'sly'],[17.18,'surprised'],[18.4,'sad'],[20.3,'angry'],[25.58,'happy']),wave:gate(25.71,27.19)},cx,y);
+  }
+  if(win(3.8,18.6)){
+    shade(cx,H,64,.18);
+    const f=ease(17.33,18.55);
+    ghost(cx+214*f,y-23-274*f,1.11*(1-f),.13*sin(3*t)+3.6*f,win(16.37,18.52)?'surprised':'normal');
+    if(t<17.45)for(let i of [-1,1]){
+      e(cx+i*29,y-13,17,9,'#fe5c46',ink,2.1,.19*i)
+    }
+  }
+  puff(cx,728,t-3.82,119);shock(cx-47,y-186,13.93,-1,.88);
+  shock(p.head[0]+73,p.head[1]-55,14.21);
+  const a=ease(16.39,17.29);
+  if(win(16.03,17.51))magic(lerp(p.lead[0]+42,cx,a),lerp(p.lead[1]-26,y-94,a),gate(16.03,17.51,.21)*.62);
+  burst(cx,H-116,t-17.32,187,true);
+  heart(C+22,H-139,26.13,.77)
+},11.6);
+
+// 15 • Hand-painted koi windsock. The wind moves down the cloth in a wave.
+function carp(x,y,s,angle){
+  if(s<.01)return;
+  save(x,y,angle,s);
+  const spine=k=>13*sin(4*t-.021*k)+7*sin(2.3*t-.043*k);
+  const top=spine(176),endY=spine(249);
+  const d='M0 -46 C66 -58 117 '+(top-28)+' 187 '+(top-22)+' Q224 '+(endY-24)+' 259 '+(endY-45)+' L235 '+endY+' L260 '+(endY+44)+' Q221 '+(endY+20)+' 187 '+(top+21)+' C117 '+(top+31)+' 66 59 0 46Z';
+  const g=c.createLinearGradient(0,-45,0,48);g.addColorStop(0,'#ff9055');g.addColorStop(.4,'#f03738');g.addColorStop(1,'#a72e58');
+  path(d,g,ink,2.8);
+  c.save();c.clip(new Path2D(d));
+  path('M0 16 Q63 55 145 22T288 6L284 89H0','#ffdfab');
+  for(let i=0;i<6;i++)for(let j=0;j<4;j++){
+    const u=68+i*22,v=(j-1.6+(i%2)*.5)*22+spine(u)*i/6;
+    save(u,v,0,1.02-i*.052);line('M-6 -12Q11 -12 12 0Q11 12 -6 12','#ffd795',3.3);line('M0 -6Q12 0 0 7','#922945',2.6);end()
+  }
+  for(let i=-1;i<=1;i++){
+    const q='M187 '+(top+17*i)+'Q221 '+(endY+15*i)+' 267 '+(endY+39*i);
+    line(q,'#ffc156',5)
+  }end();
+  path('M-5 -54Q13 -60 22 -41V41Q12 59 -5 54Z','#fff1d2',ink,2.4);
+  e(-4,0,14,54,ink,'#ffd181',5);
+  dot(42,-7,22,cream,ink,2.5);dot(40,-8,15,gold,ink,2);dot(38,-10,11,ink);dot(34,-14,5,cream);
+  path('M48 13Q75 8 100 19Q91 32 65 34Z','#ffb04f',ink,2);
+  line('M58 19L85 21 M65 25L83 26','#f3482d',2.5);
+  line('M-4 -46L-40 1L-4 44','#633443',2);
+  end()
+}
+act('Medvind',31,()=>{
+  const walk=gate(.42,5.25,.84)+gate(21.3,25.89,.8);
+  const x=key([0,X],[.5,X],[5.1,1190],[21.5,1190],[25.77,X]);
+  const reelIn=ease(20.13,26.27),rise=ease(2.68,7.27),size=gate(1.67,28.22,1.19);
+  const tug=gate(7,22.64,.73);
+  const p=girl({walk:walk*.88,lockLead:size,step:(x-X)*PI/142,lead:arm([0,'hang'],[1.62,'grip'],[3.4,'grip'],[6.88,'raise'],[9,'grip'],[10.31,'raise'],[15.04,'grip'],[18.79,'raise'],[21.18,'grip'],[25.73,'grip'],[27.11,'spell'],[29.46,'hang']),
+    near:arm([0,'hip'],[2.46,'waist'],[6.32,'out'],[8.91,'waist'],[12.76,'out'],[17.61,'waist'],[21.47,'shy'],[24.11,'waist'],[28.18,'hip']),
+    mood:pick([0,'neutral'],[1.51,'happy'],[5.03,'curious'],[7.24,'happy'],[9.81,'surprised'],[11.02,'laugh'],[12.8,'happy'],[17.73,'smug'],[19.48,'surprised'],[21.8,'happy'],[24,'wink'],[24.54,'happy'],[29.1,'neutral']),
+    lookY:.28-1.14*tug,tilt:-.14*tug+.08*sin(1.6*t),lean:-.22*tug+.053*sin(t*1.29),energy:.37*tug,
+    stance:tug*12,wind:.37+.54*tug},x);
+  const k=rise-reelIn;
+  let bx=lerp(p.lead[0]+85,islandX(1498-138*(1-actorSize))+48*sin(t*1.48),k),by=lerp(p.lead[1]-76,islandY(210+164*(1-actorSize))+35*sin(t*1.72),k);
+  const angle=-.23+.14*sin(t*2.39),s=size*(.81+.28*k);
+  const [rx,ry]=p.lead;
+  const ax=bx-40*cos(angle)*s,ay=by-40*sin(angle)*s;
+  if(s>.001){
+    const d='M'+rx+' '+ry+'Q'+((rx+ax)/2+24*k)+' '+((ry+ay)/2+56*k)+' '+ax+' '+ay;
+    line(d,ink,2.75);line(d,cream,1.45);
+    carp(bx,by,s,angle)
+  }
+  const up=gate(8.7,20.74,1.24);
+  const cx=lerp(C,ax+36*sin(t*3),up),cy=lerp(H,ay+139+7*sin(t*6),up)-116*arch(8.7,9.94)-98*arch(19.5,20.74);
+  if(up>.03){
+    const r=B-.21*up;
+    line('M'+(cx-30*r)+' '+(cy-76*r)+'L'+ax+' '+ay+'L'+(cx+30*r)+' '+(cy-76*r),'#b33840',3*up);
+    dot(ax,ay,5*up,gold,ink,1.18);
+    shade(cx,H,37,.1)
+  }
+  crab({lift:up,direction:t<14.21?1:-1,shadow:up<.015,mood:pick([0,'normal'],[2.56,'surprised'],[6.24,'sly'],[9.32,'surprised'],[10.9,'happy'],[18.4,'surprised'],[20.81,'happy'],[29,'normal']),
+    dance:gate(21.1,24.61),wave:gate(4.4,6.45)},cx,cy,B-.21*up);
+  burst(bx,by,t-1.98,105);burst(bx,by,t-27.66,128,true);shock(p.head[0]+69,p.head[1]-51,9.65);
+  heart(cx-91,cy-96,14.71,.91);heart(cx,H-125,22.56,.86)
+},11.65);

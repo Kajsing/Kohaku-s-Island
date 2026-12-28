@@ -1,0 +1,65 @@
+RÆVEØEN 0.9   ·   MENS KOHAKU SOVER
+Pauseskærm til Windows x64
+
+
+Prøv pauseskærmen
+
+1. Pak hele ZIP-filen ud. Lad Raeveoen.scr, Raeveoen.html og begge
+   DLL-filer ligge i samme mappe.
+2. Dobbeltklik på Raeveoen.scr. Hver skærm viser Øliv uden lyd og
+   begynder med en tilfældig historie og sin egen lysfase.
+3. Flyt musen lidt, klik eller tryk på en tast for at stoppe.
+
+Raeveoen.scr er et usigneret Windows-program. Du behøver ikke vælge
+»Installér«. En almindelig start ændrer hverken din faste pauseskærm,
+skærmlåsen eller indstillingerne for automatisk start.
+
+Du skal bruge Windows x64, .NET Framework 4.8 og Microsoft Edge
+WebView2 Runtime. Programmet installerer ingen af delene. Du kan også
+åbne Raeveoen.html direkte i Edge eller Chrome. Her kan du selv vælge
+historier, lys, lyd og figurstørrelse. Tryk N i browseren for at
+starte »Mens Kohaku sover« fra nr. 76. Med K åbner du Kanis bog.
+Med T ser du de fem små traditioner, én ad gangen. J går til de
+fem mellemspil ved revet. R åbner minderne fra revet, V minderne
+om venskabet. De genveje gælder kun i browseren.
+
+
+Hvor bliver minderne gemt?
+
+Windows og browseren har hver sin ø. I fuld skærm gemmer programmet
+øens minder i denne fil i din brugerprofil.
+
+    %LOCALAPPDATA%\Raeveoen\oens-minder-09.txt
+
+Filen rummer 21 tal om øens alder, vejr, afspilningstid, afsluttede
+historier, fund, de tre bøger med minder og de fem små traditioner.
+Hvis der endnu ikke er en gyldig 0.9-fil, leder programmet efter
+en ø fra 0.8, derefter 0.7, 0.6 og til sidst 0.5. De gamle filer
+forbliver urørte.
+
+Alle skærme starter med de samme minder. Derefter lever øen sit eget
+liv på hver skærm. Programmet samler fundene og minderne fra
+alle skærme til næste besøg. Det bruger den længste afspilningstid,
+så tiden går lige hurtigt med én og med flere skærme. Når du stopper,
+kan de sidste sekunder mangle. Den lille forhåndsvisning i Windows
+hverken læser eller gemmer dine minder.
+
+Når en af historierne 76–90 slutter, flytter Kani ind i sin
+kokosnød. Efter et døgn er stuen indrettet. Derefter kommer der
+gardiner, en postkasse og til sidst en lanterne. Det tager fem døgn.
+
+Et døgn efter den første afsluttede historie fra revet er der en
+ekstra siddeplads ved Sumis hule. Efter tre døgn er der plads til alle
+tre. Tiden går også, mens pauseskærmen er lukket.
+
+Hvis du har stillet uret tilbage, kan et minde være dateret mere end
+et døgn ude i fremtiden. Næste gang du åbner øen, bruger programmet
+det aktuelle tidspunkt for den berørte dato. Fund og afspilningstid
+bliver bevaret.
+
+WebView2 bruger et privat vindue pr. skærm og kan efterlade lokale
+arbejdsfiler i %LOCALAPPDATA%\Raeveoen\WebView2.
+
+Begge DLL-filer kommer fra Microsoft. Se WebView2-LICENSE.txt og
+WebView2-NOTICE.txt for licens og tredjepartsoplysninger. I mappen
+kilde finder du Windows-koden og vejledningen BUILD.md.

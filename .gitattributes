@@ -1,0 +1,12 @@
+# The HTML builder embeds source bytes verbatim. Keep the existing line
+# endings on every platform, including historical screening snapshots.
+work/** -text
+outputs/** -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.wav binary
+*.zip binary
+*.ico binary
+/outputs/**/*.html binary

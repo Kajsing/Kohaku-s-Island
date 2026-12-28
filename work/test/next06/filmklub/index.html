@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="da">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src file:">
+<title>Lokal visning</title>
+<style>body{margin:0;background:#000}video{display:block;width:100vw;height:100vh}</style>
+<video muted playsinline preload="auto"></video>
+<script>
+const v = document.querySelector("video")
+const events = []
+let began, end, lastUpdate, lastT, largestGap=0, biggestDrift=0, updates=0
+const tracks = list => list ? Array.from(list, t => ({kind:t.kind,label:t.label,language:t.language,mode:t.mode})) : null
+const check = () => {
+    const q = v.getVideoPlaybackQuality()
+    return {
+        wallUTC:new Date().toISOString(), elapsed:(began===undefined ? 0 : (end??performance.now())-began)/1000,
+        t:v.currentTime,duration:v.duration,paused:v.paused,muted:v.muted,ended:v.ended,rate:v.playbackRate,
+        error:v.error?.message,visibility:document.visibilityState,dimensions:[v.videoWidth,v.videoHeight],
+        readyState:v.readyState,networkState:v.networkState,events,
+        text:tracks(v.textTracks),video:tracks(v.videoTracks),audio:tracks(v.audioTracks),
+        frames:q.totalVideoFrames,dropped:q.droppedVideoFrames,corrupt:q.corruptedVideoFrames,decoded:v.webkitDecodedFrameCount,
+        updates,largestGap,biggestDrift
+    }
+}
+function event(e){
+    const clock=performance.now()
+    if(e.type==="playing"&&began===undefined) began=clock
+    if(e.type==="ended") end=clock
+    events.push({type:e.type,t:v.currentTime,clock,visibility:document.visibilityState})
+}
+for(const name of "loadstart loadedmetadata loadeddata canplay play playing waiting pause stalled suspend ratechange seeking seeked ended error abort".split(" ")) v.addEventListener(name,event)
+document.addEventListener("visibilitychange",event)
+v.addEventListener("timeupdate",()=>{
+    const now=performance.now()
+    if(lastUpdate!==undefined && began!==undefined){
+        const dt=(now-lastUpdate)/1000
+        largestGap=Math.max(largestGap,dt)
+        biggestDrift=Math.max(biggestDrift,Math.abs((v.currentTime-lastT)-dt))
+    }
+    lastUpdate=now
+    lastT=v.currentTime
+    updates++
+})
+v.src="../../../../outputs/Raeveoen-06/Visningen.mp4"
+</script>
+</html>

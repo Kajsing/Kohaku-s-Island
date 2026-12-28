@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="da"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ræveøen 0.6 · Strandpost</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0d1222;--bg:#141b31;--sep:#313951;--ink:#ffeedb;--body:#e3e7f3;--dim:#b3bed4;--gold:#ffda99;--mint:#9ae3d9;--rose:#ffafa2}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 38% -18%,#343654 0,transparent 58%),linear-gradient(100deg,#15182c,var(--base) 64%);color:var(--body);font:16px/1.49 'Segoe UI',sans-serif}
+button,select{cursor:pointer;color:inherit;background:none;border:0;border-radius:8px;font:inherit;line-height:1.2;padding:0}
+button:hover{background:#ffffff0d}button:focus-visible,canvas:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p,h4{margin:0}h1,h2,h4{line-height:1.16;font-family:Georgia,serif;color:var(--ink);font-weight:400}
+h1{font-size:clamp(23px,2.1vw,34px)}h2{font-size:clamp(25px,2.1vw,38px)}h3{font-size:18px;font-weight:600;letter-spacing:-.3px}h4{font-size:26px}
+b{font-weight:600}small{display:block;color:var(--gold);letter-spacing:1.75px;font-size:11px;font-weight:650;text-transform:uppercase;line-height:1.4;margin-bottom:4px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex-shrink:0}
+header,main{max-width:1840px;margin:auto;padding-inline:clamp(17px,3.8vw,72px)}
+header,.brand,.headright,.sceneTop,.action,.tabs,.bar,.transport,.toolgroup,.vitals,.judgeName,.jump,.profile,.crumbs,.dialogTop,.grade,.listFoot,.tiny,.nextrow,.program{display:flex;align-items:center}
+header{padding-block:22px;border-bottom:1px solid var(--sep);gap:18px;justify-content:space-between}
+.brand{gap:15px}.brand>svg{width:53px;height:53px;stroke:none}
+.headright{gap:24px}.tiny{gap:10px;font-size:14px;color:var(--dim)}.tiny span+span{border-left:1px solid #536078;padding-left:10px}
+.action{gap:8px;padding:10px 12px;justify-content:center;white-space:nowrap;font-size:14px}.dark{background:#182039;border:1px solid #3c4761}.light{background:var(--gold);color:#32223d;font-weight:600;border:1px solid transparent}.light:hover{background:#ffe5bd}
+main{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(375px,1fr);column-gap:clamp(26px,3.1vw,65px);padding-block:clamp(23px,2vw,38px)}
+section{min-width:0}#left{align-self:start;position:sticky;top:17px}
+.sceneTop,.bar,.nextrow,.dialogTop,.listFoot,.judgeName{justify-content:space-between;gap:12px}
+.sceneTop,.bar{min-height:62px;margin-bottom:15px}
+.toolgroup{gap:8px}.circle{border-radius:50%;border:1px solid #536078;width:38px;height:38px;display:grid;place-items:center;flex:none}
+.screen{background:#101627;border-radius:15px;overflow:hidden;box-shadow:0 12px 40px #03081630;position:relative}
+canvas{display:block;width:100%;height:auto;cursor:pointer;background:#0a1020;aspect-ratio:16/9}
+.screen:fullscreen{border-radius:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#050914}
+.screen:fullscreen canvas{width:100%;height:100%;object-fit:contain}
+.transport{gap:14px;padding:13px 15px;background:#1a2138}
+#play{background:var(--cream,#ffecda);color:#211e39;border:none}.play svg,#play svg,.jump svg{fill:currentColor;stroke:none;width:16px;height:16px}
+#progress{flex:1;min-width:40px;height:20px;accent-color:var(--gold);cursor:pointer;margin:0}
+.clock{color:var(--dim);font-size:13px;letter-spacing:.25px;white-space:nowrap;font-variant-numeric:tabular-nums}#clock{color:#fff7e6}
+#rate,#fit{padding:7px;display:grid;place-items:center;font-size:14px;min-width:32px}#rate{font-weight:650;min-width:44px}
+#rate[data-slow=true]{color:var(--gold)}.nextrow{margin-top:16px;flex-wrap:wrap}
+#chapters{margin-top:21px;display:grid;grid-template-columns:repeat(51,1fr);gap:4px}
+#chapters button{border-radius:2px;height:24px;display:grid;align-content:center;position:relative;cursor:pointer}
+#chapters button:before{content:'';display:block;width:100%;height:6px;border-radius:2px;background:#39435e}
+#chapters button[data-past=true]:before{background:#81758d}
+#chapters button[aria-current=true]:before{background:var(--gold);height:14px}
+#chapters button:hover:before{background:#ffbfac;height:11px}
+#chapters button:hover:after{content:attr(aria-label);background:#070b13ef;position:absolute;bottom:110%;padding:6px 10px;font-size:12px;border-radius:7px;width:max-content;max-width:175px;left:50%;transform:translateX(-50%);z-index:5}
+#chapters button:nth-child(-n+5):hover:after{left:0;transform:none}
+#chapters button:nth-last-child(-n+5):hover:after{left:auto;right:0;transform:none}
+#chapters button:nth-child(5n):not(:last-child){margin-right:3px}
+#chapters+div{display:flex;justify-content:space-between;font-size:12px;color:#99aac5;gap:8px}.nextrow span{color:var(--dim);font-size:14px}
+.bar{margin-bottom:15px;gap:7px}
+.tabs{background:#0b1222;border:1px solid var(--sep);padding:4px;border-radius:24px;min-width:0}
+.tabs button{font-size:14px;font-weight:600;border-radius:22px;color:var(--dim);padding:10px 15px;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--base);background:var(--gold)}
+.bar small{margin-bottom:0;color:var(--dim)}article{border-top:1px solid var(--sep);padding:19px 0 23px}article:first-child{border-top-color:#545874}
+article:nth-child(1){--accent:#f6bf8c}article:nth-child(2){--accent:var(--mint)}article:nth-child(3){--accent:#ffabb2}article:nth-child(4){--accent:#cbbaff}
+.profile{gap:10px;color:var(--ink)}.profile svg{color:var(--accent);height:22px;width:22px}
+article p{font-size:clamp(15px,1.085vw,18px);margin-top:10px;line-height:1.52;max-width:64ch;white-space:pre-line}
+.grade{color:var(--dim);font-weight:550;font-size:13px;gap:5px;border-radius:17px;padding:4px 10px}
+.grade[data-level=favorit]{color:var(--gold);background:#392e29}
+.grade[data-level=virker]{color:var(--mint);background:#163039}
+.grade[data-level=justér]{color:var(--rose);background:#382435}
+.grade svg{width:14px;height:14px}article .jump,.crumbs button{font-size:14px;color:var(--accent);line-height:1.35}
+.jump{margin:8px 0 0 -7px;gap:6px;padding:6px 7px}.jump svg{width:12px;height:12px}.jump[aria-pressed=true]{background:#ffffff10}
+.crumbs{gap:4px;margin-top:8px;flex-wrap:wrap}.crumbs button{margin-left:-7px;padding:5px 7px;text-align:left}.crumbs button+button{margin-left:0}
+.crumbs .more{font-size:13px;color:var(--dim)}
+#hint{font-size:13px;padding:13px 0;border-top:1px solid var(--sep);color:var(--dim);line-height:1.5}
+dialog{background:#131b30;border:1px solid #414863;box-shadow:0 24px 80px #0609139c;border-radius:18px;color:var(--body);padding:22px;width:min(920px,94vw);max-height:90dvh}
+dialog::backdrop{background:#060919bd;backdrop-filter:blur(7px)}
+#how{width:min(650px,94vw);padding:26px}
+dialog p{margin-block:14px;color:#d4deed}
+dialog .close{margin-left:auto}
+dialog .close svg{width:17px;height:17px}
+details{color:var(--dim);font-size:14px}
+summary{cursor:pointer;color:var(--dim);padding:6px 0}
+summary:hover,summary:focus-visible{color:var(--ink)}details[open] summary{color:var(--gold)}
+article details{flex:1;min-width:118px}
+article details summary{text-align:right;font-size:13px}
+article details[open]{flex-basis:100%}
+article details[open] summary{text-align:left}
+article details p{font-size:15px;margin-top:3px;padding:4px 12px;border-left:2px solid var(--accent)}
+.links{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+#changes{margin-top:5px;padding:16px 18px;background:#1a2037;border-radius:12px}
+#changes p{font-size:15px;line-height:1.55}#changes small{margin-bottom:6px;color:var(--gold)}
+#how details{margin:8px 0;border-block:1px solid var(--sep);padding-block:5px}
+#stats{font-size:14px;color:var(--dim)}#how details strong{color:var(--mint)}
+#how details img{display:block;width:100%;margin-bottom:8px}
+#how:has(details[open]){width:min(1110px,96vw)}
+#how strong{color:var(--gold)}#how p:last-child{margin-bottom:0}
+#catalog{display:flex;flex-direction:column;overflow:hidden}
+#catalog:not([open]){display:none}
+#grid{overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:6px;margin:12px -6px 0;scrollbar-color:#516282 transparent}
+#grid button{display:flex;align-items:center;gap:11px;background:#1d263e;padding:12px 11px;text-align:left}
+#grid button[aria-current=true]{outline:1px solid var(--gold);background:#3c3240}
+#grid button:hover{background:#2a3652}
+#grid button i{font-style:normal;color:var(--gold);font-variant-numeric:tabular-nums;font-size:13px}
+#grid button span{font-size:14px;margin-right:auto}
+#grid button small{color:#bbc6db;white-space:nowrap;margin:0;letter-spacing:0;font:13px 'Segoe UI',sans-serif;text-transform:none}
+#grid button small{display:flex;gap:7px;align-items:center}
+#catalog b{font:600 16px/1 'Segoe UI Symbol',sans-serif;min-width:14px;text-align:center}
+b[data-val="favorit"]{color:var(--gold)}b[data-val="virker"]{color:var(--mint)}b[data-val="justér"]{color:var(--rose)}
+#guide{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin-top:16px}
+#guide b{vertical-align:middle}
+#filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+#filters button{border-radius:22px;border:1px solid #47516b;padding:7px 12px;font-size:14px}
+#filters [aria-pressed=true]{background:var(--gold);color:#231b2d;border-color:transparent}
+[hidden]{display:none!important}
+@media(min-width:1051px) and (max-height:890px){header{padding-block:13px}main{padding-top:16px}.sceneTop,.bar{margin-bottom:10px}.transport{padding:9px 13px}#chapters{margin-top:12px}article{padding:15px 0 18px}.nextrow{margin-top:12px}}
+@media(min-width:1051px) and (min-aspect-ratio:21/10){main,header{max-width:max(205vh,1160px)}#left{position:static}}
+@media(max-width:1250px){.bar small{display:none}.tabs button{padding-inline:13px}}
+@media(max-width:1050px){#left{position:static}main{grid-template-columns:1fr;padding-top:16px;row-gap:20px;max-width:900px}.bar{min-height:auto;margin-bottom:16px}.bar small{display:block}header{padding-block:14px}.tiny{display:none}.profile h3{font-size:17px}article{padding:15px 0}.sceneTop{margin-bottom:11px}.nextrow{margin-top:10px}#chapters{margin-top:9px}}
+@media(max-width:690px){main{row-gap:18px;padding-top:10px}.brand{gap:9px}.brand svg{width:38px;height:38px}.brand h1{font-size:23px}.headright{gap:5px}.headright .action span{display:none}.headright .action{padding:7px}.circle{width:34px;height:34px}#grid{grid-template-columns:1fr;gap:5px}.toolgroup{gap:5px}h2{font-size:22px}.clock span:last-child{display:none}.transport{gap:7px;padding:8px}#rate,#fit{padding:5px}.nextrow .action{font-size:13px;padding:8px 9px}.bar small,.nextrow>span{display:none}.tabs{width:100%}.tabs button{flex:1}.screen{border-radius:10px}.sceneTop{min-height:58px}.nextrow .toolgroup{justify-content:space-between;width:100%}#chapters{gap:2px}#chapters button:nth-child(5n):not(:last-child){margin-right:0}#chapters+div{display:none}header{gap:8px}dialog{padding:16px}#how{padding:19px}.grade{font-size:12px}.profile{gap:7px}}
+@media(max-width:350px){.clock{display:none}.profile h3{font-size:16px}.circle{width:30px;height:30px}.tiny{font-size:11px}.nextrow .action{font-size:12px;padding:8px}header,.brand{gap:7px}.brand h1{font-size:20px}#chapters{display:none}}
+.seaClock{display:flex;align-items:center;margin-top:18px;gap:12px;flex-wrap:wrap}
+.seaClock small{font-weight:550;margin:0;color:var(--mint);letter-spacing:.55px;text-transform:none;font-size:13px}
+.seaClock span{height:1px;flex:1;background:var(--sep)}
+#memBtn{color:#ffd9bc;font-size:14px;padding:7px 0}
+#memPanel{width:min(640px,95vw);padding:24px}
+#trail>div{border-top:1px solid var(--sep);padding:16px 0;display:grid;grid-template-columns:145px 1fr;gap:10px;align-items:center}
+#trail{margin-top:20px}
+#trail strong{color:var(--ink);font-size:16px;font-weight:600}
+#trail section {display:flex;flex-wrap:wrap;gap:7px}
+#trail button{background:#242d44;color:#b9ebe8;padding:8px 13px;border-radius:20px;font-size:14px}
+#trail button:hover{background:#38435e}
+#memPanel .trailFoot{font-size:14px;color:var(--dim);margin-bottom:0}
+@media(max-width:690px){#trail>div{grid-template-columns:1fr;padding-block:12px}.seaClock{margin-top:7px;gap:4px 10px}.seaClock span{display:none}.seaClock small{width:100%}#memBtn{padding-block:3px}}
+article details.old05:not([open]){flex:0 0 auto;min-width:42px}
+#pairBtn{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--gold);padding:7px 4px}
+#pairBtn svg{fill:none;stroke:currentColor;stroke-width:1.55;width:18px;height:18px}
+#twins{width:min(96vw,1720px);max-height:96dvh;padding:clamp(12px,1.5vw,25px);overflow:auto;scrollbar-color:#4b546b transparent}
+#twins .dialogTop{flex-wrap:wrap;gap:8px 20px;margin:0 0 13px}
+.pairChooser{display:flex;align-items:center;justify-content:center;gap:8px;max-width:65%;min-width:0}
+#pairChoice{min-width:0;border:1px solid #444d69;border-radius:10px;background:#1a253f;color:var(--ink);padding:9px 13px;font-size:16px;flex:1}
+.pairPics,#pairOpinions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.pairView{width:min(100%,96dvh);margin:auto;aspect-ratio:16/9;overflow:hidden;border-radius:11px}
+.pairView:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+#twins.zoom .pairPics canvas{transform:scale(var(--lens,2));cursor:grab;touch-action:none;outline:0}
+#twins.zoom .pairPics canvas:active{cursor:grabbing}
+#pairLens{font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid #444d69;padding:8px 11px;color:var(--mint)}
+#pairLens svg{width:17px;height:17px}
+#pairLens[aria-pressed=true]{color:#10283a;background:var(--mint)}
+#lensHelp{font-size:13px;color:var(--dim);margin:7px 0}
+#trackLens{font-size:13px;padding:4px 8px;color:var(--mint);border:1px solid #444d69;margin-left:4px}
+@media(max-width:500px){#pairLens span{display:none}#pairLens{padding:7px}}
+.pairPics h3{color:var(--dim);font-size:15px;margin-bottom:7px;display:flex;align-items:baseline;gap:8px}
+.pairPics div+div h3{color:var(--mint)}.pairPics h3 span{color:var(--dim);font-size:13px;font-weight:400}
+#pairActions{display:flex;gap:13px;align-items:center;margin:10px 0}
+#pairSeek{flex:1;min-width:42px;height:24px;cursor:pointer;accent-color:var(--mint)}
+#pairTime{color:var(--body);font-size:14px;font-variant-numeric:tabular-nums;min-width:62px}
+#pairRate{color:var(--gold);font-variant-numeric:tabular-nums;min-width:45px;padding:8px}
+#pairAgain{margin:11px 0 0;background:#192d3e;border-radius:12px;padding:13px 15px}
+#pairAgain .againTop{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+#pairAgain .againTop small{color:var(--mint);margin:0 auto 0 0;letter-spacing:1.1px}
+#againJump,#againNext{font-size:14px;color:var(--mint);padding:4px 2px}
+#pairAgain p{font-size:15px;line-height:1.5;margin:6px 0 0}
+#pairAbout{color:var(--gold);font-size:15px;line-height:1.5}
+#pairRoles{display:flex;gap:5px 12px;flex-wrap:wrap;border-top:1px solid var(--sep);padding-top:12px;margin:14px 0 11px}
+#pairRoles button{font-size:14px;padding:8px 12px;color:var(--dim);background:#212c43}
+#pairRoles button[aria-pressed=true]{color:#10283a;background:var(--mint)}
+#pairOpinions>div{background:#1b263e;border-radius:12px;padding:10px 15px}
+#pairOpinions button{color:var(--gold);font-size:14px;padding:6px 0}
+#pairOpinions p{font-size:15px;margin:3px 0 4px;line-height:1.45}
+.pairNote{color:var(--dim);font-size:13px;margin:14px 0 0}
+@media(max-width:740px){
+ #twins{max-height:97dvh}.pairChooser{order:3;max-width:100%;flex-basis:100%}
+ .pairPics,#pairOpinions{grid-template-columns:minmax(0,1fr);gap:10px}
+ .pairView{width:min(100%,48dvh)}.pairPics h3{margin:0 0 3px}
+ #pairActions{flex-wrap:wrap;gap:5px 7px}#pairTime{font-size:13px;min-width:45px}
+ #pairLast{font-size:13px;padding:8px}#pairRoles{gap:4px}#pairRoles button{font-size:13px;padding:8px}
+ #pairChoice{font-size:14px;padding:9px 4px}#pairRate{min-width:36px;padding:6px 0}
+}
+#movieFrame{position:relative;min-width:0;min-height:0;container-type:inline-size}
+#cc{position:relative;display:grid;place-items:center;cursor:pointer;height:34px;width:33px;border-radius:8px;flex-shrink:0}
+#cc select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#cc option{font-size:15px;background:#151e35;color:#fff4e8}
+#cc:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+#cc:hover{background:#ffffff0d}#cc[data-active=true]{background:#98e3da;color:#102537}
+#cc svg{width:22px;height:22px;stroke-width:1.75}
+#ccStatus{position:absolute;right:3%;bottom:4%;border-radius:8px;color:#edfff8;font-size:clamp(13px,1.9cqw,20px);background:#091126e8;padding:.35em .8em;pointer-events:none}
+#caption{display:block;position:absolute;top:5%;left:50%;transform:translateX(-50%);border-radius:.45em;width:max-content;max-width:96%;padding:.32em .76em .4em;border-left:3px solid var(--judge,var(--mint));color:#fffdf1;background:rgba(6,12,30,.89);font-size:clamp(13px,min(2.42cqw,4.35dvh),34px);line-height:1.28;text-align:center;white-space:pre-line;font-weight:550;box-shadow:0 2px 12px #02061b40;text-wrap:balance}
+#caption.low{top:auto;bottom:5%}#caption:hover{background:rgba(6,12,30,.94)}
+@container (max-width:540px){#caption{white-space:normal;top:3%;padding:.23em .55em .3em}#caption.low{bottom:3%}}
+@media(max-width:425px){#cc{width:27px;height:28px}.transport .toolgroup{gap:2px}}
+</style></head>
+<body>
+<header><div class="brand">
+<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#733d50"/><path d="M5 6Q13 8 17 13Q22 11 27 13Q34 7 39 6L36 22Q40 30 22 38Q4 30 8 22Z" fill="#ff774c"/><path d="M8 11L14 15L10 19ZM36 11L30 15L34 19Z" fill="#701e43"/><path d="M7 25Q15 23 22 30Q29 23 37 25Q34 34 22 38Q9 33 7 25" fill="#fff3d4"/><path d="M12 21L18 23M32 21L26 23M21 31H23" stroke="#432036" stroke-width="2.4"/></svg>
+<div><small>Ræveøen · 0.6</small><h1>Strandpost</h1></div></div>
+<div class="headright"><div class="tiny"><span>45 historier</span><span>2 × 204 vurderinger</span><span>__LENGTH__</span></div>
+<button class="action dark" id="method" aria-label="Om visningen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11V16M12 7V7.1"/></svg><span>Om visningen</span></button></div></header>
+<main><section id="left">
+<div class="sceneTop"><div><small id="number"></small><h2 id="story"></h2></div>
+<div class="toolgroup"><button class="circle" id="prev" title="Forrige historie" aria-label="Forrige historie"></button><button class="circle" id="next" title="Næste historie" aria-label="Næste historie"></button></div></div>
+<div class="screen" id="screen">
+<div id="movieFrame">
+<canvas id="island" width="1280" height="720" aria-label="Ræveøen, 45 historier med gåture. Tryk for afspilning eller pause." tabindex="0" role="button"></canvas>
+<div id="ccStatus" role="status" hidden></div>
+<button id="caption" hidden aria-live="off" title="Flyt underteksterne op eller ned"><span></span></button>
+</div>
+<div class="transport"><button class="circle" id="play" aria-label="Afspil"></button>
+<div class="clock"><span id="clock">00:00</span><span> / __END__</span></div>
+<input type="range" id="progress" min="0" max="0" value="0" step="1" aria-label="Spol i hele visningen">
+<div class="toolgroup"><button id="rate" title="Hastighed" aria-label="Skift hastighed">1×</button><label id="cc" title="Undertekster · C">
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="1.5" y="4.3" width="21" height="15.4" rx="3"/><path d="M10 10Q6 6 6 12Q6 18 10 14M18 10Q14 6 14 12Q14 18 18 14"/></svg>
+<select id="texts" aria-label="Undertekster fra en dommer" aria-keyshortcuts="C"><option value="-1">Ingen undertekster</option></select></label>
+<button id="fit" aria-label="Fuld skærm"></button></div>
+</div></div>
+<div id="chapters" role="navigation" aria-label="Vælg en historie"></div><div><span>01</span><span>51</span></div>
+<div class="nextrow"><div class="toolgroup"><button class="action light" id="list"></button><button class="action dark" id="begin"></button></div><span id="local"></span></div>
+<div class="seaClock"><small id="conditions"></small><span></span><button id="pairBtn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5H9V19H3ZM15 5H21V19H15Z"/></svg>Før og nu</button><button id="memBtn">Følg øens minder　›</button></div>
+</section>
+<section id="right">
+<div class="bar"><div class="tabs"><button id="overview" aria-pressed="true">Helhedsindtryk</button><button id="current" aria-pressed="false">Denne historie</button></div><small>Fire dommere</small></div>
+<div id="cards"></div><p id="hint"></p><div id="changes" hidden><small>På øen i 0.6</small><p></p></div>
+</section></main>
+<dialog id="catalog"><div class="dialogTop"><div><small>Ræveøen · 0.6</small><h4>Alle 51 kapitler</h4></div><button class="close circle" aria-label="Luk oversigten"></button></div>
+<div id="filters"></div><div id="guide"><span>Billede · Bevægelse · Publikum · Langtidsindtryk</span><span><b data-val="favorit">★</b> Favorit　<b data-val="virker">✓</b> Virker　<b data-val="justér">↺</b> Justér</span></div><div id="grid"></div></dialog>
+<dialog id="memPanel"><div class="dialogTop"><div><small>Spring i tiden</small><h4>Følg øens minder</h4></div><button class="close circle" aria-label="Luk"></button></div><div id="trail"></div>
+<p class="trailFoot">Den sidste palme vises ved et simuleret besøg seks dage senere. Afspilleren her ændrer ingen minder på din egen ø.</p></dialog>
+<dialog id="twins" aria-labelledby="compareHeading">
+<div class="dialogTop"><div><small>To visninger · 0.6</small><h4 id="compareHeading">Før og nu</h4></div>
+<div class="pairChooser"><button class="circle" id="pairPrev" aria-label="Forrige kapitel"></button>
+<select aria-label="Sammenlign kapitel" id="pairChoice"></select>
+<button class="circle" id="pairNext" aria-label="Næste kapitel"></button></div>
+<button class="close circle" aria-label="Luk sammenligningen"></button></div>
+<div class="pairPics">
+ <div><h3>Før <span>Første visning</span></h3><div class="pairView"><canvas width="1280" height="720" id="oldStage" aria-label="Første visning" aria-describedby="lensHelp"></canvas></div></div>
+ <div><h3>Nu <span>Efter dommernes forslag</span></h3><div class="pairView"><canvas width="1280" height="720" id="newStage" aria-label="Anden visning" aria-describedby="lensHelp"></canvas></div></div>
+</div>
+<div id="pairActions">
+ <button class="circle" id="pairPlay" aria-label="Afspil begge"></button>
+ <output id="pairTime" aria-live="off"></output>
+ <input id="pairSeek" type="range" min="0" max="1" value="0" step="1" aria-label="Spol i begge udgaver">
+ <button id="pairRate" aria-label="Skift tempo for begge udgaver">1×</button>
+ <button id="pairLens" aria-pressed="false" aria-label="Tæt på, forstør begge billeder" title="Tæt på"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v8M6 10h8m1 5 6 6"/></svg><span>Tæt på</span></button>
+ <button id="pairLast" class="action dark">Slutningen</button>
+</div>
+<div id="lensHelp" hidden><span id="lensSize"></span>　Træk i et billede eller brug piletasterne for at flytte begge udsnit. <button id="trackLens" hidden>Følg igen</button></div>
+<div id="pairAbout"></div>
+<div id="pairRoles"></div>
+<div id="pairOpinions"><div><button></button><p></p></div><div><button></button><p></p></div></div>
+<div id="pairAgain" hidden>
+ <div class="againTop"><small id="againTitle"></small><button id="againJump"></button><button id="againNext">Næste gensyn　›</button></div>
+ <p></p>
+</div>
+<p class="pairNote">Begge udgaver følger samme sekund i historien ved 30 %. De kan have forskelligt lys og forskellige gåture, fordi kapitlerne har skiftet plads. Den korteste gåtur holder sit sidste billede, til den anden er færdig.</p>
+</dialog>
+<dialog id="how">
+<div class="dialogTop"><div><small>Ræveøen · 0.6</small><h4>Om visningen</h4></div><button class="circle close" aria-label="Luk"></button></div>
+<p>Fire AI-dommere vurderede hver for sig alle 45 historier, seks mellemspil og __WALKS__ ture på tværs af stranden. De fik hver sit fokus på billedet, bevægelserne, oplevelsen som publikum eller variationen over tid.</p>
+<p><strong>To runder</strong>　Først vurderede fire AI-dommere den første udgave. Deres forslag blev brugt til at tegne flere bevægelser om og ændre rækkefølgen. Derefter blev den færdige udgave vurderet på samme måde. Vælg Før og nu for at sammenligne scenerne. Med Tæt på kan du følge figurerne og trække begge billeder til samme udsnit.</p>
+<p><strong>Sådan foregik hver runde</strong>　Filmen blev tegnet på forhånd og afspillet lydløst ved 1× to gange med to dommere ad gangen. De udvekslede ingen kommentarer undervejs. I sidste runde modtog de hver __SHEETS__ billedserier.</p>
+<p>Hver række viser ét sekund med et overblik over øen og 30 små udsnit på 80 × 45 pixels. Alle __FRAMES__ billeder er med. De blev læst i grupper på op til syv sekunder, nogle med forsinkelse. Det er en anden tidsoplevelse end at se flydende video.</p>
+<details><summary>Se hvordan dommerne oplevede hvalerne</summary><p><strong>Kapitel 04 · Herfra kan vi se det hele</strong>　Her er de seks sekunder fra 6 til 12. Læs de små billeder fra venstre mod højre i tre linjer pr. sekund.</p>
+<img alt="Hvalerne springer i solstriben, mens Kohaku og Kani sidder med ryggen til" src="/*__SAMPLE__*/"></details>
+<!--GENSYN--><p id="stats">/*__TIMING__*/</p>
+<p><strong>Hvilken ø?</strong>　Figurerne står på 30 % i 16∶9 med automatisk lys. De seks nye historier åbner visningen med en afstikker til hvalerne i fjerde kapitel. De sidste to mellemspil bruger en simuleret ø seks dage senere, lige før fem timers samlet afspilning. I den almindelige udgave gemmer øen selv sine minder. Her i bogen kan du spole frit uden at ændre dem.</p>
+<p>En favorit er en personlig anbefaling. Virker betyder, at scenen fungerer for den dommer. Justér peger på en mulighed for forbedring. Under Denne historie kan du folde de tidligere vurderinger ud. Her er både den første visning af 0.6 og kommentarerne til de 39 historier og seks mellemspil fra 0.5.</p>
+<p>Tryk på et tidsmærke for at se øjeblikket. Brug mellemrum til pause, piletasterne til at skifte kapitel og F til fuld skærm. Vælg en dommer på CC for at se kommentarerne som danske undertekster. Tryk C for at slå dem til og fra. Klik på teksten for at flytte den mellem himlen og havet. Teksterne følger tidsmærkerne fra de fire undertekstspor i Visningen.mp4.</p>
+</dialog><script>
+'use strict';
+/*__PLAYER__*/
+
+(()=>{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const {segments,stories,judges,total,fps}=show;
+const eye='M2 12Q12 -3 22 12Q12 27 2 12ZM9 12A3 3 0 1 0 15 12A3 3 0 1 0 9 12';
+const motion='M5 6V18L14 12ZM15 6L23 12L15 18M2 10H1M2 14H1';
+const heart='M12 21L3 12C-2 4 7 0 12 7C17 0 26 4 21 12Z';
+const signs=[eye,motion,heart,'M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M12 6V12L17 15'],play='M6 4L20 12L6 20Z',pause='M5 4H10V20H5ZM14 4H19V20H14Z';
+const star='M12 2L15.1 8.3 22 9.2 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.2 8.9 8.3Z';
+const cross='M5 5L19 19M19 5L5 19',back='M10 5L17 12 10 19';
+const icon=p=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+p+'"/></svg>';
+const btn=(label,cls,fn)=>{const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;return b};
+const two=n=>String(n).padStart(2,'0');
+const fmt=s=>two(Math.floor(s/60))+':'+two(Math.floor(s%60));
+const dt=s=>s.toFixed(1).replace('.',',')+' s';
+const cueN=r=>r.notes.filter(t=>t.grade==='favorit').length;
+const mixed=r=>r.notes.some(t=>t.grade==='justér')&&cueN(r)>0;
+const sorted=stories.slice().sort((a,b)=>cueN(b)-cueN(a)||a.n-b.n);
+
+const layer=document.createElement('canvas'),snapshot=document.createElement('canvas'),c=$('#island');
+for(const el of [layer,snapshot]){el.width=c.width;el.height=c.height}
+const stages=backgrounds.map(url=>{let im=new Image();im.src=url;return im});
+const draw=projection(c.getContext('2d',{alpha:false}),layer.getContext('2d'),snapshot,stages);
+const seek=$('#progress');seek.max=total-1;
+const dots=[],markers=[];
+let isReady=false,isPlaying=false,rate=1,now=0,index=0,currentSeg=-1,all=true,savedFrame=0,start=0,lastPaint=-1,active=null;
+$('#prev').innerHTML=icon('M14 5L7 12L14 19');$('#next').innerHTML=icon(back);
+$('#fit').innerHTML=icon('M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14');
+$('#list').innerHTML=icon('M3 5H5M3 12H5M3 19H5M9 5H21M9 12H21M9 19H21')+'Alle kapitler';
+$('#begin').innerHTML=icon('M4 5V19M19 5L8 12L19 19Z')+'Fra start';
+for(const el of $$('button.close')){el.innerHTML=icon(cross);el.onclick=()=>el.closest('dialog').close()}
+// The first two favourites each judge mentions in their closing paragraph.
+const mentioned=show.mentioned;
+const favs=judges.map((j,p)=>sorted.filter(s=>s.notes[p].grade==='favorit').sort((a,b)=>{
+ const priority=s=>{const i=mentioned[p].indexOf(s.n);return i<0?2:i};
+ return priority(a)-priority(b)
+}));
+function cue(r,at){
+ active={n:r.n,at};all=false;
+ go(r.n-1,Math.max(0,at-2.25),true)
+}
+function changePane(){
+ $('#overview').setAttribute('aria-pressed',all);$('#current').setAttribute('aria-pressed',!all);
+ $('#hint').textContent=all?'Vælg en favorit for at se øjeblikket og læse alle fire domme.':'Tryk på et tidspunkt for at starte lidt før det øjeblik, dommeren beskriver.';
+ const r=stories[index],cards=$('#cards');cards.replaceChildren();
+ $('#changes').hidden=all||!r.change;$('#changes p').textContent=r.change;
+ for(const [p,j] of judges.entries()){
+   const article=document.createElement('article'),note=r.notes[p];
+   const level=note.grade, badge=level==='favorit'?icon(star)+'Favorit':level==='justér'?'Justér':'Virker';
+   const sum=j.grades[0]+' '+(j.grades[0]===1?'favorit':'favoritter');
+   article.innerHTML='<div class="judgeName"><div class="profile">'+icon(signs[p])+'<h3>'+j.name+'</h3></div><span class="grade" data-level="'+(all?'sum':level)+'">'+(all?sum:badge)+'</span></div><p></p>';
+   article.querySelector('p').textContent=all?j.text:note.opinion;
+   if(!all){
+     const jump=btn('','jump',()=>cue(r,note.at));jump.innerHTML=icon(play)+'Se ved '+dt(note.at);
+     jump.dataset.point=r.first+Math.round(note.at*fps);
+     jump.setAttribute('aria-pressed',String(!!(active&&r.n===active.n&&note.at===active.at)));
+     const links=document.createElement('div'),detail=document.createElement('details');
+     links.className='links';links.append(jump);
+     const pilot=r.pilot.notes[p];
+     detail.className='old06';detail.innerHTML='<summary>Første visning</summary><p></p>';
+     detail.querySelector('p').textContent=pilot.opinion;
+     links.append(detail);
+     if(r.prior[p]){
+       const old=document.createElement('details');old.className='old05';
+       old.innerHTML='<summary>0.5</summary><p></p>';
+       old.querySelector('p').textContent=r.prior[p];links.append(old)
+     }
+     article.append(links)
+   }else{
+     const list=document.createElement('div');list.className='crumbs';
+     for(const item of favs[p].slice(0,2))list.append(btn(two(item.n)+' · '+item.title,'',()=>cue(item,item.notes[p].at)));
+     if(favs[p].length>2)list.append(btn('+'+(favs[p].length-2)+' flere','more',()=>catalog(p+4)));
+     article.append(list)
+   }
+   cards.append(article)
+ }
+}
+function refresh(seg){
+ const r=stories[index],walk=!!seg.route;
+ $('#number').textContent='Kapitel '+two(r.n)+' af 51 · '+(walk?'Gåtur':r.bonus?'Seks dage senere':r.episode?'Historie '+two(r.episode):'Mellemspil');
+ $('#story').textContent=walk?'På vej til '+stories[index+1].title:r.title;
+ for(let j=0;j<dots.length;j++){
+  dots[j].setAttribute('aria-current',String(index===j));dots[j].dataset.past=j<index;
+  markers[j].setAttribute('aria-current',String(index===j))
+ }
+}
+function renderAt(f,force=false){
+ f=Math.max(0,Math.min(total-1,Math.round(f)));now=f;
+ if(!isReady||!force&&f===lastPaint)return;
+ let si=segments.findIndex(s=>f>=s.first&&f<s.first+s.frames);
+ const seg=segments[si],local=f-seg.first;
+ if(currentSeg!==si||force){
+    const was=index;index=seg.n-1;
+    refresh(seg);
+    if(was!==index||force)changePane();
+    if(si>0&&local<9){
+      const last=segments[si-1];draw(last,last.frames-1,false);
+      snapshot.getContext('2d').drawImage(c,0,0)
+    }
+    currentSeg=si
+ }
+ const mood=draw(seg,local);
+ const {tone,world}=mood;
+ const sky=world.night>.7||tone.night>.55?'Nat':tone.sunset>.48?'Solnedgang':tone.day>.7?'Dag':'Skumring';
+ const water=world.tide>.89?'Højvande':world.tide<.11?'Lavvande':world.sec%214<107?'Stigende vand':'Faldende vand';
+ const visit=({whale:'Hvaler',meteor:'Stjerneskud',aurora:'Nordlys',secret:'Stjernehvaler'})[world.event]||(world.rain>.06||seg.episode===10&&!seg.route&&local>2*fps&&local<13*fps?'Regn':'');
+ const label=[sky,water,visit].filter(Boolean).join('  ·  ');
+ if($('#conditions').textContent!==label)$('#conditions').textContent=label;
+ lastPaint=f;seek.value=f;subtitles(f);
+ const time=fmt(f/fps);
+ $('#clock').textContent=time;
+ $('#local').textContent=(seg.route?'Gåtur · ':'')+dt(local/fps)+' af '+dt(seg.frames/fps);
+ seek.setAttribute('aria-valuetext',time+', '+seg.title);
+ if(!all)for(const b of $$('.jump'))b.setAttribute('aria-pressed',String(Math.abs(f-Number(b.dataset.point))<fps*1.03));
+}
+function rootTime(){start=performance.now();savedFrame=now}
+function run(on){
+ isPlaying=on;rootTime();
+ $('#play').innerHTML=icon(on?pause:play);$('#play').setAttribute('aria-label',on?'Pause':'Afspil');
+ $('#play').title=on?'Pause':'Afspil'
+}
+function tick(clock){
+ requestAnimationFrame(tick);
+ if(!isReady||!isPlaying||document.hidden)return;
+ const frame=savedFrame+Math.max(0,clock-start)*fps*rate/1000;
+ if(frame>=total-1){renderAt(total-1);run(false)}else renderAt(Math.floor(frame))
+}
+function go(next,at=0,on=true){
+ next=(next+stories.length)%stories.length;all=false;
+ renderAt(stories[next].first+at*fps,true);run(on);
+ if(innerWidth<1050)$('#left').scrollIntoView({block:'start'})
+}
+function toggle(){if(!isPlaying&&now===total-1)renderAt(0);run(!isPlaying)}
+let openAgain;
+const filters=[
+ ['Alle',r=>true],['Fælles favoritter',r=>cueN(r)===4],
+ ['Delte meninger',mixed],['Forslag',r=>r.notes.some(x=>x.grade==='justér')],
+ ...judges.map(({name},p)=>[name,r=>r.notes[p].grade==='favorit']),['Nye historier',r=>r.episode>39],['Mellemspil',r=>!r.episode],['Gensyn',r=>!!r.again]
+];
+const choices=filters.map(([text,fn],i)=>{
+ const count=stories.filter(fn).length;
+ const el=btn(text+' · '+count,'',()=>filter(i));el.hidden=!count;$('#filters').append(el);return el
+});
+function filter(j){
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
+ stories.forEach((r,i)=>markers[i].hidden=!filters[j][1](r));
+ $('#grid').scrollTop=0
+}
+function catalog(j=0){
+ run(false);filter(j);$('#catalog').showModal()
+}
+stories.forEach((r,i)=>{
+ const b=btn('','',()=>go(i));b.setAttribute('aria-label',two(r.n)+' · '+r.title);dots.push(b);$('#chapters').append(b);
+ const m=btn('','',()=>{
+   const revisit=r.again&&choices[choices.length-1].getAttribute('aria-pressed')==='true';
+   $('#catalog').close();
+   if(revisit&&isReady)openAgain(i);else go(i)
+ });
+ const count=r.notes.map((v,p)=>'<b data-val="'+v.grade+'" title="'+judges[p].name+' · '+v.grade+'">'+({'favorit':'★','virker':'✓','justér':'↺'})[v.grade]+'</b>').join('');
+ m.setAttribute('aria-label',two(r.n)+' · '+r.title+' · '+r.notes.map((v,p)=>judges[p].name+' '+v.grade).join(', '));
+ m.innerHTML='<i>'+two(r.n)+'</i><span>'+r.title+'</span><small>'+count+'</small>';
+ markers.push(m);$('#grid').append(m)
+});
+$('#list').onclick=()=>catalog();$('#begin').onclick=()=>go(0);
+const trail=show.trail;
+for(const [title,...cues] of trail){
+ const row=document.createElement('div'),label=document.createElement('strong'),jumps=document.createElement('section');
+ label.textContent=title;
+ for(const [text,n,t] of cues)jumps.append(btn(text,'',()=>{$('#memPanel').close();go(n-1,t)}));
+ row.append(label,jumps);$('#trail').append(row)
+}
+$('#memBtn').onclick=()=>{run(false);$('#memPanel').showModal()};
+$('#method').onclick=()=>{run(false);$('#how').showModal()};
+$('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);
+$('#play').onclick=c.onclick=toggle;
+$('#overview').onclick=()=>{all=true;changePane()};
+$('#current').onclick=()=>{all=false;changePane()};
+seek.oninput=()=>{run(false);all=false;renderAt(+seek.value,true)};
+$('#rate').onclick=()=>{rate=rate===1?.5:rate===.5?.25:1;$('#rate').textContent=String(rate).replace('.',',')+'×';$('#rate').dataset.slow=rate!==1;rootTime()};
+$('#fit').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else if($('#screen').requestFullscreen)await $('#screen').requestFullscreen()};
+if(!document.fullscreenEnabled)$('#fit').hidden=true;
+document.addEventListener('fullscreenchange',()=>$('#fit').setAttribute('aria-label',document.fullscreenElement?'Afslut fuld skærm':'Fuld skærm'));
+/*__CAPTIONS__*/
+/*__PAIR__*/
+document.addEventListener('visibilitychange',rootTime);
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]'))return;
+ if(e.key.toLowerCase()==='c'&&!e.repeat){e.preventDefault();switchText()}
+ if(e.target.matches('select')&&e.key.toLowerCase()!=='f')return;
+ if((e.key===' '&&!e.target.matches('button'))||(e.key==='Enter'&&e.target===c)){e.preventDefault();toggle()}
+ if(e.target!==seek&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}
+ if(e.key.toLowerCase()==='f')$('#fit').click()
+});
+Promise.all(stages.map(i=>i.decode())).then(()=>{
+ isReady=true;
+ const base=stories[6];
+ const startAt=Number(location.hash.replace('#',''));
+ if(Number.isInteger(startAt)&&startAt>=1&&startAt<=stories.length)go(startAt-1);
+ else{renderAt(base.first+Math.round(15.4*fps),true);run(false)}
+ document.body.dataset.ready='true';requestAnimationFrame(tick)
+});
+})();
+</script></body></html>

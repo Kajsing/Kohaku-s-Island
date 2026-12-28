@@ -1,0 +1,17 @@
+param([string]$Judge,[int]$Scene)
+$ErrorActionPreference='Stop'
+if($Judge -notin @('art','motion','audience') -or $Scene -lt 1 -or $Scene -gt 35){throw 'bad request'}
+$root=$PSScriptRoot
+$groups=(Get-Content (Join-Path $root 'program.json') -Raw|ConvertFrom-Json).groups
+$story=$groups |Where-Object {$_.n -eq $Scene}
+foreach ($set in $story) {
+ $path=Join-Path "$root/frames" $set.filename
+ $timeout=(Get-Date).AddSeconds(150)
+ while (-not(Test-Path -LiteralPath $path)){
+   Start-Sleep -Milliseconds 250
+   if((Get-Date) -gt $timeout){throw 'timeout, try again'}
+ }
+ $frame=Get-Item -LiteralPath $path
+ [System.Console]::WriteLine(('{0},{1},{2},{3}' -f $set.filename,$set.local,$set.count,$set.walk))
+ Add-Content -LiteralPath "$root/notes/$Judge/stream.log" -Encoding UTF8 -Value ('{0},{1},{2},{3},{4}' -f $Scene,$set.filename,$set.count,[DateTime]::UtcNow.ToString('o'),$frame.LastWriteTimeUtc.ToString('o'))
+}

@@ -1,0 +1,132 @@
+{
+  "sha": "8f7fc13c50de98c10e82504ab17282cd863b3e62088ffc43275d2e473d3c69b8",
+  "fps": 30,
+  "total": 120,
+  "seconds": 4,
+  "clips": [
+    {
+      "k": 1,
+      "n": 5,
+      "title": "Et svar fra dybet",
+      "start": 24,
+      "seconds": 4,
+      "walkAt": 26,
+      "first": 3932,
+      "count": 120,
+      "sheets": [
+        {
+          "file": "01-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 24,
+              "walk": false,
+              "frame": 3932,
+              "samples": [
+                3937,
+                3947,
+                3957
+              ],
+              "crops": [
+                {
+                  "x": 430,
+                  "y": 378,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 430,
+                  "y": 378,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 25,
+              "walk": false,
+              "frame": 3962,
+              "samples": [
+                3967,
+                3977,
+                3987
+              ],
+              "crops": [
+                {
+                  "x": 422,
+                  "y": 356,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 422,
+                  "y": 356,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "a44c048ca1f8535d4dd706d225bd4a6723deab84d8461c4f5c390b50f3bb8ffa"
+        },
+        {
+          "file": "01-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 26,
+              "walk": true,
+              "frame": 3992,
+              "samples": [
+                3997,
+                4007,
+                4017
+              ],
+              "crops": [
+                {
+                  "x": 434,
+                  "y": 352,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 434,
+                  "y": 352,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 27,
+              "walk": true,
+              "frame": 4022,
+              "samples": [
+                4027,
+                4037,
+                4047
+              ],
+              "crops": [
+                {
+                  "x": 366,
+                  "y": 364,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 366,
+                  "y": 364,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "00df2dff42c9c72bc785fbc46dcbf8a064f63ff7f92b54b6e480f8ea4ab52d17"
+        }
+      ],
+      "framesSha256": "a13955a9eb74a7038039a90af79879542f29a20df2b3e706813906ffd622204f"
+    }
+  ],
+  "movieSha256": "e28ea23aca13908e7b4e0d52c15003a4c706b1ed8a9c81b1a578d3b69488616b"
+}

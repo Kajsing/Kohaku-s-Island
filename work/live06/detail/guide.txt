@@ -1,0 +1,36 @@
+Du får ét klip ad gangen. Læs rækkerne oppefra og ned. Hver række dækker ét sekund med et helbillede til venstre og to senere detaljer til højre. Tiden fortsætter fra kapitlets start gennem en eventuel gåtur. De valgte klip afkodes ved 1×. Du ser tre tidspunkter pr. sekund og kan kun udtale dig om det viste.
+
+Skift ROLLE til art, motion, audience eller long. Kør fra trådens rod. Brug kun dine egne frigivne ark og denne funktion. Ingen læsning af andre noter, forberedte ark eller andre visninger. Vent med functions.wait hvis der returneres et celle-id.
+
+store('dRole','ROLLE')
+store('dRun','show')
+store('dClip',String.raw`
+async(k,at,opinion)=>{
+ const save=opinion!==undefined,key='views'+k,views=save?load(key):[]
+ const base='node ./work/live06/detail/detail.cjs '+(save?'note':'read')+' '+load('dRun')+' '+load('dRole')+' '+k+' '
+ for(let page=1,total=1;page<=total;page++){
+   const cmd=base+(save?at+" '"+opinion.replaceAll("'","''")+"' '"+views.join(',')+"'":page)
+   let r=await tools.exec_command({cmd,yield_time_ms:2500}),buf=r.output
+   while(r.session_id){
+     r=await tools.write_stdin({session_id:r.session_id,chars:'',yield_time_ms:2500})
+     buf+=r.output
+   }
+   if(r.exit_code)throw Error(buf)
+   if(save){text(buf.trim());return}
+   const a=JSON.parse(buf)
+   total=a.sheets
+   if(page===1)text('Klip '+k+' af '+a.count+' · kapitel '+a.n+' · fra '+a.start+' s til lige før '+a.end+' s')
+   image((await tools.view_image({path:a.file})).image_url)
+   views.push(new Date().toISOString())
+   store(key,views)
+ }
+}
+`)
+await eval(load('dClip'))(1)
+
+Gem derefter én kort, selvstændig dansk iagttagelse med ét tidsmærke i klippet. Ingen karakter, kolon eller semikolon i teksten. Brug klippets nummer og tiden, der står ved det valgte billede. Tallene her er kun eksempler.
+
+await eval(load('dClip'))(1,9.50,'Din iagttagelse i én eller to sætninger.')
+await eval(load('dClip'))(2)
+
+Fortsæt i rækkefølge og stop efter at have gemt sidste svar. Hvis visningen af et ark fejler, gentag læsningen af samme ubesvarede klip. Meld eventuelle afvigelser. Brug ingen andre agenter og foretag ingen andre ændringer.

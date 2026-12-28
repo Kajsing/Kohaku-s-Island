@@ -1,0 +1,134 @@
+RÆVEØEN 0.9   ·   MENS KOHAKU SOVER
+Kohaku, Kani og Sumi
+
+Pak hele ZIP-filen ud. Åbn Raeveoen.html i Edge eller Chrome.
+På en ny ø begynder du med nr. 76, »Sover hun nu?«
+Kohaku er faldet i søvn. Kani tæller til ti. Så tjekker han igen.
+
+Flyt musen for at se knapperne. De forsvinder af sig selv igen.
+Tryk M for at høre bølgerne og de små lyde fra stranden.
+
+
+Hvor længe sover en ræv?
+
+Tryk N for at starte de femten nye historier fra begyndelsen.
+De varer 6 minutter og 39 sekunder tilsammen plus gåturene.
+Se efter den røde sløjfe i nr. 77. I nr. 80 forsøger de to mindste
+at bestige et bjerg, der kan vende sig i søvne. Efter nr. 90
+fortsætter øen med nr. 1.
+
+Se en af historierne 76–90 til ende. Kani flytter ind i kokosnødden
+og gemmer et billede i sin bog. Tryk K eller klik på huset, mens
+vennerne er i gang med en historie. Vælg »Gem billede« for at hente
+dit minde. Du kan også vælge en tom plads og finde historien.
+
+Kom tilbage et døgn senere og kig ind ad vinduet. Efter to døgn
+hænger der gardiner, efter tre har Kani sin egen postkasse, og
+efter fem tænder han lanternen. Du kan lukke øen imens.
+
+
+Små traditioner
+
+Tryk T ude på øen. Først kommer »Stadionbølgen«, næste gang
+»De tre aftryk«. Lad hver af dem spille til ende. Når der er gået
+to døgn, så prøv igen og se, hvem der starter bølgen denne gang.
+
+De tre næste tryk på T viser »Bare fem minutter«, »Jeg gør ligesom
+dig« og »Lys i vinduet«. Hold øje med den lille skygge i ruden.
+Derefter begynder rækken forfra.
+
+
+På besøg hos Sumi
+
+Se en af historierne 61–75 til ende og tryk R. Sumi har gemt et
+billede fra turen. Vælg »Gem billede« for at få det som en PNG-fil.
+Et tomt felt viser vej til en historie, du endnu mangler. Du kan
+også klikke på hulen til højre, når vandet har trukket sig tilbage.
+
+Kig efter Sumis samling i hulen, når du kommer tilbage. Et døgn
+efter dit første minde fra revet er der plads til to på stenene
+foran hulen. Efter tre døgn er der en plads til hver. Du kan roligt
+lukke øen imens.
+
+Tryk J ude på øen for at se et lille mellemspil ved revet.
+Hvert tryk viser det næste af de fem. De varer 17 sekunder hver.
+
+
+Hvordan mødte de hinanden?
+
+Se nr. 46, »Boblerne svarer«, og tryk V. Her finder du Sumis minder
+fra nr. 46–60. Hun bliver mere fortrolig med de andre, når du har
+samlet fire forskellige billeder i den del af bogen, og der er gået
+et døgn siden det første. Efter ni forskellige billeder og to døgn
+hører hun til på øen.
+
+Nederst på siden »Venner« kan du kalde på lysgoplerne eller
+stjerneræven. Begge kommer frem i mørket. Tryk D, når du vil
+skifte lys igen.
+
+
+Genveje i browseren
+
+    N             Start »Mens Kohaku sover« fra nr. 76
+    K             Åbn Kanis bog, nr. 76–90
+    T             Vis den næste af fem små traditioner
+    J             Vis det næste af fem mellemspil ved revet
+    R             Åbn minderne fra revet, nr. 61–75
+    V             Åbn minderne om venskabet, nr. 46–60
+    H             Åbn mindebogen »Øens minder«
+    G             Vis eller skjul galleriet med de 90 historier
+    1–9           Gå direkte til en af de første ni historier
+    ←  →          Vælg forrige eller næste historie
+    Mellemrum     Sæt på pause eller fortsæt
+    L             Skift mellem nummerorden og Øliv
+    D             Vælg skiftende lys, dag, solnedgang eller nat
+    M             Slå bølger og lydeffekter til eller fra
+    F             Slå fuld skærm til eller fra
+    −  +          Gør figurerne mindre eller større (20–100 %)
+    0             Gendan figurstørrelsen på 30 %
+    P             Gem et foto af øen uden knapper
+    Esc           Luk bogen, galleriet eller størrelsesvælgeren
+
+De 90 historier varer i alt 36 minutter og 35 sekunder plus gåturene.
+I Øliv blander øen historierne og vælger mellem 20 små mellemspil
+undervejs. Tryk G og vælg »Nye · 76–90« for kun at se de nye i
+galleriet. Vælg »Alle · 90« for at få de gamle med igen.
+
+
+Hvad kan du ellers finde?
+
+Prøv at klikke på vandet eller kirsebærtræet, mens øen spiller.
+Se nr. 2, 16 og 36 til ende og kig under »Stranden« i mindebogen.
+Her kan du også følge tidevandet og kalde på hvaler, nordlys,
+stjerneskud og sommerregn. Palmen vokser over tre døgn.
+For hver fem timers samlet afspilning får øen et sjældent besøg.
+
+I nr. 40–45 efterlader vennerne en lilla skal, en foldet papirbåd
+og en lysende søstjerne. Klik på dem, når de dukker op i vandkanten.
+Se nr. 42 eller 43 til ende og åbn »Postkort« i mindebogen.
+Kani sender et nyt kort hvert døgn, indtil du har alle syv.
+
+
+Gem din ø
+
+Hvis browseren tillader lokal lagring, fortsætter du næste gang
+med nummeret efter den senest afsluttede historie. Brug samme fil
+og browserprofil. Version 0.9 kan læse minder fra 0.8, 0.7, 0.6 og 0.5,
+hvis de er tilgængelige i samme browserlager.
+
+Vil du flytte filen eller skifte browser, så tryk H og åbn
+»Tag øen med til en anden browser« nederst i bogen. Vælg »Gem
+en kopi«. Åbn bogen det nye sted, vælg »Åbn en kopi« og find
+JSON-filen. Først når du vælger »Brug den valgte ø«, erstatter du
+den nuværende ø.
+
+
+Pauseskærmen i Windows
+
+Lad filerne ligge sammen. Dobbeltklik på Raeveoen.scr for at starte
+Øliv uden lyd på alle skærme. Flyt musen, klik eller tryk på en tast
+for at stoppe. Windows og browseren gemmer hver sin ø lokalt.
+
+Windows-programmet er usigneret. Det installerer ikke noget.
+Se Windows.txt for systemkrav. Du finder vejledninger til kildekoden
+i kilde\oe\README.md og kilde\BUILD.md.

@@ -1,0 +1,3439 @@
+{
+  "sha": "8f7fc13c50de98c10e82504ab17282cd863b3e62088ffc43275d2e473d3c69b8",
+  "fps": 30,
+  "total": 3600,
+  "seconds": 120,
+  "clips": [
+    {
+      "k": 1,
+      "n": 2,
+      "title": "Banke, banke på",
+      "start": 10,
+      "seconds": 12,
+      "walkAt": 24,
+      "first": 1079,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "01-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 10,
+              "walk": false,
+              "frame": 1079,
+              "samples": [
+                1084,
+                1094,
+                1104
+              ],
+              "crops": [
+                {
+                  "x": 356,
+                  "y": 440,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 356,
+                  "y": 440,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 11,
+              "walk": false,
+              "frame": 1109,
+              "samples": [
+                1114,
+                1124,
+                1134
+              ],
+              "crops": [
+                {
+                  "x": 440,
+                  "y": 405,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 440,
+                  "y": 405,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "6a444985241bb49d28c05c3856d4668795eb602e92c4a338ce1cf62bf15d4475"
+        },
+        {
+          "file": "01-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 12,
+              "walk": false,
+              "frame": 1139,
+              "samples": [
+                1144,
+                1154,
+                1164
+              ],
+              "crops": [
+                {
+                  "x": 478,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 478,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 13,
+              "walk": false,
+              "frame": 1169,
+              "samples": [
+                1174,
+                1184,
+                1194
+              ],
+              "crops": [
+                {
+                  "x": 476,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 476,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "65b5732b3f6df5216c2747222121b9d67962c609a91ff7472a2c2fce0dc1e9c8"
+        },
+        {
+          "file": "01-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 14,
+              "walk": false,
+              "frame": 1199,
+              "samples": [
+                1204,
+                1214,
+                1224
+              ],
+              "crops": [
+                {
+                  "x": 476,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 476,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 15,
+              "walk": false,
+              "frame": 1229,
+              "samples": [
+                1234,
+                1244,
+                1254
+              ],
+              "crops": [
+                {
+                  "x": 478,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 478,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "868689068c4cef9fc93060f5e475c44cc6302e8f8625a500f18b5d15f5174170"
+        },
+        {
+          "file": "01-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 16,
+              "walk": false,
+              "frame": 1259,
+              "samples": [
+                1264,
+                1274,
+                1284
+              ],
+              "crops": [
+                {
+                  "x": 478,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 478,
+                  "y": 406,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 17,
+              "walk": false,
+              "frame": 1289,
+              "samples": [
+                1294,
+                1304,
+                1314
+              ],
+              "crops": [
+                {
+                  "x": 448,
+                  "y": 407,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 448,
+                  "y": 407,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "3e016d503b48edfdab3c9c7f5c76ebeb81657575d14b33dc827d043eba6f4245"
+        },
+        {
+          "file": "01-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 18,
+              "walk": false,
+              "frame": 1319,
+              "samples": [
+                1324,
+                1334,
+                1344
+              ],
+              "crops": [
+                {
+                  "x": 468,
+                  "y": 398,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 468,
+                  "y": 398,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 19,
+              "walk": false,
+              "frame": 1349,
+              "samples": [
+                1354,
+                1364,
+                1374
+              ],
+              "crops": [
+                {
+                  "x": 228,
+                  "y": 461,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 548,
+                  "y": 373,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "dc08707dd35a915cce0f19c4722ace0d12e4470edd5b33b815d5336370407f69"
+        },
+        {
+          "file": "01-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 20,
+              "walk": false,
+              "frame": 1379,
+              "samples": [
+                1384,
+                1394,
+                1404
+              ],
+              "crops": [
+                {
+                  "x": 270,
+                  "y": 463,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 558,
+                  "y": 375,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 21,
+              "walk": false,
+              "frame": 1409,
+              "samples": [
+                1414,
+                1424,
+                1434
+              ],
+              "crops": [
+                {
+                  "x": 354,
+                  "y": 440,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 354,
+                  "y": 440,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "036a2084800beb4cff7855198f0626b623d212ef2d554b506fee41533435425c"
+        }
+      ],
+      "framesSha256": "bfa3fda92ff2adf969aa0108aeb659e043311632e61f6b097a01dabe3b418a35"
+    },
+    {
+      "k": 2,
+      "n": 5,
+      "title": "Et svar fra dybet",
+      "start": 8,
+      "seconds": 12,
+      "walkAt": 26,
+      "first": 3452,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "02-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 8,
+              "walk": false,
+              "frame": 3452,
+              "samples": [
+                3457,
+                3467,
+                3477
+              ],
+              "crops": [
+                {
+                  "x": 434,
+                  "y": 353,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 698,
+                  "y": 337,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 9,
+              "walk": false,
+              "frame": 3482,
+              "samples": [
+                3487,
+                3497,
+                3507
+              ],
+              "crops": [
+                {
+                  "x": 410,
+                  "y": 359,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 690,
+                  "y": 335,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "36a20cebeb3c3f1f627a107a4b473c171bd9d4cccbc5523809e78611a0441935"
+        },
+        {
+          "file": "02-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 10,
+              "walk": false,
+              "frame": 3512,
+              "samples": [
+                3517,
+                3527,
+                3537
+              ],
+              "crops": [
+                {
+                  "x": 428,
+                  "y": 359,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 684,
+                  "y": 447,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 11,
+              "walk": false,
+              "frame": 3542,
+              "samples": [
+                3547,
+                3557,
+                3567
+              ],
+              "crops": [
+                {
+                  "x": 410,
+                  "y": 361,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 626,
+                  "y": 465,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "27ced7d78070489474853ebcfd3411c73164c94f7cee6d88c8cb90d31678b5db"
+        },
+        {
+          "file": "02-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 12,
+              "walk": false,
+              "frame": 3572,
+              "samples": [
+                3577,
+                3587,
+                3597
+              ],
+              "crops": [
+                {
+                  "x": 434,
+                  "y": 351,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 626,
+                  "y": 463,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 13,
+              "walk": false,
+              "frame": 3602,
+              "samples": [
+                3607,
+                3617,
+                3627
+              ],
+              "crops": [
+                {
+                  "x": 444,
+                  "y": 351,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 620,
+                  "y": 479,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "77b6861efa31c7f0b2741ef380235cba2515ef583c2d71cf678003519ceda7ce"
+        },
+        {
+          "file": "02-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 14,
+              "walk": false,
+              "frame": 3632,
+              "samples": [
+                3637,
+                3647,
+                3657
+              ],
+              "crops": [
+                {
+                  "x": 436,
+                  "y": 359,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 700,
+                  "y": 335,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 15,
+              "walk": false,
+              "frame": 3662,
+              "samples": [
+                3667,
+                3677,
+                3687
+              ],
+              "crops": [
+                {
+                  "x": 458,
+                  "y": 359,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 698,
+                  "y": 335,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "74b560f2615d5aa368011f8319f7e4807d90becb7367c490480433cfbe10e338"
+        },
+        {
+          "file": "02-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 16,
+              "walk": false,
+              "frame": 3692,
+              "samples": [
+                3697,
+                3707,
+                3717
+              ],
+              "crops": [
+                {
+                  "x": 458,
+                  "y": 359,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 642,
+                  "y": 471,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 17,
+              "walk": false,
+              "frame": 3722,
+              "samples": [
+                3727,
+                3737,
+                3747
+              ],
+              "crops": [
+                {
+                  "x": 458,
+                  "y": 351,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 634,
+                  "y": 471,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "1cfffef45f1025f0c47688a4ccca4c1f9cd83742a403e48e4fb0f90183f092b4"
+        },
+        {
+          "file": "02-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 18,
+              "walk": false,
+              "frame": 3752,
+              "samples": [
+                3757,
+                3767,
+                3777
+              ],
+              "crops": [
+                {
+                  "x": 456,
+                  "y": 359,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 688,
+                  "y": 455,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 19,
+              "walk": false,
+              "frame": 3782,
+              "samples": [
+                3787,
+                3797,
+                3807
+              ],
+              "crops": [
+                {
+                  "x": 410,
+                  "y": 351,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 690,
+                  "y": 447,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "26db070fdc07fb04b0cacc2c27adc57409b7f7a7cba09e6037762e1921d8d41d"
+        }
+      ],
+      "framesSha256": "9afac31a9899f6e4a55d2e4122c332d80fef8056cbd69edb1321ffa768a8aa70"
+    },
+    {
+      "k": 3,
+      "n": 10,
+      "title": "En gæst i halerne",
+      "start": 4,
+      "seconds": 12,
+      "walkAt": 23,
+      "first": 7640,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "03-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 4,
+              "walk": false,
+              "frame": 7640,
+              "samples": [
+                7645,
+                7655,
+                7665
+              ],
+              "crops": [
+                {
+                  "x": 564,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 564,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 5,
+              "walk": false,
+              "frame": 7670,
+              "samples": [
+                7675,
+                7685,
+                7695
+              ],
+              "crops": [
+                {
+                  "x": 572,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 572,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "229ce47e6bd19b75f177239af347617a6c3ac739bdf10fd8d7c527310859c5ed"
+        },
+        {
+          "file": "03-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 6,
+              "walk": false,
+              "frame": 7700,
+              "samples": [
+                7705,
+                7715,
+                7725
+              ],
+              "crops": [
+                {
+                  "x": 568,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 568,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 7,
+              "walk": false,
+              "frame": 7730,
+              "samples": [
+                7735,
+                7745,
+                7755
+              ],
+              "crops": [
+                {
+                  "x": 564,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 564,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "5c72efc601e169658f23a4c0abe3cac2c6e7aec971f018ae9d2438658cb665da"
+        },
+        {
+          "file": "03-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 8,
+              "walk": false,
+              "frame": 7760,
+              "samples": [
+                7765,
+                7775,
+                7785
+              ],
+              "crops": [
+                {
+                  "x": 572,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 572,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 9,
+              "walk": false,
+              "frame": 7790,
+              "samples": [
+                7795,
+                7805,
+                7815
+              ],
+              "crops": [
+                {
+                  "x": 572,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 572,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "1e522852be6be3da0d9518e64f7cd6fb2833b576b2a981706c83341611579423"
+        },
+        {
+          "file": "03-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 10,
+              "walk": false,
+              "frame": 7820,
+              "samples": [
+                7825,
+                7835,
+                7845
+              ],
+              "crops": [
+                {
+                  "x": 564,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 564,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 11,
+              "walk": false,
+              "frame": 7850,
+              "samples": [
+                7855,
+                7865,
+                7875
+              ],
+              "crops": [
+                {
+                  "x": 564,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 564,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "c8a4be8ef139a7df7a12579a0616db5f0c0a6a861e9747798b83244b58035425"
+        },
+        {
+          "file": "03-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 12,
+              "walk": false,
+              "frame": 7880,
+              "samples": [
+                7885,
+                7895,
+                7905
+              ],
+              "crops": [
+                {
+                  "x": 572,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 572,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 13,
+              "walk": false,
+              "frame": 7910,
+              "samples": [
+                7915,
+                7925,
+                7935
+              ],
+              "crops": [
+                {
+                  "x": 570,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 570,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "bee4eeba89fdd9194ce4672a56efc4e876e74fb1a723dcb7fb932c622df11d48"
+        },
+        {
+          "file": "03-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 14,
+              "walk": false,
+              "frame": 7940,
+              "samples": [
+                7945,
+                7955,
+                7965
+              ],
+              "crops": [
+                {
+                  "x": 570,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 570,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 15,
+              "walk": false,
+              "frame": 7970,
+              "samples": [
+                7975,
+                7985,
+                7995
+              ],
+              "crops": [
+                {
+                  "x": 568,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 568,
+                  "y": 396,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "72cb5d4653d69f58220e24845c67e58b6f49563d98633a1228ea945d4dd97957"
+        }
+      ],
+      "framesSha256": "334d1634367a3dc3ec0f30c939d2ddbda82103e2f8bf51b380b39806292c4061"
+    },
+    {
+      "k": 4,
+      "n": 12,
+      "title": "Bid på krogen",
+      "start": 6,
+      "seconds": 12,
+      "walkAt": 24,
+      "first": 9204,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "04-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 6,
+              "walk": false,
+              "frame": 9204,
+              "samples": [
+                9209,
+                9219,
+                9229
+              ],
+              "crops": [
+                {
+                  "x": 638,
+                  "y": 381,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 910,
+                  "y": 413,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 7,
+              "walk": false,
+              "frame": 9234,
+              "samples": [
+                9239,
+                9249,
+                9259
+              ],
+              "crops": [
+                {
+                  "x": 638,
+                  "y": 365,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 910,
+                  "y": 421,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "3dca63f86d33e68bc980804843ad66b0a0cd366c8ee852e16fc5f492939cefbb"
+        },
+        {
+          "file": "04-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 8,
+              "walk": false,
+              "frame": 9264,
+              "samples": [
+                9269,
+                9279,
+                9289
+              ],
+              "crops": [
+                {
+                  "x": 632,
+                  "y": 377,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 912,
+                  "y": 433,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 9,
+              "walk": false,
+              "frame": 9294,
+              "samples": [
+                9299,
+                9309,
+                9319
+              ],
+              "crops": [
+                {
+                  "x": 658,
+                  "y": 379,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 898,
+                  "y": 427,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "84aeddd895c05fcb03fd6a50961ab1a1b076b29aa6a29992b4b36fe825b5ed42"
+        },
+        {
+          "file": "04-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 10,
+              "walk": false,
+              "frame": 9324,
+              "samples": [
+                9329,
+                9339,
+                9349
+              ],
+              "crops": [
+                {
+                  "x": 672,
+                  "y": 383,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 672,
+                  "y": 383,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 11,
+              "walk": false,
+              "frame": 9354,
+              "samples": [
+                9359,
+                9369,
+                9379
+              ],
+              "crops": [
+                {
+                  "x": 646,
+                  "y": 389,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 886,
+                  "y": 445,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "053f1b11be8dabeb4c0e78f843205425703e0da1038cddeb1d9a640ba7344c16"
+        },
+        {
+          "file": "04-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 12,
+              "walk": false,
+              "frame": 9384,
+              "samples": [
+                9389,
+                9399,
+                9409
+              ],
+              "crops": [
+                {
+                  "x": 654,
+                  "y": 404,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 654,
+                  "y": 404,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 13,
+              "walk": false,
+              "frame": 9414,
+              "samples": [
+                9419,
+                9429,
+                9439
+              ],
+              "crops": [
+                {
+                  "x": 644,
+                  "y": 379,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 860,
+                  "y": 339,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "afef0c0fb050b03b54db40c5978fe1db999cb8a58bd588525e5ea14c43d7c103"
+        },
+        {
+          "file": "04-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 14,
+              "walk": false,
+              "frame": 9444,
+              "samples": [
+                9449,
+                9459,
+                9469
+              ],
+              "crops": [
+                {
+                  "x": 652,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 900,
+                  "y": 335,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 15,
+              "walk": false,
+              "frame": 9474,
+              "samples": [
+                9479,
+                9489,
+                9499
+              ],
+              "crops": [
+                {
+                  "x": 676,
+                  "y": 385,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 676,
+                  "y": 385,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "f6aa7081b325c18539d72fae469797d1479a9e05c0bc9ca90e857aed8f3a445b"
+        },
+        {
+          "file": "04-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 16,
+              "walk": false,
+              "frame": 9504,
+              "samples": [
+                9509,
+                9519,
+                9529
+              ],
+              "crops": [
+                {
+                  "x": 672,
+                  "y": 385,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 672,
+                  "y": 385,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 17,
+              "walk": false,
+              "frame": 9534,
+              "samples": [
+                9539,
+                9549,
+                9559
+              ],
+              "crops": [
+                {
+                  "x": 684,
+                  "y": 385,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 684,
+                  "y": 385,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "0f2fdd896829ff48871c40b2e2ace85c5ef58680ef960f67eb567dc816ebf9e9"
+        }
+      ],
+      "framesSha256": "19361c8ca97fa13200082919a293d249099139dd0dffa69249989cd0d0eed183"
+    },
+    {
+      "k": 5,
+      "n": 16,
+      "title": "En lille pause",
+      "start": 0,
+      "seconds": 12,
+      "walkAt": 13,
+      "first": 12152,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "05-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 0,
+              "walk": false,
+              "frame": 12152,
+              "samples": [
+                12157,
+                12167,
+                12177
+              ],
+              "crops": [
+                {
+                  "x": 260,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 260,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 1,
+              "walk": false,
+              "frame": 12182,
+              "samples": [
+                12187,
+                12197,
+                12207
+              ],
+              "crops": [
+                {
+                  "x": 262,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 262,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "f532f24972fd810e78b2032ba0ad0f53d77e37f13db6b0a11f3c3a52938c91df"
+        },
+        {
+          "file": "05-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 2,
+              "walk": false,
+              "frame": 12212,
+              "samples": [
+                12217,
+                12227,
+                12237
+              ],
+              "crops": [
+                {
+                  "x": 258,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 258,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 3,
+              "walk": false,
+              "frame": 12242,
+              "samples": [
+                12247,
+                12257,
+                12267
+              ],
+              "crops": [
+                {
+                  "x": 256,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 256,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "ccf43f157713566ae18b82271fbc323209c218699deae963b8eed55dbf4404bc"
+        },
+        {
+          "file": "05-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 4,
+              "walk": false,
+              "frame": 12272,
+              "samples": [
+                12277,
+                12287,
+                12297
+              ],
+              "crops": [
+                {
+                  "x": 262,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 262,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 5,
+              "walk": false,
+              "frame": 12302,
+              "samples": [
+                12307,
+                12317,
+                12327
+              ],
+              "crops": [
+                {
+                  "x": 262,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 262,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "5576291d09ac901cca6c51a6d6c96b0df90de2c2dd1f929d8a0d2bb6679f7ace"
+        },
+        {
+          "file": "05-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 6,
+              "walk": false,
+              "frame": 12332,
+              "samples": [
+                12337,
+                12347,
+                12357
+              ],
+              "crops": [
+                {
+                  "x": 258,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 258,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 7,
+              "walk": false,
+              "frame": 12362,
+              "samples": [
+                12367,
+                12377,
+                12387
+              ],
+              "crops": [
+                {
+                  "x": 258,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 258,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "29fa3e73ba392daaa695e774430f874a3350fd6dab3f03662171ad321974e0ad"
+        },
+        {
+          "file": "05-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 8,
+              "walk": false,
+              "frame": 12392,
+              "samples": [
+                12397,
+                12407,
+                12417
+              ],
+              "crops": [
+                {
+                  "x": 260,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 260,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 9,
+              "walk": false,
+              "frame": 12422,
+              "samples": [
+                12427,
+                12437,
+                12447
+              ],
+              "crops": [
+                {
+                  "x": 260,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 260,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "8600b7509433d3b652a04d4dcd453aa75c89d86db1544a90ccc109b67ec09e0a"
+        },
+        {
+          "file": "05-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 10,
+              "walk": false,
+              "frame": 12452,
+              "samples": [
+                12457,
+                12467,
+                12477
+              ],
+              "crops": [
+                {
+                  "x": 258,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 258,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 11,
+              "walk": false,
+              "frame": 12482,
+              "samples": [
+                12487,
+                12497,
+                12507
+              ],
+              "crops": [
+                {
+                  "x": 260,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 260,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "6f598f63533c68a2b47f5f4c8f64dd602d605c8d4a5979d649c52b092b7eb015"
+        }
+      ],
+      "framesSha256": "4428ae557c71a356078e43b157c3e10103d2a8fe1e70e8490b24345623276311"
+    },
+    {
+      "k": 6,
+      "n": 19,
+      "title": "Kaptajn Kani",
+      "start": 6,
+      "seconds": 12,
+      "walkAt": 24,
+      "first": 14320,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "06-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 6,
+              "walk": false,
+              "frame": 14320,
+              "samples": [
+                14325,
+                14335,
+                14345
+              ],
+              "crops": [
+                {
+                  "x": 304,
+                  "y": 361,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 632,
+                  "y": 473,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 7,
+              "walk": false,
+              "frame": 14350,
+              "samples": [
+                14355,
+                14365,
+                14375
+              ],
+              "crops": [
+                {
+                  "x": 232,
+                  "y": 357,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 600,
+                  "y": 477,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "a030c8e4adcedfad88efb622e5e39431e24ef2dda01284951bec58cbc3c7f23f"
+        },
+        {
+          "file": "06-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 8,
+              "walk": false,
+              "frame": 14380,
+              "samples": [
+                14385,
+                14395,
+                14405
+              ],
+              "crops": [
+                {
+                  "x": 236,
+                  "y": 351,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 580,
+                  "y": 487,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 9,
+              "walk": false,
+              "frame": 14410,
+              "samples": [
+                14415,
+                14425,
+                14435
+              ],
+              "crops": [
+                {
+                  "x": 286,
+                  "y": 355,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 566,
+                  "y": 483,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "d5236383e7d6489bd6d803349dd49c83368a80e9a8785a0efc96f5edc1fc346d"
+        },
+        {
+          "file": "06-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 10,
+              "walk": false,
+              "frame": 14440,
+              "samples": [
+                14445,
+                14455,
+                14465
+              ],
+              "crops": [
+                {
+                  "x": 202,
+                  "y": 483,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 490,
+                  "y": 363,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 11,
+              "walk": false,
+              "frame": 14470,
+              "samples": [
+                14475,
+                14485,
+                14495
+              ],
+              "crops": [
+                {
+                  "x": 192,
+                  "y": 327,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 656,
+                  "y": 367,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "c72d98decd61103ae951bc137da39b4faa24071ea08e00b98b0d41fef1d05876"
+        },
+        {
+          "file": "06-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 12,
+              "walk": false,
+              "frame": 14500,
+              "samples": [
+                14505,
+                14515,
+                14525
+              ],
+              "crops": [
+                {
+                  "x": 168,
+                  "y": 293,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 736,
+                  "y": 357,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 13,
+              "walk": false,
+              "frame": 14530,
+              "samples": [
+                14535,
+                14545,
+                14555
+              ],
+              "crops": [
+                {
+                  "x": 164,
+                  "y": 291,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 740,
+                  "y": 355,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "401b87773d76fe5fbe001e7ed5521d652636efa23ca0786e32452c4e913e21ef"
+        },
+        {
+          "file": "06-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 14,
+              "walk": false,
+              "frame": 14560,
+              "samples": [
+                14565,
+                14575,
+                14585
+              ],
+              "crops": [
+                {
+                  "x": 160,
+                  "y": 293,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 720,
+                  "y": 357,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 15,
+              "walk": false,
+              "frame": 14590,
+              "samples": [
+                14595,
+                14605,
+                14615
+              ],
+              "crops": [
+                {
+                  "x": 278,
+                  "y": 481,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 646,
+                  "y": 361,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "37329b5f5c14ec1a4f14f8bc7b11d421f117e267bdeb4b4a6c96ac6db4c2bae8"
+        },
+        {
+          "file": "06-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 16,
+              "walk": false,
+              "frame": 14620,
+              "samples": [
+                14625,
+                14635,
+                14645
+              ],
+              "crops": [
+                {
+                  "x": 512,
+                  "y": 363,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 776,
+                  "y": 339,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 17,
+              "walk": false,
+              "frame": 14650,
+              "samples": [
+                14655,
+                14665,
+                14675
+              ],
+              "crops": [
+                {
+                  "x": 476,
+                  "y": 361,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 756,
+                  "y": 473,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "7fa3c70905567e7cd447471faa95ecbb613765da04b82484fbdcae3c9f3ad3cf"
+        }
+      ],
+      "framesSha256": "ab2587457b32bfd05b095695a036b02f040003d0e97b3df25ac1d1ea1fcace72"
+    },
+    {
+      "k": 7,
+      "n": 35,
+      "title": "To på én bølge",
+      "start": 3,
+      "seconds": 12,
+      "walkAt": 22,
+      "first": 27122,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "07-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 3,
+              "walk": false,
+              "frame": 27122,
+              "samples": [
+                27127,
+                27137,
+                27147
+              ],
+              "crops": [
+                {
+                  "x": 278,
+                  "y": 383,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 638,
+                  "y": 431,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 4,
+              "walk": false,
+              "frame": 27152,
+              "samples": [
+                27157,
+                27167,
+                27177
+              ],
+              "crops": [
+                {
+                  "x": 320,
+                  "y": 453,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 640,
+                  "y": 429,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "8c57aa5a0cd62428e0f72f72bc02260b2c4247f5094d8e650d0f497c132cc0bd"
+        },
+        {
+          "file": "07-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 5,
+              "walk": false,
+              "frame": 27182,
+              "samples": [
+                27187,
+                27197,
+                27207
+              ],
+              "crops": [
+                {
+                  "x": 386,
+                  "y": 443,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 690,
+                  "y": 443,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 6,
+              "walk": false,
+              "frame": 27212,
+              "samples": [
+                27217,
+                27227,
+                27237
+              ],
+              "crops": [
+                {
+                  "x": 500,
+                  "y": 457,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 500,
+                  "y": 457,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "db2d1738d5ae49042385b23b37405553e5bf71574264c67511b121dd2dcd3eaf"
+        },
+        {
+          "file": "07-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 7,
+              "walk": false,
+              "frame": 27242,
+              "samples": [
+                27247,
+                27257,
+                27267
+              ],
+              "crops": [
+                {
+                  "x": 628,
+                  "y": 460,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 628,
+                  "y": 460,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 8,
+              "walk": false,
+              "frame": 27272,
+              "samples": [
+                27277,
+                27287,
+                27297
+              ],
+              "crops": [
+                {
+                  "x": 736,
+                  "y": 465,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 736,
+                  "y": 465,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "6bcf9af252dba031c065bdc1ad95d629adcad379408a9c224567b3b15acb881d"
+        },
+        {
+          "file": "07-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 9,
+              "walk": false,
+              "frame": 27302,
+              "samples": [
+                27307,
+                27317,
+                27327
+              ],
+              "crops": [
+                {
+                  "x": 790,
+                  "y": 457,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 790,
+                  "y": 457,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 10,
+              "walk": false,
+              "frame": 27332,
+              "samples": [
+                27337,
+                27347,
+                27357
+              ],
+              "crops": [
+                {
+                  "x": 786,
+                  "y": 459,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 786,
+                  "y": 459,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "dd0929df6d72c984f793efd8073c6844b76f609f138ecdcedf4eb4651a67c78f"
+        },
+        {
+          "file": "07-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 11,
+              "walk": false,
+              "frame": 27362,
+              "samples": [
+                27367,
+                27377,
+                27387
+              ],
+              "crops": [
+                {
+                  "x": 480,
+                  "y": 443,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 728,
+                  "y": 443,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 12,
+              "walk": false,
+              "frame": 27392,
+              "samples": [
+                27397,
+                27407,
+                27417
+              ],
+              "crops": [
+                {
+                  "x": 642,
+                  "y": 451,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 642,
+                  "y": 451,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "40bbd7ea5292dd24172e44292fb76106ae8b4f9f100a1ad13c28f0376c7baa90"
+        },
+        {
+          "file": "07-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 13,
+              "walk": false,
+              "frame": 27422,
+              "samples": [
+                27427,
+                27437,
+                27447
+              ],
+              "crops": [
+                {
+                  "x": 548,
+                  "y": 457,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 548,
+                  "y": 457,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 14,
+              "walk": false,
+              "frame": 27452,
+              "samples": [
+                27457,
+                27467,
+                27477
+              ],
+              "crops": [
+                {
+                  "x": 512,
+                  "y": 470,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 512,
+                  "y": 470,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "6d9657b6e602cf201fa3aa258f53e9bb130d2b306579a65c4b57def7bb3c4a92"
+        }
+      ],
+      "framesSha256": "a017f09e7a75595c96bd563af27f8afdbeb41ff561b9654d43f1b5985bbfe631"
+    },
+    {
+      "k": 8,
+      "n": 39,
+      "title": "Prosit, solsikke!",
+      "start": 12,
+      "seconds": 12,
+      "walkAt": 21,
+      "first": 30436,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "08-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 12,
+              "walk": false,
+              "frame": 30436,
+              "samples": [
+                30441,
+                30451,
+                30461
+              ],
+              "crops": [
+                {
+                  "x": 432,
+                  "y": 375,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 736,
+                  "y": 319,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 13,
+              "walk": false,
+              "frame": 30466,
+              "samples": [
+                30471,
+                30481,
+                30491
+              ],
+              "crops": [
+                {
+                  "x": 620,
+                  "y": 338,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 620,
+                  "y": 338,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "4c483155b5aaa3006b77f63c72cc08aa61a4681470bd241399d8489c9eac870a"
+        },
+        {
+          "file": "08-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 14,
+              "walk": false,
+              "frame": 30496,
+              "samples": [
+                30501,
+                30511,
+                30521
+              ],
+              "crops": [
+                {
+                  "x": 614,
+                  "y": 338,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 614,
+                  "y": 338,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 15,
+              "walk": false,
+              "frame": 30526,
+              "samples": [
+                30531,
+                30541,
+                30551
+              ],
+              "crops": [
+                {
+                  "x": 286,
+                  "y": 323,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 694,
+                  "y": 331,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "80501faeac7ea7fb07e1aa92ee54dd471be938fe5fbce8bef891f710b821abde"
+        },
+        {
+          "file": "08-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 16,
+              "walk": false,
+              "frame": 30556,
+              "samples": [
+                30561,
+                30571,
+                30581
+              ],
+              "crops": [
+                {
+                  "x": 226,
+                  "y": 337,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 722,
+                  "y": 321,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 17,
+              "walk": false,
+              "frame": 30586,
+              "samples": [
+                30591,
+                30601,
+                30611
+              ],
+              "crops": [
+                {
+                  "x": 232,
+                  "y": 337,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 712,
+                  "y": 321,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "e591067dd66490c9f0c2570913190565117c6170bc6d10990a5fc314a4da9e36"
+        },
+        {
+          "file": "08-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 18,
+              "walk": false,
+              "frame": 30616,
+              "samples": [
+                30621,
+                30631,
+                30641
+              ],
+              "crops": [
+                {
+                  "x": 264,
+                  "y": 345,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 720,
+                  "y": 321,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 19,
+              "walk": false,
+              "frame": 30646,
+              "samples": [
+                30651,
+                30661,
+                30671
+              ],
+              "crops": [
+                {
+                  "x": 298,
+                  "y": 351,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 714,
+                  "y": 319,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "be3592efcfe47a8a15b9d5cb7127df67a7dd927e7176b04b4f7d9a7782529cf4"
+        },
+        {
+          "file": "08-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 20,
+              "walk": false,
+              "frame": 30676,
+              "samples": [
+                30681,
+                30691,
+                30701
+              ],
+              "crops": [
+                {
+                  "x": 318,
+                  "y": 343,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 710,
+                  "y": 319,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 21,
+              "walk": true,
+              "frame": 30706,
+              "samples": [
+                30711,
+                30721,
+                30731
+              ],
+              "crops": [
+                {
+                  "x": 338,
+                  "y": 343,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 698,
+                  "y": 319,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "3182b97f6124fe803d01150f353081198c3feda48a128255fcf1b1f01781be30"
+        },
+        {
+          "file": "08-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 22,
+              "walk": true,
+              "frame": 30736,
+              "samples": [
+                30741,
+                30751,
+                30761
+              ],
+              "crops": [
+                {
+                  "x": 238,
+                  "y": 333,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 678,
+                  "y": 325,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 23,
+              "walk": true,
+              "frame": 30766,
+              "samples": [
+                30771,
+                30781,
+                30791
+              ],
+              "crops": [
+                {
+                  "x": 148,
+                  "y": 343,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 716,
+                  "y": 343,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "b55b44c482682307d148411ca82b5d821b62595ea0089c584f501f18b393b29d"
+        }
+      ],
+      "framesSha256": "36a089db3c530530ab011c96ecb6c539a4f6899b9222eed4ebb5f68fe5d8d946"
+    },
+    {
+      "k": 9,
+      "n": 42,
+      "title": "Skyggeteater ved templet",
+      "start": 8,
+      "seconds": 12,
+      "walkAt": 23,
+      "first": 32746,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "09-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 8,
+              "walk": false,
+              "frame": 32746,
+              "samples": [
+                32751,
+                32761,
+                32771
+              ],
+              "crops": [
+                {
+                  "x": 142,
+                  "y": 351,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 734,
+                  "y": 295,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 9,
+              "walk": false,
+              "frame": 32776,
+              "samples": [
+                32781,
+                32791,
+                32801
+              ],
+              "crops": [
+                {
+                  "x": 158,
+                  "y": 343,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 734,
+                  "y": 271,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "39d2bb2b9c60464724bddab32d350a60fa94aa75d9a0b2ee0ac36dec49fc3395"
+        },
+        {
+          "file": "09-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 10,
+              "walk": false,
+              "frame": 32806,
+              "samples": [
+                32811,
+                32821,
+                32831
+              ],
+              "crops": [
+                {
+                  "x": 140,
+                  "y": 335,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 724,
+                  "y": 279,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 11,
+              "walk": false,
+              "frame": 32836,
+              "samples": [
+                32841,
+                32851,
+                32861
+              ],
+              "crops": [
+                {
+                  "x": 68,
+                  "y": 347,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 724,
+                  "y": 259,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "d67f75e2882b31b16f8b5340f1b7274dd248dc105d106c24bf964b58b23e54b8"
+        },
+        {
+          "file": "09-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 12,
+              "walk": false,
+              "frame": 32866,
+              "samples": [
+                32871,
+                32881,
+                32891
+              ],
+              "crops": [
+                {
+                  "x": 28,
+                  "y": 339,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 724,
+                  "y": 283,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 13,
+              "walk": false,
+              "frame": 32896,
+              "samples": [
+                32901,
+                32911,
+                32921
+              ],
+              "crops": [
+                {
+                  "x": 44,
+                  "y": 347,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 724,
+                  "y": 299,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "f8117ab4695d9cc1ffb89f7ad85d38e09fd4138a9d175546566980d72f2e31c9"
+        },
+        {
+          "file": "09-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 14,
+              "walk": false,
+              "frame": 32926,
+              "samples": [
+                32931,
+                32941,
+                32951
+              ],
+              "crops": [
+                {
+                  "x": 132,
+                  "y": 341,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 724,
+                  "y": 293,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 15,
+              "walk": false,
+              "frame": 32956,
+              "samples": [
+                32961,
+                32971,
+                32981
+              ],
+              "crops": [
+                {
+                  "x": 176,
+                  "y": 335,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 744,
+                  "y": 303,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "f51667dc51bbcb23c68d84dcb1f73f3b0e4b62b8fa76501e9e7fde61a74e8d5c"
+        },
+        {
+          "file": "09-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 16,
+              "walk": false,
+              "frame": 32986,
+              "samples": [
+                32991,
+                33001,
+                33011
+              ],
+              "crops": [
+                {
+                  "x": 184,
+                  "y": 339,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 744,
+                  "y": 291,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 17,
+              "walk": false,
+              "frame": 33016,
+              "samples": [
+                33021,
+                33031,
+                33041
+              ],
+              "crops": [
+                {
+                  "x": 190,
+                  "y": 343,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 742,
+                  "y": 295,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "cc6ff6bf12683a3adc24db3aec03b614755adb82a00b16141ee84ba654e193dd"
+        },
+        {
+          "file": "09-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 18,
+              "walk": false,
+              "frame": 33046,
+              "samples": [
+                33051,
+                33061,
+                33071
+              ],
+              "crops": [
+                {
+                  "x": 174,
+                  "y": 331,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 742,
+                  "y": 299,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 19,
+              "walk": false,
+              "frame": 33076,
+              "samples": [
+                33081,
+                33091,
+                33101
+              ],
+              "crops": [
+                {
+                  "x": 174,
+                  "y": 343,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 742,
+                  "y": 287,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "0a77c95511e1a781002f11d068fb27b16d72e6f5a846665b9c3597961c8c7f73"
+        }
+      ],
+      "framesSha256": "7a7306c3156a26b814b08dacda4d50f56a83782b66e7e981683ebaa11dff02dd"
+    },
+    {
+      "k": 10,
+      "n": 48,
+      "title": "Flyvende pandekager",
+      "start": 5,
+      "seconds": 12,
+      "walkAt": 21,
+      "first": 36816,
+      "count": 360,
+      "sheets": [
+        {
+          "file": "10-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 5,
+              "walk": false,
+              "frame": 36816,
+              "samples": [
+                36821,
+                36831,
+                36841
+              ],
+              "crops": [
+                {
+                  "x": 358,
+                  "y": 353,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 358,
+                  "y": 353,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 6,
+              "walk": false,
+              "frame": 36846,
+              "samples": [
+                36851,
+                36861,
+                36871
+              ],
+              "crops": [
+                {
+                  "x": 436,
+                  "y": 372,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 436,
+                  "y": 372,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "7f6fe86ac5a95c748b83afa541c34b27a20aab2cab704f5f1cf79fed058718b1"
+        },
+        {
+          "file": "10-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 7,
+              "walk": false,
+              "frame": 36876,
+              "samples": [
+                36881,
+                36891,
+                36901
+              ],
+              "crops": [
+                {
+                  "x": 420,
+                  "y": 381,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 420,
+                  "y": 381,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 8,
+              "walk": false,
+              "frame": 36906,
+              "samples": [
+                36911,
+                36921,
+                36931
+              ],
+              "crops": [
+                {
+                  "x": 320,
+                  "y": 361,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 928,
+                  "y": 41,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "9d71ed634aa1ecbf8fbbb2697799e30d62375095f08e2d5613551906f83ba99f"
+        },
+        {
+          "file": "10-03.jpg",
+          "through": 6,
+          "rows": [
+            {
+              "sec": 9,
+              "walk": false,
+              "frame": 36936,
+              "samples": [
+                36941,
+                36951,
+                36961
+              ],
+              "crops": [
+                {
+                  "x": 428,
+                  "y": 361,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 684,
+                  "y": 49,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 10,
+              "walk": false,
+              "frame": 36966,
+              "samples": [
+                36971,
+                36981,
+                36991
+              ],
+              "crops": [
+                {
+                  "x": 424,
+                  "y": 79,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 568,
+                  "y": 359,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "e42451566f6950fe054ea66dcbcadfca10ec8f7f21803eb3709c1371900e8041"
+        },
+        {
+          "file": "10-04.jpg",
+          "through": 8,
+          "rows": [
+            {
+              "sec": 11,
+              "walk": false,
+              "frame": 36996,
+              "samples": [
+                37001,
+                37011,
+                37021
+              ],
+              "crops": [
+                {
+                  "x": 248,
+                  "y": 59,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 712,
+                  "y": 347,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 12,
+              "walk": false,
+              "frame": 37026,
+              "samples": [
+                37031,
+                37041,
+                37051
+              ],
+              "crops": [
+                {
+                  "x": 62,
+                  "y": 53,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 782,
+                  "y": 341,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "f9ffe048d7ce8744c19b6ae53c88ccea0bffba66b3ae3bf821ff97d181bafafc"
+        },
+        {
+          "file": "10-05.jpg",
+          "through": 10,
+          "rows": [
+            {
+              "sec": 13,
+              "walk": false,
+              "frame": 37056,
+              "samples": [
+                37061,
+                37071,
+                37081
+              ],
+              "crops": [
+                {
+                  "x": 88,
+                  "y": 291,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 792,
+                  "y": 339,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 14,
+              "walk": false,
+              "frame": 37086,
+              "samples": [
+                37091,
+                37101,
+                37111
+              ],
+              "crops": [
+                {
+                  "x": 442,
+                  "y": 417,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 794,
+                  "y": 337,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "05501f0f0196b966dffb01d269dd4086f4cd9bfe72edba962adb530af4ccd5aa"
+        },
+        {
+          "file": "10-06.jpg",
+          "through": 12,
+          "rows": [
+            {
+              "sec": 15,
+              "walk": false,
+              "frame": 37116,
+              "samples": [
+                37121,
+                37131,
+                37141
+              ],
+              "crops": [
+                {
+                  "x": 382,
+                  "y": 405,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 734,
+                  "y": 357,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 16,
+              "walk": false,
+              "frame": 37146,
+              "samples": [
+                37151,
+                37161,
+                37171
+              ],
+              "crops": [
+                {
+                  "x": 324,
+                  "y": 415,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 660,
+                  "y": 375,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "55accabd7e213237d0cbfbadf3737a434c56d599628741923296e19df500258d"
+        }
+      ],
+      "framesSha256": "f67ce775d0f66f79b2e7d667664569a29de310bcdf76c6bd7fb8417e7c76f481"
+    }
+  ],
+  "movieSha256": "e28ea23aca13908e7b4e0d52c15003a4c706b1ed8a9c81b1a578d3b69488616b"
+}

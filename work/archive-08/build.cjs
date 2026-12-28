@@ -1,0 +1,11 @@
+const fs=require('node:fs');
+process.chdir(__dirname);
+const src=f=>fs.readFileSync('src/'+f,'utf8');
+const embed=(f,mime='image/png')=>'data:'+mime+';base64,'+fs.readFileSync('assets/'+f).toString('base64');
+const data='const artwork='+JSON.stringify(['day.png','sunset.png','night.png','pano.png','pano-sunset.png','pano-night.png'].map(f=>embed(f)))+'; const lagoon='+JSON.stringify(embed('lagoon.mp3','audio/mpeg'))+'; const effects='+JSON.stringify(embed('kani.mp3','audio/mpeg'))+';';
+const scripts=['head','kohaku','crab','props','fox','gull','sea','panosea','island','climate','keepsakes','stories','walk','beach','grove','evening','moments','daily','post','sumi','arrival','playmates','trio','visitors','ebb','pools','diving','interludes','secrets','end-stories','tidemarks','reef','sound','stationery','album','view'].map(f=>src(f+'.js')).join('\n');
+new Function(scripts);
+const page=src('view.html').replace('/*__EMBED__*/',()=>data+'\n'+scripts);
+const out=process.argv[2]||'Raeveoen.html';
+fs.writeFileSync(out,page);
+console.log(out,page.length);

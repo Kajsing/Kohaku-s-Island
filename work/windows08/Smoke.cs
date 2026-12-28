@@ -1,0 +1,492 @@
+// Separate entry point. The release executable contains no test switches.
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Microsoft.Web.WebView2.Core;
+
+namespace Raeveoen
+{
+    static class Smoke
+    {
+        [DllImport("user32.dll")] static extern IntPtr GetParent(IntPtr hwnd);
+        [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr hwnd);
+        [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr hwnd, uint command);
+
+        static readonly string Root = AppDomain.CurrentDomain.BaseDirectory;
+        const string Stub = @"<!doctype html><meta charset=utf-8><style>body{margin:0}</style>
+            <canvas id=stage width=800 height=450 style='width:100%;height:100vh'></canvas>
+            <script>
+            const c=document.querySelector('canvas').getContext('2d');
+            c.fillStyle='#175c8a'; c.fillRect(0,0,800,450);
+            c.fillStyle='#ffe661'; c.beginPath(); c.arc(400,225,120,0,2*Math.PI); c.fill();
+            const img = new Image();
+            img.onload=()=>{c.drawImage(img,10,10);window.islandReady=true;};
+            img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns=""http://www.w3.org/2000/svg"" width=""140"" height=""70""><path fill=""white"" d=""M0 0h140v70H0Z""/></svg>');
+            fetch('https://raeveoen.invalid/disabled').catch(()=>window.blocked=true);
+            </script>";
+
+        static void Check(bool success, string name)
+        {
+            if (!success) throw new Exception(name);
+            Console.WriteLine("OK  " + name);
+        }
+
+        static void TestArguments()
+        {
+            IntPtr parent;
+            Check(Program.Parse(new string[0], out parent) == Mode.Full, "No arguments");
+            Check(Program.Parse(new[] {"/S"}, out parent) == Mode.Full, "/S");
+            Check(Program.Parse(new[] {"/p", "492"}, out parent) == Mode.Preview &&
+                parent.ToInt64() == 492, "/p HWND");
+            Check(Program.Parse(new[] {"-P:0x1EC"}, out parent) == Mode.Preview &&
+                parent.ToInt64() == 492, "-P:0x1EC");
+            Check(Program.Parse(new[] {"/p:0"}, out parent) == Mode.Invalid, "Invalid HWND");
+            Check(Program.Parse(new[] {"/c:123"}, out parent) == Mode.Info, "/c:123");
+            Check(Program.Parse(new[] {"/other"}, out parent) == Mode.Invalid, "Unknown mode");
+            Check(!Session.Moved(new Point(10,20),new Point(16,14)) &&
+                Session.Moved(new Point(10,20),new Point(17,14)), "Six pixel tolerance");
+            Check(Session.IsInput(0x100) && Session.IsInput(0x104) && Session.IsInput(0x201) &&
+                Session.IsInput(0x204) && Session.IsInput(0x207) && Session.IsInput(0x20A) &&
+                Session.IsInput(0x246) && !Session.IsInput(0x200), "Input dispatch");
+        }
+
+        static async Task WaitFor(Func<bool> test)
+        {
+            for (int i = 0; i < 160; i++)
+            {
+                if (test()) return;
+                await Task.Delay(80);
+            }
+            throw new TimeoutException("Timed out waiting for the host.");
+        }
+
+        static async Task TestPage(CoreWebView2Environment env, Form owner, byte[] html,
+                                   string name, bool stub)
+        {
+            Rectangle bounds;
+            Check(Session.PreviewBounds(owner.Handle, out bounds), "Preview client size");
+            using (var view = new Surface(owner.Handle, bounds, false))
+            {
+                view.Show();
+                Check(GetParent(view.Handle) == owner.Handle && !IsWindowVisible(view.Handle),
+                    "Child of hidden test window");
+                bool failed = false;
+                await view.LoadPage(env, html, () => { failed = true; });
+                await WaitFor(() => failed || view.Ready);
+                var web = view.Web;
+                Check(!failed && web.Source == LocalPage.Url, name + " loaded " + web.Source);
+                Check(web.IsMuted && !web.Settings.AreHostObjectsAllowed &&
+                    !web.Settings.IsWebMessageEnabled && !web.Settings.AreDevToolsEnabled &&
+                    !web.Settings.AreDefaultContextMenusEnabled && !web.Settings.AreBrowserAcceleratorKeysEnabled,
+                    "Muted, no bridge, no developer UI");
+                Check(web.Profile.IsInPrivateModeEnabled, "InPrivate view");
+                const string ready = "window.islandReady===true && location.hash==='#saver' && !!document.querySelector('canvas#stage')";
+                for (int i = 0; i < 150 && await web.ExecuteScriptAsync(ready) != "true"; i++)
+                    await Task.Delay(80);
+                Console.WriteLine(await web.ExecuteScriptAsync(
+                    "({visible:document.visibilityState,viewport:[innerWidth,innerHeight],ready:window.islandReady})"));
+                Check(await web.ExecuteScriptAsync(ready) == "true", name + " canvas ready");
+                if (stub)
+                {
+                    Check(await web.ExecuteScriptAsync("window.blocked===true") == "true", "CSP blocked fetch");
+                    // This isolated stub has no island. Test the checkpoint script against bad snapshots.
+                    const string badSnapshot=@"(()=>{
+                        const base={schema:8,friends:0,met:null,reef:0,shoreAt:null};
+                        for(const invalid of [{schema:7},{reef:1},{shoreAt:1730123456789},
+                            {reef:32768,shoreAt:1730123456789},{reef:1,shoreAt:1.5},
+                            {reef:0.5,shoreAt:1730123456789},{friends:2},{met:1730123456789}]){
+                            window.islandSnapshot=()=>({...base,...invalid});
+                            if(("+IslandRecord.Read+@")!==null)return false;
+                        }
+                        delete window.islandSnapshot;return true;
+                    })()";
+                    Check(await web.ExecuteScriptAsync(badSnapshot)=="true","Invalid WebView2 album snapshots rejected");
+                }
+                else
+                {
+                    Check(await web.ExecuteScriptAsync(
+                        "(()=>{const m=window.islandSnapshot();return window.islandSeed===undefined&&"+
+                        "m.schema===8&&m.friends===0&&m.met===null&&m.reef===0&&m.shoreAt===null&&"+
+                        "IslandLife.key==='raeveoen.island.08'&&reel.length===75&&moments.length===15&&"+
+                        "typeof drawSumi==='function'&&typeof SumiReef.draw==='function'})()")=="true",
+                        "New island, private seed removed, 75 stories, fifteen interludes and the reef");
+                    if(name=="saver")
+                    {
+                        await TestFriendship(web);
+                        await TestReef(web);
+                    }
+                }
+                await Task.Delay(550);
+                string path = Path.Combine(Root, name + ".png");
+                using (var stream = File.Create(path))
+                    await web.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, stream);
+                using (var capture = new Bitmap(path))
+                {
+                    Check(capture.Size == bounds.Size, "Captured " + capture.Width + "x" + capture.Height);
+                    Check(capture.GetPixel(24,22) != capture.GetPixel(capture.Width/2,capture.Height/2),
+                        "Visible pixels");
+                }
+                bool cancelled = false;
+                web.NavigationStarting += (s, e) => { cancelled = e.Cancel; };
+                web.Navigate("https://raeveoen.invalid/blocked");
+                await Task.Delay(250);
+                Check(cancelled && web.Source == LocalPage.Url, "Other navigation cancelled");
+            }
+        }
+
+        static async Task TestFriendship(CoreWebView2 web)
+        {
+            const string script=@"(()=>{
+                const seed=window.islandSnapshot(), date=Date.now();
+                const book=IslandLife.empty(date,7);
+                const canvas=document.createElement('canvas');
+                canvas.width=640;canvas.height=360;
+                const ctx=canvas.getContext('2d',{willReadFrequently:true});
+                ctx.scale(1/3,1/3);
+                for(let i=45;i<60;i++){
+                    const scene=reel[i];
+                    ctx.clearRect(0,0,1920,1080);
+                    playAct(ctx,i,scene.still,scene.still,{day:1,night:0,sunset:0,wind:.25,
+                        actorScale:.3,world:IslandLife.sample(book,145,date)},0);
+                    if(!ctx.getImageData(0,0,640,360).data.some((v,i)=>i%4===3&&v>50))return false;
+                    IslandLife.complete(book,i,0,date+(i-45)*1000);
+                    if(book.friends!==(1<<(i-44))-1||book.met!==date)return false;
+                }
+                const actual=window.islandSnapshot();
+                return book.next===60&&book.friends===32767&&book.reef===0&&book.shoreAt===null&&
+                    IslandLife.friendship(book,date+172800000).bond===3&&
+                    actual.friends===seed.friends&&actual.met===seed.met;
+            })()";
+            Check(await web.ExecuteScriptAsync(script)=="true",
+                "Fifteen friendship frames, full mask, first meeting and clock-based friendship");
+        }
+
+        static async Task TestReef(CoreWebView2 web)
+        {
+            const string script=@"(()=>{
+                const seed=window.islandSnapshot(), date=Date.now(), day=86400000;
+                const book=IslandLife.empty(date,7);
+                const canvas=document.createElement('canvas');
+                canvas.width=640;canvas.height=360;
+                const ctx=canvas.getContext('2d',{willReadFrequently:true});
+                ctx.scale(1/3,1/3);
+                function paint(scene,age,wall){
+                    const i=scene.id;
+                    if(!SumiReef.is(i))return false;
+                    const o={day:1,night:0,sunset:0,wind:.25,actorScale:.3,world:IslandLife.sample(book,145,wall)};
+                    ctx.clearRect(0,0,1920,1080);
+                    o.reefLight=SumiReef.extent(i,age,o);
+                    if(o.reefLight>0)SumiReef.draw(ctx,age,o,i,age,o.reefLight);
+                    const before=canvas.toDataURL();
+                    playAct(ctx,i,age,age,o,0);
+                    return before!==canvas.toDataURL();
+                }
+                for(let i=60;i<75;i++){
+                    if(!paint(reel[i],reel[i].still,date))return 'frame '+(i+1);
+                    IslandLife.complete(book,i,0,date+(i-60)*1000);
+                    if(book.reef!==(1<<(i-59))-1||book.shoreAt!==date)return 'memory '+(i+1);
+                }
+                if(book.next!==0||book.friends!==0||book.met!==null)return 'crossed album boundary';
+                IslandLife.complete(book,60,0,date+4*day);
+                if(book.shoreAt!==date||book.reef!==32767)return 'repeat visit';
+                for(const [delta,seats] of [[0,1],[day-1,1],[day,2],[3*day-1,2],[3*day,3]]){
+                    if(IslandLife.sample(book,145,date+delta).seats!==seats)return 'seats '+delta;
+                }
+                // At a fixed tide and camera, inspect only the cave and the two seat locations.
+                function shore(record,days){
+                    const world=IslandLife.sample(record,145,date+days*day);
+                    ctx.clearRect(0,0,1920,1080);
+                    SumiReef.draw(ctx,8,{world,night:0},85,8,1);
+                    const pixels=(x,y,w,h)=>ctx.getImageData(x,y,w,h).data.join();
+                    return {cave:pixels(480,207,54,46),second:pixels(403,270,34,16),third:pixels(449,270,34,16)};
+                }
+                const blank=shore(IslandLife.empty(date,7),0),first=shore(book,0),next=shore(book,1),last=shore(book,3);
+                if(blank.cave===first.cave||first.second===next.second||first.third!==next.third||
+                   next.third===last.third||next.second!==last.second)return 'reef pixels';
+                for(const scene of moments.slice(10))
+                    if(!paint(scene,scene.seconds/2,date+3*day))return 'interlude '+scene.id;
+                const actual=window.islandSnapshot();
+                return actual.reef===seed.reef&&actual.shoreAt===seed.shoreAt;
+            })()";
+            string result=await web.ExecuteScriptAsync(script);
+            Check(result=="true","Fifteen reef frames, five interludes, separate memories and seats at 24/72 hours ("+result+")");
+        }
+
+        static async Task TestReadiness(CoreWebView2Environment env, Form owner)
+        {
+            // Both documents navigate successfully. The second one deliberately
+            // withholds the boolean signal that follows the first painted frame.
+            const string waiting = "<!doctype html><script>window.islandReady='true'</script>";
+            using (var drawn = new Surface(owner.Handle, new Rectangle(0,0,320,180), false))
+            using (var delayed = new Surface(owner.Handle, new Rectangle(320,0,320,180), false))
+            {
+                drawn.Show();
+                delayed.Show();
+                bool failed = false;
+                await Task.WhenAll(drawn.LoadPage(env, Encoding.UTF8.GetBytes(Stub), () => failed = true),
+                                   delayed.LoadPage(env, Encoding.UTF8.GetBytes(waiting), () => failed = true));
+                await WaitFor(() => failed || (drawn.Ready && delayed.Loaded));
+                await Task.Delay(250);
+                Check(!failed && drawn.Ready && delayed.Loaded && !delayed.Ready,
+                      "A loaded but blank second display is still waiting for its own first frame");
+                await delayed.Web.ExecuteScriptAsync("window.islandReady = true");
+                await WaitFor(() => failed || delayed.Ready);
+                Check(!failed && drawn.Ready && delayed.Ready, "Both displays reported readiness independently");
+            }
+        }
+
+        static async Task TestPair(CoreWebView2Environment env, Form owner, byte[] html)
+        {
+            owner.ClientSize = new Size(950, 420);
+            using (var left = new Surface(owner.Handle, new Rectangle(0,0,640,360), false))
+            using (var right = new Surface(owner.Handle, new Rectangle(640,0,310,420), false))
+            {
+                left.Show();
+                right.Show();
+                bool failed = false;
+                var firstRecord=IslandRecord.Begin();firstRecord[2]=25000;firstRecord[1]=7;
+                var secondRecord=IslandRecord.Begin();secondRecord[2]=137000;secondRecord[1]=23;
+                secondRecord[9]=20000;secondRecord[11]=4070908800000L;
+                firstRecord[12]=1;firstRecord[13]=firstRecord[0];
+                secondRecord[12]=16384;secondRecord[13]=4070908800000L;
+                firstRecord[14]=8192;firstRecord[15]=4070908800000L;
+                secondRecord[0]-=86400000L;
+                secondRecord[14]=2;secondRecord[15]=secondRecord[0];
+                await Task.WhenAll(left.LoadPage(env, html, () => { failed = true; },firstRecord),
+                                   right.LoadPage(env, html, () => { failed = true; },secondRecord));
+                await WaitFor(() => failed || (left.Ready && right.Ready));
+                Check(!failed, "Two concurrent WebView2 surfaces");
+                const string ready = "window.islandReady===true";
+                foreach (Surface surface in new[] { left, right })
+                {
+                    for (int i = 0; i < 150 && await surface.Web.ExecuteScriptAsync(ready) != "true"; i++)
+                        await Task.Delay(80);
+                    Check(await surface.Web.ExecuteScriptAsync(ready) == "true",
+                        "Rendered " + surface.Width + "x" + surface.Height);
+                }
+                var liveLeft=IslandRecord.Parse(await left.Web.ExecuteScriptAsync(IslandRecord.Read));
+                var liveRight=IslandRecord.Parse(await right.Web.ExecuteScriptAsync(IslandRecord.Read));
+                Check(liveLeft!=null && liveRight!=null && liveLeft[1]==7 && liveRight[1]==23 &&
+                    liveLeft[2]<137000 && liveRight[2]>=137000 && liveLeft[9]==-1 && liveRight[9]==20000,
+                    "Each display reads its own starting state");
+                Check(liveRight[11]>=secondRecord[0] && liveRight[11]<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                    "A clock change preserves the boat and corrects future mail");
+                Check(liveLeft[12]==1 && liveLeft[13]==firstRecord[13] && liveRight[12]==16384 &&
+                    liveRight[13]>=secondRecord[0] && liveRight[13]<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                    "Independent friendship masks and future meeting adjustment");
+                Check(liveLeft[14]==8192 && liveLeft[15]>=firstRecord[0] &&
+                    liveLeft[15]<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() &&
+                    liveRight[14]==2 && liveRight[15]==secondRecord[15],
+                    "Independent reef masks and future shore date adjustment");
+                var union=IslandRecord.Merge(liveRight,liveLeft);
+                Check(union[12]==16385 && union[13]==firstRecord[13] && liveRight[12]==16384,
+                    "Distinct stories on two screens and the earliest meeting survive");
+                Check(union[14]==8194 && union[15]==secondRecord[15] && liveRight[14]==2,
+                    "Both reef stories and the earliest shore date survive independently");
+                // Compare actual canvas pixels, independently on each display.
+                const string frame = "(()=>{const c=document.createElement('canvas');c.width=128;c.height=72;" +
+                    "c.getContext('2d').drawImage(document.querySelector('#stage'),0,0,128,72);return c.toDataURL();})()";
+                var before = await Task.WhenAll(left.Web.ExecuteScriptAsync(frame), right.Web.ExecuteScriptAsync(frame));
+                await Task.Delay(850);
+                var after = await Task.WhenAll(left.Web.ExecuteScriptAsync(frame), right.Web.ExecuteScriptAsync(frame));
+                var leftAgain=IslandRecord.Parse(await left.Web.ExecuteScriptAsync(IslandRecord.Read));
+                var rightAgain=IslandRecord.Parse(await right.Web.ExecuteScriptAsync(IslandRecord.Read));
+                Check(leftAgain!=null && rightAgain!=null && leftAgain[2]>liveLeft[2]+100 &&
+                      rightAgain[2]>liveRight[2]+100 && leftAgain[9]==-1 && rightAgain[9]==20000,
+                      "Live progress is visible before a browser storage checkpoint");
+                Check(before[0] != after[0] && before[1] != after[1], "Animation advanced on both canvases");
+            }
+        }
+
+        static async Task TestExecutable(byte[] html)
+        {
+            // Exercise the actual release binary, always as a child of a never-shown window.
+            string exe = Path.Combine(Root, "Raeveoen.scr");
+            File.Copy(Path.Combine(Root, "..", "dist", "Raeveoen.scr"), exe, true);
+            Check(FileVersionInfo.GetVersionInfo(exe).FileVersion=="0.8.0.0", "Release executable version");
+            File.WriteAllBytes(Path.Combine(Root, "Raeveoen.html"), html);
+            using (var owner = new Form())
+            {
+                owner.ShowInTaskbar = false;
+                owner.StartPosition = FormStartPosition.Manual;
+                owner.FormBorderStyle = FormBorderStyle.None;
+                owner.SetBounds(-29000,-29000,224,126);
+                IntPtr hwnd = owner.Handle;
+                var start = new ProcessStartInfo(exe, "/p " + hwnd.ToInt64());
+                start.CreateNoWindow = true;
+                start.WindowStyle = ProcessWindowStyle.Hidden;
+                start.UseShellExecute = false;
+                start.WorkingDirectory = Root;
+                start.EnvironmentVariables["WEBVIEW2_USER_DATA_FOLDER"] = Path.Combine(Root, "preview-profile");
+                using (var child = Process.Start(start))
+                {
+                    try
+                    {
+                        const uint firstChild = 5;
+                        await WaitFor(() => child.HasExited || GetWindow(hwnd, firstChild) != IntPtr.Zero);
+                        Check(!child.HasExited, "Release .scr process started in /p mode");
+                        IntPtr view = GetWindow(hwnd, firstChild);
+                        Check(!IsWindowVisible(view) && GetParent(view) == hwnd, "Release preview hidden and attached");
+                        await WaitFor(() => child.HasExited ||
+                            GetWindow(GetWindow(view, firstChild), firstChild) != IntPtr.Zero);
+                        Check(!child.HasExited, "Native WebView child created");
+                        await Task.Delay(1300);
+                        Rectangle size;
+                        Check(Session.PreviewBounds(view, out size) && size.Size == owner.ClientSize,
+                            "Preview size");
+                        owner.ClientSize = new Size(352, 198);
+                        await Task.Delay(550);
+                        Check(Session.PreviewBounds(view, out size) && size.Size == owner.ClientSize,
+                            "Preview follows parent resize");
+                        owner.Close();
+                        await WaitFor(() => child.HasExited);
+                        Check(child.ExitCode == 0, "Preview closes with its owner");
+                    }
+                    finally
+                    {
+                        if (!child.HasExited)
+                        {
+                            owner.Close();
+                            if (!child.WaitForExit(3000)) child.Kill();
+                        }
+                    }
+                }
+            }
+        }
+
+        static async Task TestMemory(CoreWebView2Environment env,Form owner,byte[] html)
+        {
+            const string fifth="[1730123456789,4,125000,3,20000,64000,120000,1]";
+            const string sixth="[1730123456789,4,122000,3,-1,61000,110000,1,111000,120000,121000,1730123530123]";
+            var a=IslandRecord.Parse(fifth);
+            var b=IslandRecord.Parse(sixth);
+            Check(a!=null && b!=null && IslandRecord.Parse("[1,2,3]")==null &&
+                  IslandRecord.Parse("[1730123456789,4,125000,3,20000,64000,999000,1]")==null &&
+                  IslandRecord.Parse("invalid")==null,"Only valid island records");
+            Check(a.Length==16 && a[11]==-1 && a[9]==-1 && a[12]==0 && a[13]==-1 && a[14]==0 && a[15]==-1 &&
+                  b.Length==16 && b[12]==0 && b[13]==-1 && b[14]==0 && b[15]==-1,
+                  "No invented mail, friendship or reef visits on migration");
+            const string prefix="[1730123456789,4,125000,3,20000,64000,120000,1,-1,-1,-1,-1,";
+            foreach(var bad in new[]{"1]","0,1730123530123]","1,-1]","32768,1730123530123]",
+                "-1,1730123530123]","0.5,1730123530123]","1,4102444800001]","0,-1,1]"})
+                Check(IslandRecord.Parse(prefix+bad)==null,"Reject invalid friendship "+bad);
+            Check(IslandRecord.Parse(prefix+"0,-1]")!=null &&
+                  IslandRecord.Parse(prefix+"32767,1.730123530123e12]")!=null &&
+                  IslandRecord.Parse(sixth,14)==null && IslandRecord.Parse(fifth,12)==null,
+                  "Complete friendship records accepted, truncated legacy formats rejected");
+            const string seventh=prefix+"21845,1730123567123]";
+            const string shore=prefix+"21845,1730123567123,";
+            foreach(var bad in new[]{"1]","0,1730123530123]","1,-1]","32768,1730123530123]",
+                "-1,1730123530123]","0.5,1730123530123]","1,4102444800001]","1,0]","1,1.25]",
+                "0,-1,1]","0,null]","0,NaN]","1,Infinity]"})
+                Check(IslandRecord.Parse(shore+bad)==null,"Reject invalid reef "+bad);
+            Check(IslandRecord.Parse(shore+"0,-1]",IslandRecord.Count)!=null &&
+                  IslandRecord.Parse(prefix+"0,-1,32767,1.730123530123e12]",IslandRecord.Count)!=null &&
+                  IslandRecord.Parse(seventh,IslandRecord.Count)==null &&
+                  IslandRecord.Parse(shore+"0,-1]",14)==null && IslandRecord.Parse(new string('0',257))==null,
+                  "Independent reef album accepted, incorrect lengths rejected");
+            Check(IslandRecord.Parse("[1730123456789,4,122000,3,-1,61000,110000,1,111000,120000,121000,-1]")==null &&
+                  IslandRecord.Parse("[1730123456789,4,122000,3,-1,61000,110000,1,111000,120000,123000,1730123530123]")==null,"Only a complete envelope is accepted");
+            var merged=IslandRecord.Merge(a,b);
+            Check(merged[2]==125000 && merged[4]==20000 && merged[5]==61000 && merged[6]==120000, "Two screens share progress without double-counting time");
+            var folder=Directory.CreateDirectory(Path.Combine(Root,"migration")).FullName;
+            var filename=Path.Combine(folder,IslandRecord.Name);
+            var file5=Path.Combine(folder,"oens-minder-05.txt");
+            var file6=Path.Combine(folder,"oens-minder-06.txt");
+            var file7=Path.Combine(folder,"oens-minder-07.txt");
+            File.WriteAllText(file5,fifth);File.WriteAllText(file6,"[]");File.WriteAllText(file7,sixth);
+            File.WriteAllText(filename,seventh);
+            Check(IslandRecord.Resume(folder)[2]==125000,"0.5 fallback when newer files are incomplete");
+            File.WriteAllText(file6,sixth);
+            Check(IslandRecord.Resume(folder)[9]==120000 && IslandRecord.Resume(folder)[13]==-1,
+                  "Read 0.6 before 0.5 when no valid 0.7 or 0.8 record exists");
+            File.WriteAllText(file7,seventh);
+            var one=IslandRecord.Resume(folder);
+            Check(one[12]==21845 && one[13]==1730123567123 && one[14]==0 && one[15]==-1,
+                  "Read 0.7 before 0.6, preserve friendship and start with no reef visit");
+            var two=IslandRecord.Parse(prefix+"10922,1730123545123]");
+            merged=IslandRecord.Merge(IslandRecord.Merge(merged,one),two);
+            var again=IslandRecord.Merge(merged,one);
+            Check(again[12]==32767 && again[13]==1730123545123 && one[12]==21845,
+                  "Union is idempotent and preserves the earlier meeting");
+            var shoreOne=IslandRecord.Parse(shore+"10922,1730123599123]");
+            var shoreTwo=IslandRecord.Parse(shore+"21845,1730123588123]");
+            merged=IslandRecord.Merge(IslandRecord.Merge(merged,shoreOne),shoreTwo);
+            again=IslandRecord.Merge(merged,shoreOne);
+            Check(again[14]==32767 && again[15]==1730123588123 && shoreOne[14]==10922 &&
+                  again[13]==1730123545123,"Repeat visits preserve the first shore date separately");
+            IslandRecord.Save(filename,b);IslandRecord.Save(filename,merged);
+            var invalid=(long[])merged.Clone();invalid[15]=-1;
+            IslandRecord.Save(filename,invalid);
+            var restore=IslandRecord.Resume(folder);
+            Check(restore!=null && restore[4]==20000 && restore[6]==120000 && restore[12]==32767 &&
+                restore[13]==1730123545123 && restore[14]==32767 && restore[15]==1730123588123 &&
+                File.ReadAllText(file5)==fifth && File.ReadAllText(file6)==sixth && File.ReadAllText(file7)==seventh,
+                "Prefer 0.8 on readback, ignore invalid updates and keep three earlier files intact");
+            for(int count=0;count<2;count++)using(var view=new Surface(owner.Handle,new Rectangle(0,0,640,360),false))
+            {
+                view.Show();bool failed=false;
+                await view.LoadPage(env,html,()=>{failed=true;},restore);
+                await WaitFor(()=>failed||view.Loaded);
+                Check(!failed&&view.Web.Profile.IsInPrivateModeEnabled,"Restored private island");
+                for(int i=0;i<130&&await view.Web.ExecuteScriptAsync("window.islandReady===true")!="true";i++)
+                   await Task.Delay(90);
+                var state=await view.Web.ExecuteScriptAsync(IslandRecord.Read);
+                Console.WriteLine("WebView state "+state+" / "+await view.Web.ExecuteScriptAsync("location.href"));
+                var actual=IslandRecord.Parse(state,IslandRecord.Count);
+                Check(actual!=null && actual[0]==restore[0] && actual[1]==4 && actual[2]>=restore[2] &&
+                  actual[3]==3 && actual[4]==20000 && actual[5]==61000 && actual[6]==120000 && actual[7]==1 &&
+                    actual[8]==111000 && actual[9]==120000 && actual[10]==121000 && actual[11]==1730123530123 &&
+                    actual[12]==32767 && actual[13]==1730123545123 && actual[14]==32767 && actual[15]==1730123588123,
+                  "All memories intact after reopening");
+                restore=actual;
+            }
+        }
+
+        static async Task Run(Form owner)
+        {
+            TestArguments();
+            var env = await LocalPage.Create(Path.Combine(Root,"profile"));
+            Console.WriteLine("WebView2 Runtime " + env.BrowserVersionString);
+            await TestPage(env, owner, Encoding.UTF8.GetBytes(Stub), "stub", true);
+            await TestReadiness(env, owner);
+            string path = Path.Combine(Root,"..","dist","Raeveoen.html");
+            byte[] html = File.ReadAllBytes(path);
+            Console.WriteLine("Raeveoen.html, bytes " + html.Length);
+            await TestPage(env, owner, html, "saver", false);
+            owner.ClientSize = new Size(224, 126);
+            await TestPage(env, owner, html, "mini", false);
+            await TestPair(env, owner, html);
+            await TestMemory(env,owner,html);
+            await TestExecutable(html);
+        }
+
+        [STAThread]
+        static int Main()
+        {
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
+            Application.EnableVisualStyles();
+            int result = 1;
+            using (var owner = new Form())
+            {
+                owner.ShowInTaskbar = false;
+                owner.StartPosition = FormStartPosition.Manual;
+                owner.FormBorderStyle = FormBorderStyle.None;
+                owner.SetBounds(-29000,-29000,960,540);
+                IntPtr ignored = owner.Handle;
+                owner.BeginInvoke((Action)(async delegate {
+                    try { await Run(owner); result = 0; }
+                    catch (Exception ex) { Console.Error.WriteLine(ex); }
+                    finally { Application.ExitThread(); }
+                }));
+                Application.Run();
+            }
+            return result;
+        }
+    }
+}

@@ -1,0 +1,49 @@
+RÆVEØEN   ·   KOHAKU & KANI                         DEMO 0.3
+
+Kohaku kan trylle sin frokost frem.
+Kani kan få den til at forsvinde igen.
+
+
+Besøg øen
+
+Åbn Raeveoen.html i Edge eller Chrome. Det hele kører lokalt.
+Lad musen ligge et øjeblik, så forsvinder knapperne.
+
+    F             Fuld skærm
+    G             Galleri med de 20 nye eller alle 35 historier
+    N             Start fra den første af de nye historier
+    ←  →          Skift historie
+    Mellemrum     Pause eller afspil
+    L             Skift mellem historierne i rækkefølge og Øliv
+    D             Skift mellem automatisk lys, dag, solnedgang og nat
+    M             Slå bølger og lydeffekter til eller fra
+    −  +          Gør figurerne mindre eller større
+    0             Gendan standardstørrelsen på 30 %
+    P             Gem det aktuelle billede som PNG uden knapper
+
+Knappen med en figur og en dobbeltpil åbner en skyder fra 20 til 100 %.
+Du kan også ændre størrelsen, mens billedet står stille. Valget gælder,
+til du lukker eller genindlæser siden. Windows-pauseskærmen bruger 30 %.
+
+Prøv et klik i vandet foran øen, mens historien kører.
+Der er fire andre steder at opdage. Fisk og klikreaktioner følger den
+valgte figurstørrelse.
+
+De 20 nye historier vises først. Alle 35 varer sammenlagt 13 minutter
+og 16 sekunder plus gåturene mellem dem. Vælger du selv en historie,
+springer du gåturen over. I Øliv er rækkefølgen blandet. Her kan du
+også opleve seks små øjeblikke mellem historierne.
+
+I Dommernoter.md kan du læse dommeragentens vurdering af hver ny
+historie. Se gerne historierne først, så du får overraskelserne med.
+
+
+Prøv pauseskærmen
+
+Pak hele ZIP-filen ud. Lad filerne ligge sammen, og dobbeltklik på
+Raeveoen.scr for at starte Øliv lydløst på alle skærme. Flyt musen,
+klik eller tryk på en tast for at stoppe. Der sker ingen installation.
+
+Se Windows.txt om det usignerede Windows-program og systemkravene.
+Kildekoden til animationen ligger i kilde\oe sammen med en dansk
+vejledning. Windows-delen er beskrevet i kilde\BUILD.md.

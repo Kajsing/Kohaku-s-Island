@@ -1,0 +1,135 @@
+// Island memories. Only simple, validated numbers travel between visits.
+// Age of the palm and the mail follow the calendar. Waves use active time.
+(()=>{
+'use strict';
+const key='raeveoen.island.06',legacy='raeveoen.island.05',day=86400000,pi=Math.PI,cycle=214;
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(x=clamp(x),x*x*(3-2*x));
+const windowed=(age,length,fade)=>ease(age/fade)*ease((length-age)/fade);
+const durations={aurora:32,whale:22,meteor:18,secret:30,rain:26};
+const empty=(now=Date.now(),seed=0)=>({schema:6,revision:0,birth:now,offset:seed,seconds:0,stories:0,boot:null,crown:null,castle:null,builds:0,shell:null,boat:null,glow:null,letterAt:null,next:null});
+const goodTime=(n,now)=>Number.isSafeInteger(n)&&n>=1&&n<=now+day;
+function decode(raw,now=Date.now()){
+ try{
+  if(typeof raw!=='string'||raw.length>2048)return null;
+  let m=JSON.parse(raw);
+  if(!m||typeof m!=='object'||![5,6].includes(m.schema))return null;
+  if(m.schema===5)m={...m,schema:6,shell:null,boat:null,glow:null,letterAt:null,next:null};
+  if(m.revision===undefined)m.revision=0;
+  if(!Number.isSafeInteger(m.revision)||m.revision<0||m.revision>2147483647)return null;
+  if(!Number.isFinite(m.seconds)||m.seconds<0||m.seconds>1e11||!goodTime(m.birth,now)||
+    !Number.isInteger(m.offset)||m.offset<0||m.offset>28)return null;
+  for(const s of ['stories','builds'])if(!Number.isSafeInteger(m[s])||m[s]<0||m[s]>999999999)return null;
+  if(m.builds>m.stories||(m.next!==null&&(!Number.isInteger(m.next)||m.next<0||m.next>44)))return null;
+  for(const s of ['boot','crown','castle','shell','boat','glow'])if(m[s]!==null&&(!Number.isFinite(m[s])||m[s]<0||m[s]>m.seconds))return null;
+  if((m.boat===null)!==(m.letterAt===null)||m.letterAt!==null&&!goodTime(m.letterAt,now))return null;
+  const book=empty();for(const field of Object.keys(book))book[field]=m[field];return book
+ }catch{return null}
+}
+function read(store,now=Date.now()){
+ try{
+   for(const name of [key,legacy]){
+     const m=decode(store.getItem(name),now);if(m)return m
+   }
+ }catch{}
+ return empty(now,Math.floor(Math.random()*29))
+}
+function same(a,b){return !!(a&&b&&a.birth===b.birth&&a.revision===b.revision)}
+// Only the confirmed import may replace a different island, including a
+// previous copy of this island. A stale pagehide must never undo a transfer.
+function adopt(store,book){
+ try{
+  const prev=decode(store.getItem(key));
+  book.revision=((prev?.revision??0)+1)%2147483648;
+  store.setItem(key,JSON.stringify(book));return true
+ }catch{return false}
+}
+function persist(store,book){
+ try{
+  const existing=decode(store.getItem(key));
+  if(existing&&!same(existing,book))return false;
+  if(existing){
+    if(existing.stories>book.stories)book.next=existing.next;
+    for(const k of ['seconds','stories','builds'])book[k]=Math.max(book[k],existing[k]);
+    for(const k of ['boot','crown','shell','boat','glow','letterAt'])if(existing[k]!=null&&(book[k]==null||existing[k]<book[k]))book[k]=existing[k];
+    if(existing.castle!=null&&(book.castle==null||existing.castle>book.castle))book.castle=existing.castle
+  }
+  store.setItem(key,JSON.stringify(book));return true
+ }catch{return false}
+}
+function complete(book,index,edition=0,wall=Date.now()){
+ book.stories++;book.next=(index+1)%45;
+ if(index===1&&edition%3!==1&&book.boot==null)book.boot=book.seconds;
+ if(index===15&&book.crown==null)book.crown=book.seconds;
+ if(index===35){book.castle=book.seconds;book.builds++}
+ if(index===39||index===40)book.shell??=book.seconds;
+ if(index===41||index===42){book.boat??=book.seconds;book.letterAt??=wall}
+ if(index===43||index===44)book.glow??=book.seconds
+}
+function flood(at){
+ const start=cycle*(.5-Math.acos(.76)/(2*pi));
+ return start+cycle*Math.ceil((at+12-start)/cycle)
+}
+// Let the sky wait its turn. The plan is made only upon entering a scene,
+// so even random access to a frame (gallery, film, photo) remains pure.
+const schedule=[['whale',87,939],['aurora',246,1217],['meteor',663,1567]];
+function forecast(previous,book,index,length,night=false){
+ const now=book.seconds,n=index+1,offset=book.offset;
+ const next={...(previous?.next||{})};
+ for(const [name,first,gap] of schedule){
+   if(next[name]===undefined){
+     const due=first-offset;
+     next[name]=now<due?due:due+Math.ceil((now-due-120)/gap)*gap;
+     next[name]=Math.max(due,next[name])
+   }
+ }
+ const sky={next,kind:'',start:now,duration:0};
+ if(previous?.kind&&previous.start+previous.duration>now+.04)return {...previous,next};
+ const rare=now%18000;
+ if(now>=18000&&rare<30||rare>17965)return sky;
+ // Never put bright arcs over the turtles, the two foxes or a magic trick.
+ if([1,4,5,6,7,9,10,12,13,14,15,17,18,19,21,24,25,27,28,29,30,31,32,33,34,35,38,42,43,44,45,49].includes(n))return sky;
+ const quiet=n===39||n>45;
+ const due=schedule.filter(([name])=>next[name]<=now+(quiet?32:4)&&
+     (name==='whale'?length>=20:quiet||night||now-next[name]>92));
+ due.sort(([a],[b])=>next[a]-next[b]);
+ if(!due.length)return sky;
+ const [kind,,gap]=due[0];
+ sky.kind=kind;sky.duration=Math.min(durations[kind],length-.6);
+ sky.start=now+(length-sky.duration)/2;
+ do{next[kind]+=gap}while(next[kind]<=now);
+ return sky
+}
+function sample(book,sec=book.seconds,wall=Date.now(),visit=null,sky=null){
+ const ageDays=Math.max(0,(wall-book.birth)/day);
+ const sea=sec+book.offset,tide=.5-.5*Math.cos(2*pi*sec/cycle);
+ const breeze=clamp(.42+.23*Math.sin(sea/38)+.18*Math.sin(sea/9.3)+.09*Math.sin(sea/3));
+ const shower=(sea+337)%532;
+ let rain=.67*windowed(shower,32,8),event='',phase=0;
+ const rare=sec%18000;
+ if(sec>=18000&&rare<durations.secret){
+   event='secret';phase=rare/durations.secret
+ }else{
+   if(sky){
+     if(sky.kind&&sec>=sky.start&&sec<sky.start+sky.duration){event=sky.kind;phase=(sec-sky.start)/sky.duration}
+   }else for(const [name,first,gap] of schedule){
+     const x=sea-first;
+     if(x>=0&&x%gap<durations[name]){event=name;phase=x%gap/durations[name];break}
+   }
+   if(visit&&sec>=visit.start&&sec<visit.start+durations[visit.kind]){
+     const age=sec-visit.start;
+     event=visit.kind;phase=age/durations[event];
+     if(event==='rain'){rain=.96*windowed(age,durations.rain,4);event=''}
+   }
+ }
+ const night=(event==='secret'||event==='meteor'||event==='aurora')?windowed(phase,1,.21):0;
+ if(event)rain*=1-windowed(phase,1,.12);
+ const since=k=>book[k]==null?-1:sec-book[k];
+ const age=since('boot'),crown=since('crown'),wash=book.castle==null?999:sec-flood(book.castle);
+ return {tide,breeze,rain,event,phase,night,sec,ageDays,age,crown,wash,seed:book.offset,
+    shell:since('shell'),boat:since('boat'),glow:since('glow'),
+    mailDay:book.letterAt==null?0:1+Math.max(0,Math.floor((wall-book.letterAt)/day)),
+    castle:book.castle==null?0:1-ease(wash/7.8),arrival:ease((sec-2)/6),
+    growth:ease((ageDays-.13)/2.87),sprout:ease((age-26)/22),bloom:ease((age-96)/16)}
+}
+globalThis.IslandLife={empty,key,decode,read,same,adopt,persist,complete,sample,forecast,flood,durations};
+})();

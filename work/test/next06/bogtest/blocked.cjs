@@ -1,0 +1,4 @@
+require('./common.cjs')(async({p,c,init,key,click,wait,snap,size,state,raw,importBook})=>{
+ const blank=await init('',()=>Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('Denied','SecurityError')}}));await blank.keyboard.press('h');console.log('blocked',await blank.locator('#whereSaved').textContent());await blank.locator('#transfer summary').click();const [f]=await Promise.all([blank.waitForEvent('download'),blank.locator('#saveIsland').click()]);await f.saveAs('blocked.json');console.log('data',require('fs').readFileSync('blocked.json','utf8'));await blank.close();
+ await key('Tab');await wait(300);await key('Enter');await key('Escape');await wait(3400);await state('after choose via Tab Enter Esc');await snap('stays');await p.mouse.move(90,91);await wait(3400);await state('and after mouse move');await p.mouse.click(100,300);await wait(3400);await state('and after click');
+}).catch(console.error)

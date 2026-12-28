@@ -1,0 +1,32 @@
+Ræveøen  ·  Windows-demo
+
+Pak hele ZIP-filen ud i en mappe, hvor filerne kan blive sammen.
+
+• Dobbeltklik på Raeveoen.scr for at se pauseskærmen. Den er lydløs.
+  Hver skærm starter med en tilfældig historie og sit eget lys.
+• Flyt musen lidt, klik eller tryk på en tast for at stoppe.
+• Åbn Raeveoen.html i en browser for selv at vælge historier, lys og lyd.
+
+Demoen bruger Windows x64, .NET Framework 4.8 og Microsoft Edge WebView2
+Runtime. Hvis WebView2 mangler, kan du stadig åbne HTML-filen direkte.
+
+Raeveoen.scr er et usigneret Windows-program til lokal afprøvning.
+Du behøver kun at starte det. Lad menupunktet »Installér« være.
+Programmet registrerer sig ikke som din faste pauseskærm og ændrer
+ikke indstillingerne for skærmlås eller automatisk start.
+
+WebView2 viser den lokale HTML-fil i et separat InPrivate-vindue pr. skærm.
+Runtime kan efterlade lokale arbejdsfiler i %LOCALAPPDATA%\Raeveoen\WebView2.
+De to DLL-filer er fra Microsoft. Deres licens og tredjepartsnoter ligger
+i WebView2-LICENSE.txt og WebView2-NOTICE.txt.
+
+Kildekoden til Windows-delen og en testvejledning ligger i kilde\BUILD.md.
+
+I 0.6 gemmer fuldskærmsudgaven tolv tal i
+%LOCALAPPDATA%\Raeveoen\oens-minder-06.txt. De beskriver øens alder,
+variation i vejret, aktiv spilletid, antal færdige historier og spor
+fra støvlen, kronen, sandslottet og de nye historier om Strandpost.
+Øen kan fortsætte fra 0.5 uden at skrive i den gamle fil.
+En afbrudt visning kan miste de seneste sekunder. Forhåndsvisning i
+et lille Windows-vindue gemmer ikke noget. Browseren og Windows
+deler ikke minder.

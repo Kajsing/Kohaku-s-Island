@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ræveøen · Tre dommere</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--base:#0d1222;--panel:#161e32;--edge:#303b54;--cream:#fff2df;--text:#e2e8f4;--dim:#b3c0d7;--pink:#ffb1ad;--gold:#ffda99}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 18% 0%,#282845,transparent 58%),var(--base);font:16px/1.49 'Segoe UI',sans-serif;min-height:100dvh}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(22px,2.1vw,36px)/1.16 Georgia,serif;color:var(--cream)}
+button,select{cursor:pointer;background:none;border:0;color:inherit;padding:0;font:inherit;line-height:1.2}
+button{border-radius:8px}button:hover,select:hover{background:#ffffff10}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+small{display:block;font-size:11px;letter-spacing:1.7px;font-weight:650;text-transform:uppercase;color:var(--gold)}
+header,main{max-width:1850px;padding-inline:clamp(16px,3.8vw,68px);margin:auto}
+header,.brand,.step,.editions,.bar,.transport,.head,.title,.tools,.clock{display:flex;align-items:center}
+header{padding-block:22px;border-bottom:1px solid var(--edge);justify-content:space-between;gap:14px}
+.brand{gap:14px}.brand>svg{width:46px;height:46px;stroke:none}h1{font-size:clamp(23px,1.9vw,33px)}
+.step{gap:12px;width:min(48vw,560px)}
+.icon{flex:none;display:grid;place-items:center;width:37px;height:37px}
+.step .icon{border-radius:50%;border:1px solid #ffffff3d}
+select{min-width:0;background:#192035;border:1px solid #394259;border-radius:10px;padding:11px 12px;width:100%;text-overflow:ellipsis;font-size:15px}
+main{padding-block:clamp(22px,2.6vw,46px) 25px;display:grid;grid-template-columns:minmax(0,1.92fr) minmax(338px,1fr);column-gap:clamp(30px,3.2vw,60px);align-items:start}
+section{min-width:0}
+.bar,.head,.title,.transport{justify-content:space-between}
+.bar{margin-bottom:17px;gap:16px;flex-wrap:wrap}
+h2{font-size:clamp(25px,2.2vw,40px);margin-top:5px}
+.editions{background:#090f21;border:1px solid #354059;border-radius:24px;padding:4px;gap:3px;font-size:14px}
+.editions button{padding:9px 16px;border-radius:23px;white-space:nowrap;color:var(--dim);font-weight:600}
+.editions [aria-pressed=true]{background:var(--gold);color:#32223d}
+.sail{overflow:hidden;background:#050915;border-radius:14px;box-shadow:0 12px 40px #02041536;position:relative}
+canvas{width:100%;height:auto;display:block;cursor:pointer}
+.transport{padding:10px;background:var(--panel);gap:10px}
+#play{background:var(--cream);color:#25243d;border-radius:50%;width:35px;height:35px}
+#play svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.clock{gap:8px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dim)}
+#time{color:var(--cream)}
+#seek{min-width:40px;flex:1;accent-color:var(--gold);cursor:pointer;height:22px;margin:0 4px}
+#rate{font-weight:600;font-size:14px;min-width:46px;padding:8px 3px}
+[aria-pressed=true].icon,#rate.active{color:var(--gold);background:#ffcb9714}
+#wide svg{width:24px}#wide{margin-right:1px}.tools{gap:4px}
+.title{gap:12px;margin:23px 0 7px}
+#change{font-size:clamp(16px,1.27vw,22px);max-width:70ch;line-height:1.5;color:var(--cream)}
+#mark{display:flex;align-items:center;gap:7px;color:var(--gold);font-size:14px;white-space:nowrap;padding:6px 8px}#mark svg{width:17px;height:17px}
+.head{margin:6px 0 18px}.head small{color:var(--dim)}.head span{font-size:13px;color:var(--dim)}
+article{border-top:1px solid var(--edge);padding-block:18px 22px}
+article:first-of-type{border-top-color:#545874}
+h3{font-size:17px;color:var(--cream);display:flex;align-items:center;gap:10px}h3 svg{color:var(--pink)}
+h3 span{font-size:12px;font-weight:600;margin-left:auto;border-radius:12px;padding:4px 10px}
+[data-level="0"]{color:#a1e5d0;background:#173439}[data-level="1"]{color:#ffdc9a;background:#382e2c}[data-level="2"]{color:#ffb0af;background:#472539}
+article p{margin:9px 0 0;font-size:clamp(15px,1.06vw,18px)}
+article p+p{font-size:clamp(14px,1.02vw,17px);color:var(--dim);margin-top:6px}
+details{margin-top:20px;border-top:1px solid var(--edge);padding-top:14px;color:var(--dim);font-size:14px}summary{cursor:pointer;width:fit-content}details p{max-width:83ch;margin-top:8px}
+@media(min-width:1061px){#film{position:sticky;top:17px}}
+@media(min-width:1061px) and (max-height:910px){
+ header{padding-block:12px}main{padding-top:17px;grid-template-columns:minmax(0,1.58fr) minmax(338px,1fr)}
+ .bar{margin-bottom:11px}.title{margin-top:11px}.transport{padding-block:6px}#change{font-size:16px}
+}
+@media(min-width:1061px) and (max-aspect-ratio:3/1) and (max-height:760px){.sail{max-width:max(630px,calc(155vh - 452px));margin:auto}}
+@media(min-aspect-ratio:23/10) and (min-width:1061px){main,header{max-width:max(1080px,210vh)}#film{position:static}}
+@media(max-width:1060px){main{grid-template-columns:auto;row-gap:30px}.head{margin-bottom:12px}article{padding:16px 0}.brand svg{width:38px;height:38px}#rate{min-width:42px}}
+@media(max-width:700px){header{flex-wrap:wrap;padding-block:16px}.brand{gap:10px}.step{width:100%;gap:8px}.clock span:not(#time){display:none}.transport{padding:8px;gap:6px}.icon{width:32px;height:32px}#seek{margin:0}#play{width:29px;height:29px}.tools{gap:0}main{padding-top:18px}.bar{gap:12px;margin-bottom:12px}#mark{padding-inline:0}.title{margin-top:14px;flex-wrap:wrap;gap:6px}.editions button{padding:7px 12px}}
+@media(max-width:360px){h3{font-size:15px;gap:6px}.transport{gap:4px}.tools .icon{width:27px}.head small{letter-spacing:1px}.head span{font-size:12px}}
+</style></head>
+<body>
+<header><div class="brand">
+<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#733d50"/><path d="M5 6Q13 8 17 13Q22 11 27 13Q34 7 39 6L36 22Q40 30 22 38Q4 30 8 22Z" fill="#ff774c"/><path d="M8 11L14 15L10 19ZM36 11L30 15L34 19Z" fill="#701e43"/><path d="M7 25Q15 23 22 30Q29 23 37 25Q34 34 22 38Q9 33 7 25" fill="#fff3d4"/><path d="M12 21L18 23M32 21L26 23M21 31H23" stroke="#432036" stroke-width="2.4"/></svg>
+<div><small>Ræveøen</small><h1>Dommerbogen</h1></div></div>
+<div class="step"><button class="icon" id="prev" aria-label="Forrige historie">←</button><select id="scene" aria-label="Vælg en af de 35 historier"></select><button class="icon" id="next" aria-label="Næste historie">→</button></div></header>
+<main><section id="film"><div class="bar"><div><small id="number"></small><h2></h2></div>
+<div class="editions" aria-label="Vælg udgave"><button id="old" aria-pressed="false">Før · 0.3</button><button id="new" aria-pressed="true">Nu · 0.4</button></div></div>
+<div class="sail"><canvas width="1536" height="864" aria-label="Animation"></canvas>
+<div class="transport"><button class="icon" id="play" aria-label="Pause"></button><div class="clock"><span id="time">0,0</span><span id="duration"></span></div>
+<input id="seek" type="range" min="0" max="25" step="0.01" value="0" aria-label="Tid i historien">
+<div class="tools"><button id="rate" title="Afspilningshastighed" aria-label="Skift hastighed">1×</button><button class="icon" id="wide" aria-pressed="false" title="Panorama" aria-label="Panorama"></button><button class="icon" id="restart" title="Start forfra" aria-label="Start forfra"></button></div>
+</div></div><div class="title"><small>I den nye udgave</small><button id="mark"></button></div><p id="change"></p>
+<details><summary>Om bedømmelsen og genvejene</summary>
+<p>Tre agenter vurderede hver for sig version 0.3. Alle fik tolv tidspunkter og et panorama fra hver historie ved 30 % figurstørrelse. Publikum så først billederne uden titler. Animatoren kunne også følge figurernes positioner 30 gange i sekundet. Vurderingerne bygger på stikprøver og viser, hvad dommerne mente før rettelserne.</p>
+<p>Skift mellem de to udgaver på samme tidspunkt med B. Brug mellemrum for pause og piletasterne for næste eller forrige historie. Træk i tidslinjen for at se et bestemt øjeblik. Hver historie gentages lydløst med fast lys for at gøre sammenligningen lettere.</p>
+</details></section>
+<section id="judges" aria-label="De tre vurderinger"><div class="head"><small>Panelets noter</small><span>Om version 0.3</span></div></section>
+</main><script>
+'use strict';
+/*__FILMS__*/
+
+const $=q=>document.querySelector(q),svg=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+const icons={prev:'M14 5L7 12L14 19',next:'M10 5L17 12L10 19',play:'M6 4L20 12L6 20Z',pause:'M5 4H10V20H5ZM14 4H19V20H14Z',wide:'M2 6H22V18H2ZM6 10L4 12L6 14M18 10L20 12L18 14',restart:'M3 10A9 9 0 1 1 4.5 17M3 4V10H9',mark:'M4 19V5M9 5L20 12L9 19Z'};
+const profiles=[['Billedet','M2 12Q12 -3 22 12Q12 27 2 12ZM9 12A3 3 0 1 0 15 12A3 3 0 1 0 9 12'],['Bevægelsen','M5 12V6L14 12L5 18ZM14 6L22 12L14 18M2 9H1M2 15H1'],['Publikum','M12 21L3 12C-2 4 7 0 12 7C17 0 26 4 21 12Z']];
+const pane=profiles.map(([title,d])=>{const el=document.createElement('article');el.innerHTML='<h3>'+svg(d)+title+'<span></span></h3><p></p><p></p>';$('#judges').append(el);return el});
+const scene=$('#scene'),seek=$('#seek'),stage=$('canvas'),layer=document.createElement('canvas'),g=stage.getContext('2d',{alpha:false}),fg=layer.getContext('2d');
+const stages=art.map(src=>{let im=new Image();im.src=src;return im});
+const engines=[makeA(stages),makeB(stages)];
+data.forEach(({n,name},i)=>scene.add(new Option(String(n).padStart(2,'0')+'  ·  '+name,i)));
+for(const name of ['prev','next','restart','wide'])$('#'+name).innerHTML=svg(icons[name]);
+let i=0,edition=1,t=0,last=0,rate=1,wide=false,playing=true,ok=false;
+function resize(){
+ for(const c of [stage,layer]){c.width=wide?2560:1536;c.height=wide?720:864}
+}
+function number(t){return t.toFixed(1).replace('.',',')}
+function paint(){
+ if(!ok)return;
+ const e=engines[edition],tone=data[i].tone;
+ const opt={day:+(tone===1),sunset:+(tone===2),night:+(tone===3)};
+ e.render(g,fg,i,Math.min(t,e.reel[i].seconds-.001),t+i*13,opt,0,.3);
+ seek.value=t;$('#time').textContent=number(t)+' s';
+}
+function run(on){
+ playing=on;last=0;
+ $('#play').setAttribute('aria-label',on?'Pause':'Afspil');
+ $('#play').innerHTML=svg(on?icons.pause:icons.play)
+}
+function choose(k){
+ i=(k+data.length)%data.length;let r=data[i];t=0;scene.value=i;seek.max=r.seconds;
+ $('#number').textContent='Historie '+r.n+' af 35';$('h2').textContent=r.name;
+ $('#duration').textContent='/ '+r.seconds+' s';$('#change').textContent=r.change;
+ $('#mark').innerHTML=svg(icons.mark)+'Se ved '+number(r.at)+' s';
+ r.judges.forEach(({note,level,idea},j)=>{
+   const el=pane[j],levelText=el.querySelector('span');
+   levelText.dataset.level=level;levelText.textContent=['Bevar','Finpuds','Vigtig rettelse'][level];
+   el.children[1].textContent=note;el.children[2].textContent=idea
+ });
+ run(true);paint()
+}
+function version(k){edition=k;$('#old').setAttribute('aria-pressed',!k);$('#new').setAttribute('aria-pressed',!!k);paint()}
+function loop(now){
+ requestAnimationFrame(loop);
+ if(!playing||document.hidden||!ok){last=0;return}
+ if(last&&now-last<32)return;
+ if(last)t=(t+Math.min(.15,(now-last)/1000)*rate)%data[i].seconds;
+ last=now;paint()
+}
+$('#play').onclick=stage.onclick=()=>run(!playing);
+$('#prev').onclick=()=>choose(i-1);$('#next').onclick=()=>choose(i+1);scene.onchange=()=>choose(+scene.value);
+seek.oninput=()=>{run(false);t=+seek.value;paint()};
+$('#restart').onclick=()=>{t=0;run(true);paint()};
+$('#mark').onclick=()=>{t=data[i].at;run(false);paint()};
+$('#wide').onclick=()=>{wide=!wide;$('#wide').setAttribute('aria-pressed',wide);resize();paint()};
+$('#rate').onclick=()=>{rate=rate===1?.5:rate===.5?.25:1;$('#rate').textContent=String(rate).replace('.',',')+'×';$('#rate').classList.toggle('active',rate!==1)};
+$('#old').onclick=()=>version(0);$('#new').onclick=()=>version(1);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target===scene)return;
+ if(e.key.toLowerCase()==='b'){e.preventDefault();version(1-edition)}
+ if(e.code==='Space'&&!e.target.matches('button,summary')){e.preventDefault();run(!playing)}
+ if(e.target!==seek&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();choose(i+(e.key==='ArrowRight'?1:-1))}
+});
+resize();choose(Math.max(0,Math.min(34,(parseInt(location.hash.slice(1))||1)-1)));
+Promise.all(stages.map(im=>im.decode())).then(()=>{ok=true;paint();document.body.dataset.ready='true';requestAnimationFrame(loop)});
+</script></body></html>

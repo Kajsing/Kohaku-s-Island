@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dommerbogen · Ræveøen</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#ffefe2;--faint:#a5b1ca;--rose:#ffb6ad;--gold:#ffcf88;--sep:#323951;--nav:#11172b}
+body{margin:0;background:radial-gradient(ellipse at 68% 0%,#252a49,transparent 58%),#0c1226;color:var(--ink);font:16px/1.48 'Segoe UI',sans-serif;min-height:100vh}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:hover{background:#ffffff0d}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13}
+body>div{display:grid;grid-template-columns:284px minmax(0,1fr);max-width:1760px;margin:auto}
+aside{background:var(--nav);height:100dvh;position:sticky;top:0;border-inline:1px solid var(--sep);display:flex;flex-direction:column}
+header{padding:24px 22px 18px;display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--sep)}
+header svg{width:37px;flex-shrink:0} h1{font-size:25px;margin-top:3px}
+small,.stamp{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:2.1px;font-weight:600}
+nav{overflow:auto;padding:12px;scrollbar-width:thin;scrollbar-color:#586883 transparent}
+nav button{display:flex;width:100%;text-align:left;font-size:14px;padding:8px 8px;align-items:baseline;gap:12px;color:#c9d1e4;border-radius:6px;line-height:1.3}
+nav b{font-variant-numeric:tabular-nums;font-weight:500;color:#8999b7;font-size:12px}
+[aria-current=true],[aria-current=true]:hover{background:#ffc9ac17;color:var(--ink)}[aria-current=true] b{color:var(--rose)}
+main{padding:clamp(22px,3vw,60px);min-width:0;width:100%;max-width:1310px;margin:auto}
+.top,.actions,.meta{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.top{margin-bottom:20px}.actions{gap:8px}.actions button,.close{border-radius:100%;width:40px;height:40px;border:1px solid #ffffff36;display:grid;place-items:center}
+.actions span{font-variant-numeric:tabular-nums;font-size:13px;color:var(--faint);margin-right:8px;white-space:nowrap}
+.top svg,.actions svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:clamp(27px,2.8vw,46px);margin-top:5px}
+canvas{width:100%;display:block}
+#hero{display:block;width:100%;overflow:hidden;border-radius:12px;cursor:zoom-in}
+#frames{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin:10px 0 20px}
+#frames button{display:block;cursor:zoom-in;color:var(--faint);font-size:12px;line-height:1.4;border-radius:5px;padding-bottom:3px;font-variant-numeric:tabular-nums}
+#frames canvas{margin-bottom:5px;border-radius:4px}#frames button:hover{color:white;box-shadow:0 0 0 1px var(--gold)}
+.meta{justify-content:flex-start;gap:8px;color:#c7dfc9;font-weight:600;font-size:14px}
+.meta:before{content:'✓';display:inline-grid;place-items:center;background:#284444;color:#8ef6c6;width:21px;height:21px;border-radius:50%}
+p{font-size:clamp(16px,1.27vw,20px);color:#e6e5f1;max-width:84ch;line-height:1.53;margin:8px 0 18px}
+details{border-top:1px solid var(--sep);padding-top:14px;font-size:14px;color:var(--faint)}
+summary{cursor:pointer;width:fit-content}details p{font-size:15px;color:#c2cce3}
+select{display:none}dialog{border:none;background:none;width:100%;max-width:100%;max-height:100%;margin:auto;padding:16px}
+dialog::backdrop{background:#070c1bf5}dialog canvas{width:auto;max-width:100%;max-height:calc(100dvh - 112px);margin:auto;border-radius:5px}
+dialog .actions{justify-content:center;gap:16px;margin-top:16px}dialog .actions span{color:white;font-size:16px;margin:0}
+@media(min-width:950px) and (max-height:850px){nav button{padding-block:6px}header{padding-block:14px}main{padding-block:22px}.top{margin-bottom:14px}#frames{margin-bottom:14px}}
+@media(max-width:950px){body>div{display:block}aside{height:auto;position:static;border:0}nav{display:none}header{justify-content:space-between;padding:12px 4vw}header svg{display:none}h1{font-size:21px}select{display:block;min-width:0;flex:1 1 0;max-width:54%;text-overflow:ellipsis;border-radius:6px;border:1px solid var(--sep);padding:8px;background:#1f2942;font-size:14px}main{padding:22px 4vw}.actions span{display:none}#frames{gap:4px}}
+@media(max-width:360px){header{flex-wrap:wrap;gap:7px}header>div{display:flex;align-items:baseline;gap:9px}header select{flex:1 0 100%;max-width:100%}} 
+@media(max-width:620px){.top{align-items:flex-start}.actions{gap:4px}.actions button{height:34px;width:34px}#frames{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}#frames button{font-size:11px}#frames canvas{margin-bottom:2px}h2{font-size:24px;overflow-wrap:anywhere}.stamp{font-size:10px}dialog .actions span{font-size:12px}}
+</style>
+<body><div>
+<aside><header><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#ffc28f"/><path d="M3 16Q30 23 57 16L54 22Q30 28 6 22ZM11 29H49V33H11ZM17 23H22L20 50L14 47ZM38 23H43L46 47L40 50ZM28 23H32V30H28Z" fill="#482332"/><path d="M8 44Q31 51 52 44Q30 66 8 44Z" fill="#ed745b"/></svg>
+<div><small>Ræveøen</small><h1>Dommerbogen</h1></div><select id="choose" aria-label="Vælg en historie"></select></header>
+<nav aria-label="De 20 nye historier"></nav></aside>
+<main><div class="top"><div aria-live="polite"><div id="stamp" class="stamp"></div><h2></h2></div>
+<div class="actions"><span id="count"></span><button aria-label="Forrige historie" id="prev"></button><button aria-label="Næste historie" id="next"></button></div></div>
+<button id="hero" aria-label="Se panoramaet i stor størrelse"><canvas width="1536" height="432"></canvas></button>
+<div id="frames"></div>
+<div class="meta" id="status"></div><p id="note"></p>
+<details><summary>Sådan så dommeragenten historierne</summary><p>For hver historie fik dommeragenten ni øjeblikke i standardformat og ét panorama med figurerne sat til 30 %. Ved tvivl så agenten flere billeder eller læste tidsangivelserne i koden. Agenten tog også stikprøver ved 100 % i otte historier. Det er et udvalg af billeder fra arbejdet undervejs. Detaljer kan have ændret sig i den færdige demo.</p>
+<p>Klik på et billede for at forstørre det. Brug piletasterne til at bladre og Esc til at lukke billedet.</p></details>
+</main></div>
+<dialog aria-label="Forstørret billede"><canvas></canvas><div class="actions"><button id="back" aria-label="Forrige billede"></button><span id="time"></span><button id="forward" aria-label="Næste billede"></button><button id="close" aria-label="Luk">✕</button></div></dialog>
+<script>
+const data=/*RECORDS*/;
+const $=q=>document.querySelector(q),dialog=$('dialog'),choose=$('#choose');
+for(const [el,right] of [['prev',0],['next',1],['back',0],['forward',1]])$('#'+el).innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate('+(right?0:180)+' 12 12)" d="M4 12H20M13 5L20 12 13 19"/></svg>';
+let index=-1,frame=0,sheet=null;
+const buttons=data.map(({num,label},i)=>{
+  let b=document.createElement('button');b.innerHTML='<b>'+num+'</b>'+label;b.onclick=()=>go(i);$('nav').append(b);
+  choose.add(new Option(num+' · '+label,i));return b
+});
+const frames=Array.from({length:9},(_,i)=>{
+ const btn=document.createElement('button');btn.innerHTML='<canvas width="512" height="288"></canvas><span></span>';btn.onclick=()=>zoom(i);$('#frames').append(btn);return btn
+});
+function crop(c,k,full=false){
+ const wide=k===9,w=wide?1536:512,h=wide?432:288;
+ c.width=w;c.height=h;c.getContext('2d').drawImage(sheet,wide?0:k%3*512,wide?864:Math.floor(k/3)*288,w,h,0,0,w,h);
+ if(full)c.style.width=wide?'min(96vw, 2050px, calc((100dvh - 115px)*3.55))':'min(96vw, 1024px, calc((100dvh - 115px)*1.77))';
+}
+function zoom(k){
+ if(!sheet)return;
+ frame=(k+10)%10;crop($('dialog canvas'),frame,true);
+ $('#time').textContent='Scene '+data[index].num+' · '+(frame===9?'Panorama':data[index].times[frame]+' s');
+ if(!dialog.open)dialog.showModal()
+}
+async function go(i){
+ index=i=(i+data.length)%data.length;sheet=null;
+ document.body.dataset.loaded='';choose.value=i;
+ const r=data[i];$('h2').textContent=r.label;$('#count').textContent=(i+1)+' / 20';
+ $('#stamp').textContent='Scene '+r.num+'  ·  '+r.duration+' sek.';
+ $('#note').textContent=r.note;$('#status').textContent=r.status;
+ buttons.forEach((b,j)=>b.setAttribute('aria-current',j===i));buttons[i].scrollIntoView({block:'nearest'});
+ window.scrollTo(0,0);
+ const pic=new Image();pic.src=r.img;await pic.decode();if(i!==index)return;
+ sheet=pic;crop($('#hero canvas'),9);
+ frames.forEach((b,k)=>{crop(b.firstChild,k);b.lastChild.textContent=r.times[k]+' s';b.setAttribute('aria-label','Se billedet ved '+r.times[k]+' sekunder')});
+ document.body.dataset.loaded=r.num;
+}
+choose.onchange=()=>go(+choose.value);$('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);
+$('#hero').onclick=()=>zoom(9);$('#close').onclick=()=>dialog.close();
+$('#back').onclick=()=>zoom(frame-1);$('#forward').onclick=()=>zoom(frame+1);
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+document.onkeydown=e=>{if(e.target===choose||e.altKey||e.ctrlKey||e.metaKey)return;
+ const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+ if(d){e.preventDefault();dialog.open?zoom(frame+d):go(index+d)}};
+go(0);
+</script></body></html>

@@ -1,0 +1,318 @@
+// Extended repertoire. Numbers here are one-based as in the gallery.
+// The sand and the horizon are fixed. For close-ups slide the two ends of
+// the walkable strip inward, leaving room for Kohaku's ears and tails.
+const specials = new Map();
+let walkSunflower=null;
+function extra(number,name,seconds,draw,still=seconds/2,tone=1,cues=[]){
+  if(number<16||number>45||specials.has(number))throw Error('Invalid scene number '+number);
+  specials.set(number,{number,name,seconds,draw,still,tone,cues});
+}
+const nearCamera=()=>smooth((actorSize-.45)/.55);
+const roamX=x=>islandX(lerp(x,960+(x-960)*.49,nearCamera()));
+const roamY=y=>islandY(lerp(y,805+(y-805)*.53,nearCamera()));
+
+// Preserve each original pantomime's hand-to-prop choreography while
+// staging it in a different part of the sand. Some episodes use fixed
+// scenery and therefore keep the original origin.
+const oldMarks=[[739,789],[1284,814],null,[867,756],[1187,818],[784,812],
+  [759,800],null,[1230,755],[812,805],[1401,782],null,[1126,844],[747,772],[925,811]];
+const quietMarks=[[680,788],[1178,756],[789,792],[1300,752],null,[695,822]];
+function placeCast(index){
+  const spot=env.trip?null:(index<acts.length?oldMarks[index]:quietMarks[index-acts.length]);
+  const amount=spot?1-smooth((actorSize-.38)/.62):0;
+  baseX=spot?lerp(pivotX,spot[0],amount):pivotX;
+  baseY=spot?lerp(pivotY,spot[1],amount):pivotY
+}
+
+// Choose once at the cut. The same pair of editions always gets the same
+// route, regardless of refresh rate, weather or the order frames are drawn.
+function chooseWalk(a,b,from,to,edition,landing){
+  const dx=b.girl.x-a.girl.x,dK=b.crab.x-a.crab.x;
+  const side=Math.sign(dx),span=min(abs(dx),abs(dK));
+  const lead=(a.crab.x-a.girl.x)*side,finish=(b.crab.x-b.girl.x)*side;
+  const together=dx*dK>0;
+  const chase=abs(lead>0?dx:dK);
+  const race=together&&span>245&&abs(lead)<min(span*.6,chase*.409)&&abs(finish)<span*.58;
+  const tracks=together&&span>155&&lead>0&&lead<span*.68&&finish>0&&
+    abs(a.crab.y-a.girl.y)<37&&abs(b.crab.y-b.girl.y)<37;
+  const gap=lead+.78*abs(dK)-.406*abs(dx);
+  const wait=together&&span>166&&gap>44&&gap<420;
+  const n=from+1;
+  if(landing)return 'salute';
+  // Carry the mood out of a scene. Let the quiet endings breathe.
+  if([5,11,22,26,35,39].includes(n))return 'stroll';
+  if(n===16)return tracks&&span>280?'tracks':'stroll';
+  if([4,27,38].includes(n))return 'dance';
+  if([1,10].includes(n)&&tracks)return 'tracks';
+  if([10,15,23].includes(n))return 'breeze';
+  if([6,9,28,37].includes(n)&&race)return 'race';
+  if(n===30&&(wait||race))return wait?'wait':'race';
+  if(n===24&&abs(finish)>460)return 'salute';
+  if(from>=acts.length){
+    const rest=from-acts.length;
+    if(abs(dx)>365){
+      if(tracks)return 'tracks';
+      if(race)return 'race';
+      if(wait)return 'wait';
+      return rest===3?'dance':'breeze'
+    }
+    if([0,2,5].includes(rest))return 'stroll'
+  }
+  const choices=['stroll','breeze','dance','salute'];
+  if(race)choices.push('race');
+  if(tracks)choices.push('tracks');
+  if(wait)choices.push('wait');
+  return choices[(from*17+to*6+(edition||0)*11)%choices.length]
+}
+
+// Read the endpoints with the very same pose functions as the renderer.
+// Only two offscreen probes per cut, never a pixel readback.
+globalThis.beachRoute=(scratch,from,to,clock,options,oldVersion,newVersion)=>{
+  function endpoint(id,age,edition){
+    const track={};
+    playAct(scratch,id,age,clock,{...options,track},edition);
+    return track
+  }
+  const a=endpoint(from,all[from].seconds-.001,oldVersion),b=endpoint(to,0,newVersion);
+  if(!a.girl||!b.girl||!a.crab||!b.crab)return null;
+  // Close shots can put feet below y=900 even on dry sand.
+  const waterline=options.panorama?976:949;
+  const jumpOff=a.crab.y>waterline?'swim':a.crab.y<a.girl.y-37?'drop':null;
+  const length=k=>hypot(a[k].x-b[k].x,a[k].y-b[k].y);
+  const longest=max(length('girl'),.86*length('crab'));
+  if(longest<53)return null;
+  const style=chooseWalk(a,b,from,to,oldVersion,jumpOff);
+  return {a,b,age:0,jumpOff,style,story:from<acts.length?from+1:0,
+    seconds:min(8.3,1.33+(jumpOff?.8:0)+longest/181)}
+};
+
+// A travelling step has an acceleration, a level section and a soft stop.
+// Concatenating steps makes real pauses with both feet planted in the sand.
+function sandStep(q,a,b,r=.18){
+  const z=clamp((q-a)/(b-a));
+  return (z<r?z*z/(2*r):z>1-r?1-r-(1-z)**2/(2*r):z-r/2)/(1-r)
+}
+function walkTempo(style,q,kani,ahead,split){
+  switch(style){
+    case 'race': // The one behind sprints past, slows to look, then chases again.
+      return kani===ahead?sandStep(q,.202,.914):split*sandStep(q,.025,.37)+(1-split)*sandStep(q,.552,.968);
+    case 'wait':
+      return kani?.78*sandStep(q,.015,.46)+.22*sandStep(q,.683,.971):sandStep(q,.17,.95);
+    case 'tracks':return kani?sandStep(q,.018,.85):sandStep(q,.145,.983,.23);
+    case 'dance':{
+      const z=q-(kani?.043:0);
+      return .32*sandStep(z,.01,.309,.25)+.27*sandStep(z,.34,.573,.23)+.41*sandStep(z,.61,.945,.2)
+    }
+    case 'breeze':{
+      const z=q-(kani?.042:0);
+      return .33*sandStep(z,0,.358,.25)+.67*sandStep(z,.435,.952,.21)
+    }
+    case 'salute':return kani?sandStep(q,.122,.967):.39*sandStep(q,.01,.39)+.61*sandStep(q,.549,.975);
+    default:return kani?sandStep(q,.048,.984,.21):sandStep(q,.005,.96,.216)
+  }
+}
+
+function walkCast(route){
+  const {a,b,style,age,seconds,jumpOff}=route;
+  const hold=jumpOff?1.02:0,run=seconds-hold;
+  const q=clamp((age-hold)/run),dx=b.girl.x-a.girl.x;
+  const ahead=(a.crab.x-a.girl.x)*dx>0;
+  // Measure the head start in sand, not seconds. The chaser first goes
+  // one third of the way along the leader's path, whatever their sizes.
+  const otherX=abs(b.crab.x-a.crab.x);
+  const firstSprint=abs(a.crab.x-a.girl.x)+.334*(ahead?otherX:abs(dx));
+  const split=min(.66,max(.39,firstSprint/max(1,ahead?abs(dx):otherX)));
+  const water=jumpOff==='swim',hand=jumpOff==='drop'&&(route.story===17||route.story==null);
+  const ground=!jumpOff?a.crab:{...a.crab,
+    x:hand?a.girl.x+a.girl.dir*a.girl.s*actorSize*177:a.crab.x,
+    y:water?835:a.girl.y+6*actorSize};
+  function position(kani){
+    const start=kani?ground:a.girl,finish=kani?b.crab:b.girl;
+    const vx=finish.x-start.x,vy=finish.y-start.y,len=hypot(vx,vy);
+    // On the long, uneven walk after the hat, he accompanies her part of
+    // the way, waits for a wave, then turns back. Keep the same option on
+    // shuffled walks. Both legs must fit a comfortable scuttling speed.
+    const escort=kani&&style==='salute'&&abs(dx)>480&&abs(vx)<.57*abs(dx)&&abs(start.x-a.girl.x)<.4*abs(dx);
+    const tempo=r=>escort?.5*(sandStep(r,.038,.452)+sandStep(r,.62,.97)):walkTempo(style,r,kani,ahead,split);
+    const f=tempo(q),df=(tempo(q+.001)-tempo(q-.001))/.002;
+    const amp=min(1,len/208);
+    // Let Kani pass downstage, clear of the trailing tails and sandals.
+    const curve=style==='race'||style==='dance'?(kani?20:-34):kani?10:-19;
+    const mark=(r,x=lerp(start.x,finish.x,r))=>{
+      const y=lerp(start.y,finish.y,r)+amp*(style==='tracks'?-16*sin(TAU*r):curve*sin(r*PI));
+      // The southeast corner is the first to flood. Bend the middle of
+      // long routes around the inlet without moving either landing mark.
+      const inside=smooth((x-951)/338);
+      const dry=y-amp*4*r*(1-r)*min(38,max(0,y-842+51*inside));
+      return [islandX(x),islandY(dry),lerp(start.s,finish.s,r)]
+    };
+    let px=lerp(start.x,finish.x,f),speed=df*len/run;
+    let dir=abs(vx)<8?finish.dir:Math.sign(vx);
+    if(escort){
+      const desired=lerp(a.girl.x,b.girl.x,.39)-Math.sign(dx)*min(93,205*actorSize);
+      const first=300*run*.414*.82,last=300*run*.35*.82;
+      const join=max(start.x-first,finish.x-last,min(desired,start.x+first,finish.x+last));
+      const leg=r=>lerp(lerp(start.x,join,sandStep(r,.038,.452)),finish.x,sandStep(r,.62,.97));
+      px=leg(q);
+      speed=hypot((leg(q+.001)-leg(q-.001))/.002,df*vy)/run;
+      dir=Math.sign(q<.57?join-start.x:finish.x-join)||dir
+    }
+    const [x,y,s]=mark(f,px);
+    const walk=q===0||q===1?0:clamp(speed/((kani?246:314)*actorSize));
+    const stride=max(len/(3.4*run),141*actorSize*max(.38,min(1,len/(run*245*actorSize))));
+    const turn=min(.37,run*.24),out=smooth((age-hold)/turn),back=smooth((age-seconds+turn)/turn);
+    const face=lerp(lerp(start.dir,dir,out),finish.dir,back);
+    return {x,y,s,dir:Math.sign(face)||dir,turn:1-abs(face),walk,
+      step:f*len*PI/stride,f,mark,len}
+  }
+  const p=position(false),k=position(true);
+  if(style==='tracks'&&b.crab.x!==ground.x){
+    const r=(p.x-islandX(ground.x))*actorSize/(b.crab.x-ground.x);
+    // Put her sandals in his impressions, then peel off to her own mark.
+    p.y=lerp(p.y,k.mark(clamp(r))[1],smooth(p.f/.18)*smooth((r+.11)/.18)*smooth((1-p.f)/.25))
+  }
+  if(age<hold){
+    const h=smooth(age/(hand?.692:hold));
+    k.x=islandX(lerp(a.crab.x,ground.x,h));k.y=islandY(lerp(a.crab.y,ground.y,h));
+    if(water)k.walk=sin(h*PI)
+  }
+  return {p,k,q,hold,hand,water}
+}
+
+// Pairs of little crescent-shaped dents, with a bright lip on the seaward
+// side. Each is fixed to the exact path of the crab, even on a seek backwards.
+function kaniTracks(k,q){
+  const n=min(24,floor(k.len/(99*actorSize))),wet=env.world?.rain||0;
+  for(let j=1;j<n;j++){
+    const r=j/n,show=smooth((k.f-r)*n)*smooth((1-q)/(.08+.45*(1-r)));
+    if(show<.01)continue;
+    const [x,y,s]=k.mark(r);
+    save(x,y,.085*cos(TAU*r),s);c.globalAlpha*=(.59+.21*wet)*show;
+    for(let side of [-1,1]){
+      save(side*6,side*12,side*.19);
+      path('M-23 0Q-16 -9 -7 -4L-13 3Q-19 6 -23 0ZM-4 -1Q2 -9 10 -3L4 3Q-3 6 -4 -1Z','#874836');
+      line('M-19 5Q-11 9 2 6','#fff4ba',3.4);e(18,0,5,3.8,'#844437');end()
+    }
+    end()
+  }
+}
+
+function sakuraPetal(){
+  path('M-29 1Q-8 -25 19 -14L13 -4L28 -5Q15 17 -29 1Z','#ffa4c1','#ad4868',2.4);
+  line('M-25 1Q-9 0 7 -8','#fff5dc',3)
+}
+
+function passingBreeze(p,q,autumn){
+  // A loose trio from the cherry tree. In rain the existing shower carries
+  // the motion instead. The sleeve, ears and tails still feel the gust.
+  const dry=1-(env.world?.rain||0),drift=env.world?.breeze??.4;
+  for(let i=0;i<3;i++){
+    const d=clamp((q-.11-.067*i)/.52);
+    if(!d||d===1)continue;
+    const h=sin(d*PI),x=p.x+(d-.5)*(735+128*drift);
+    const y=p.y-136-87*i-83*sin(d*TAU+i);
+    save(x,y,5*d+i,h*(.78+.1*i));c.globalAlpha*=dry;
+    if(autumn){
+      // The last three leaves from the pile that blinked.
+      path('M0 24L-39 9L-22 4L-40 -18L-12 -11L0 -47L13 -12L36 -19L24 2L38 8Z',
+        ['#ffb32a','#f9752f','#ee5536'][i],'#9c392b',3);
+      line('M0 39V-28M-14 -4L0 6L17 -6','#873122',3)
+    }else sakuraPetal();
+    end()
+  }
+}
+
+function travelBetweenScenes(route){
+  const {style,age,story}=route;
+  const {p,k,q,hold,hand,water}=walkCast(route);
+  const during=(a,b,d=.09)=>smooth((q-a)/d)*smooth((b-q)/d);
+  const other=2*smooth(.5+(k.x-p.x)/260)-1,look=other*p.dir;
+  const o={dir:p.dir,step:p.step,walk:p.walk,energy:.25*p.walk,
+    lookY:.18+.45*during(.29,.83,.21)*max(0,look),lean:.046*p.walk,
+    tilt:.052*sin(u*2.7),lead:'hang',near:'hip',mood:q>.74?'happy':'neutral',
+    tailTurn:1-.77*p.turn,headTurn:1-.24*p.turn,bend:12*p.turn};
+  const h={direction:k.dir,walk:k.walk,mood:'normal',rim:.24*(env.night||0)+.13*(env.sunset||0)};
+  if(style==='tracks'){
+    kaniTracks(k,q);
+    const watch=during(.085,.91,.16);
+    o.mood=q<.72?'curious':'happy';o.tilt+=.29*watch;o.lean+=.095*watch;o.lookY=.96;
+    o.lead=mixArm('hang',[.68,.74,.7,'point'],watch);o.lockLead=.83*watch;
+    h.mood=q<.7?'sly':'happy';h.wave=during(.78,.97);
+    if(q>.8&&q<.96)h.direction=-Math.sign(other)||k.dir
+  }else if(style==='race'){
+    const run=during(.09,.93,.12)*p.walk;
+    o.bend+=28*during(.017,.168,.075)+19*during(.88,.996,.055);
+    o.lean+=.187*run;o.rustle=.75*run;o.energy+=.48*run;
+    o.mood=q<.22?'smug':q<.6?'happy':q<.83?'laugh':'happy';
+    o.lookX=.84*look;o.lookY=.65;o.listen=during(.31,.56);
+    h.mood=q<.46?'sly':q<.67?'surprised':'happy';h.lift=during(.74,.97);
+    h.glance=-1.7*other*during(.34,.62)
+  }else if(style==='wait'||style==='salute'){
+    const wait=style==='wait',call=wait?during(.326,.611):during(.23,.559,.122);
+    const reply=wait?during(.409,.669):during(.307,.619,.099);
+    // Choose the answering arm once. The pair may pass each other while
+    // the sleeve is still in motion.
+    const side=Math.sign(route.b.girl.x-route.a.girl.x)||route.a.girl.dir;
+    const back=!wait&&(route.b.crab.x-route.b.girl.x)*side<0;
+    h.wave=call;h.mood=call>.04?'happy':'normal';
+    if(call>.06)h.direction=back?side:-side;
+    o.listen=call;o.lookY=.75*call;o.lookX=look*.81;
+    o.tilt+=.14*reply;o.mood=reply>.2?'happy':call>.15?'curious':o.mood;
+    // The rear hand answers a call behind her, without turning her feet.
+    if(back){
+      o.near=mixArm('hip',[-1.95,-2.95,-2.91+.28*sin(age*12),'open'],reply);
+      o.rustle=-.91*reply;o.lean-=.082*reply;
+      o.headTurn*=(reply>.5?-1:1)*(.68+.32*abs(2*reply-1));
+      if(reply>.5)o.lookX=.72;
+      o.handFront=reply>.01
+    }else{
+      o.lead=mixArm('hang',[1.58,2.52,2.47+.4*sin(age*12),'open'],reply);o.lockLead=reply
+    }
+  }else if(style==='breeze'){
+    passingBreeze(p,q,story===23);
+    const brace=during(.171,.619,.168),gust=during(.203,.746,.19);
+    o.wind=min(1,(env.wind??.28)+.67*gust);o.gust=gust;o.lean+=.17*brace;o.tilt+=.13*brace;
+    o.rustle=.83*gust;o.bend+=24*brace;o.mood=brace>.75?'sleep':q>.5?'happy':'neutral';
+    o.lead=mixArm('hang','shade',brace);o.lockLead=brace;
+    h.mood=brace>.48?'surprised':'happy';h.lift=.94*during(.3,.57)
+  }else if(style==='dance'){
+    const one=during(.083,.454,.131),two=during(.45,.756,.1);
+    const dance=during(.068,.92,.17);
+    o.lean+=.17*(one-two);o.tilt+=.13*(one-two);o.sway=18*(two-one);
+    o.bend+=26*(during(.246,.383,.062)+during(.517,.675,.073));
+    o.lead=mixArm(mixArm('hang','throw',one),'wave',two);
+    o.lockLead=dance;o.near=mixArm('hip','out',dance);
+    o.mood=two>.18?'laugh':'happy';o.rustle=.68*(one-two);
+    h.dance=dance;h.lift=during(.541,.783);h.mood='happy'
+  }else{
+    o.lookY-=.66*during(.19,.62,.19)*(env.world?.event?1:.33);
+    h.glance=-1.46*other*during(.36,.86,.21);
+    h.mood=q>.55?'happy':'normal'
+  }
+  // At match point he is still in her palm. She kneels and sets him down.
+  if(hand&&age<1.18){
+    const kneel=smooth(age/.65)*smooth((1.18-age)/.49),arm=smooth(age/.64);
+    Object.assign(o,{lean:.71*kneel,rest:.81*kneel,bend:29*kneel,tilt:.09*kneel,
+      lead:mixArm(mixArm('lift',[.99,.85,1.56,'palm'],arm),'hang',smooth((age-.72)/.46)),
+      lockLead:1,lookY:.91,mood:'happy'})
+  }
+  const pts=girl(o,p.x,p.y,p.s);
+  if(hand&&age<hold){
+    const follow=smooth(age/.13)*smooth((.705-age)/.112);
+    k.x=lerp(k.x,pts.lead[0]+7,follow);k.y=lerp(k.y,pts.lead[1]-3,follow);
+    h.shadow=age>.64
+  }else if(water&&age<hold){
+    splash(k.x,islandY(env.panorama?992:960),age,.91);h.shadow=false
+  }
+  const bloom=walkSunflower&&story===26?1-smooth((q-.69)/.29):0;
+  if(bloom&&!env.crowned)h.lift=bloom;
+  if(story===44&&env.world?.glow>=0){
+    const afterglow=1-smooth(age/1.82);
+    glow(k.x,k.y-28,92,'#38d8ff',.33*afterglow);h.rim+=.29*afterglow
+  }
+  if(k.s>.001)crab(h,k.x,k.y,k.s);
+  if(bloom){
+    walkSunflower(pts.head[0]-53*o.dir,pts.head[1]-57,.22+.09*sin(age*5),.33*bloom,0,0);
+    if(!env.crowned)walkSunflower(k.x,k.y-164,-.25+.14*sin(age*6),.31*bloom,0,0)
+  }
+}

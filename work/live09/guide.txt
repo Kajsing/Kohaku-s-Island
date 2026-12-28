@@ -1,0 +1,43 @@
+Vis løbende i rækkefølge fra normal 1× afspilning som 1920 × 1530 store billedark: øverst et 1280 × 720 helbillede og to på 640 × 360, derefter op til tre rækker med større nærbilleder på 480 × 268 og alle sekundets 30 billeder i 143 × 81 hver. Det lille tal er sekunder i historien. Overgangen efter historien er markeret med en pil. Der er 121 kapitler. 1–20 er nye, så følger alle de tidligere historier og mellemspil. 109-110 og 111–112 afprøver en ældre ø, de sidste to er variationer over tidligere mellemspil. Kapitel 113–121 er ni ekstranumre, så hver figurs ti små vaner alle får plads. De ni glimt kommer sjældent lige efter hinanden under normal brug. Skift ROLLE til din rolle i det første kald herunder, og brug funktionen til at se det hele. Ingen læsning af andre agenters filer. Du må kun ændre din egen mappe og kun domme og logs. Ingen andre opgaver, ingen underagenter.
+
+store('job','ROLLE')
+store('vis', `async(n)=>{
+const job=load('job'), root=(await tools.exec_command({cmd:"(Resolve-Path -LiteralPath './work/live09').ProviderPath"})).output.trim()+"/";
+store('views'+n,[]);
+let r=await tools.exec_command({cmd:"& './work/live09/reader.ps1' "+job+' '+n,yield_time_ms:1200});
+for(;;){
+ const queue=r.output.trim().split(/\\r?\\n/).filter(Boolean);
+ const folder=['art','motion','personality'].includes(job)?'first/':job==='story'?'third/':'second/';
+ while(queue.length){
+   const lines=queue.splice(0,4);
+   const blocks=await Promise.all(lines.map(line=>{
+      const file=line.split(',')[0];
+      return file.endsWith('.jpg')?tools.view_image({path:root+folder+file}):null
+   }));
+   for(let i=0;i<lines.length;i++){
+    if(!blocks[i]){text(lines[i]);continue}
+    const [file,start,count,walk]=lines[i].split(',');
+    text(n+' '+file+' '+(walk==='True'?'gåtur':'scene')+' '+(start/30)+'s +'+count+' billeder');
+    image(blocks[i].image_url);
+    store('views'+n,[...load('views'+n),[file,new Date().toISOString()]])
+   }
+   if(queue.length||r.session_id)await yield_control();
+ }
+ if(!r.session_id)break;r=await tools.write_stdin({session_id:r.session_id,chars:'',yield_time_ms:9500})
+}
+}`)
+store('note',`async(n,at,grade,opinion)=>{
+ let json=JSON.stringify({n,at,grade,opinion,views:load('views'+n)});
+ let r=await tools.exec_command({cmd:"Set-Content -Encoding utf8 -LiteralPath './work/live09/notes/"+load('job')+"/"+n+".json' -Value @'\\n"+json+"\\n'@"});if(r.output)text(r.output)
+}`)
+await eval(load('vis'))(1)
+
+I senere kald fx
+await eval(load('note'))(1,4.7,'favorit','Mit konkrete indtryk ...')
+await eval(load('vis'))(2)
+
+Sæt gerne // @exec: {"yield_time_ms": 11200, "max_output_tokens": 35000} som første linje, så du kan se billederne løbende med functions.wait. Brug functions.wait med yield_time_ms 12200 og max_tokens 35000 ved Script running. Tider er sekunder i historien, ikke hele filmen. grade SKAL være dansk i små bogstaver, 'favorit', 'virker', eller 'justér'. AT er ét rigtigt tidsmærke i den viste scene (må IKKE være i en gåtur). Hvis du har noget at sige om gåturen, er det meget velkomment i din dom eller i den afsluttende opsamling.
+
+Du skal ikke printe lange svar mellem kald, men giv hver scene 1–2 selvstændige velformulerede danske sætninger (gerne under 170 tegn i alt) med ét konkret synligt øjeblik. Ingen semikolon eller kolon i prosa. Bedøm ud fra rummets fulde oversigtsbilleder, ikke blot de små nærbilleder. Tag stilling selv. Tidsmærket er fra begyndelsen af det enkelte kapitel, ikke gåturen. Et kapitel kan omfatte flere billedark og det sidste ark kan være en gåtur markeret '→'. Efter nr. 121, gem dit eget samlede indtryk i højst 70 danske ord som ren tekst i work/live09/notes/ROLLE/helhed.txt. Inkluder gerne de to scener du bedst kunne lide i helhedsteksten. Send mig de to kapitelnumre separat sammen med bekræftelse af gennemgangen. Hvis en tool skulle time ud, må du læse manglende ark via view_image i samme mappe og genoptage, fortæl mig om afvigelser. Læs aldrig andre agenters noter. Kald ikke andre agenter, og foretag ikke andre ændringer. Du har god tid, 1× afspilning går ca. 52 min. Ved kontekstkomprimering fortsæt roligt fra næste ubesvarede kapitel via load('vis') og load('note').
+Efter en komprimering kan du se, hvor du kom til, ved at se KUN navnene i work/live09/notes/din egen rolle. Ved tvivl om billeder, kør vis for samme kapitel igen og gem derefter noten. Se forrige output til ende inden næste kald. Hvis der går længere tid med kontekstskift, kommer alle billederne fortsat i rækkefølge. Ingen ekstern afspiller eller bearbejdning er nødvendig. For hvert kapitel er du færdig, når vis er afsluttet med sidste ark, og du har gemt noten. Note og vis for næste kapitel kan som vist ovenfor kombineres. 
+

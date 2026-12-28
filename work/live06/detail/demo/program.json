@@ -1,0 +1,352 @@
+{
+  "sha": "8f7fc13c50de98c10e82504ab17282cd863b3e62088ffc43275d2e473d3c69b8",
+  "fps": 30,
+  "total": 270,
+  "seconds": 9,
+  "clips": [
+    {
+      "k": 1,
+      "n": 5,
+      "title": "Et svar fra dybet",
+      "start": 24,
+      "seconds": 4,
+      "walkAt": 26,
+      "first": 3932,
+      "count": 120,
+      "sheets": [
+        {
+          "file": "01-01.jpg",
+          "through": 2,
+          "rows": [
+            {
+              "sec": 24,
+              "walk": false,
+              "frame": 3932,
+              "samples": [
+                3937,
+                3947,
+                3957
+              ],
+              "crops": [
+                {
+                  "x": 430,
+                  "y": 378,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 430,
+                  "y": 378,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 25,
+              "walk": false,
+              "frame": 3962,
+              "samples": [
+                3967,
+                3977,
+                3987
+              ],
+              "crops": [
+                {
+                  "x": 422,
+                  "y": 356,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 422,
+                  "y": 356,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "93531eeddeb7adb71815fb9e73a35d2e998919cd31b4617fc249832315a84c49"
+        },
+        {
+          "file": "01-02.jpg",
+          "through": 4,
+          "rows": [
+            {
+              "sec": 26,
+              "walk": true,
+              "frame": 3992,
+              "samples": [
+                3997,
+                4007,
+                4017
+              ],
+              "crops": [
+                {
+                  "x": 434,
+                  "y": 352,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 434,
+                  "y": 352,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            },
+            {
+              "sec": 27,
+              "walk": true,
+              "frame": 4022,
+              "samples": [
+                4027,
+                4037,
+                4047
+              ],
+              "crops": [
+                {
+                  "x": 366,
+                  "y": 364,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 366,
+                  "y": 364,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "bf0fdea5aaf7a3e98c293d9c403b2bb7287088000fef6fb989c81548a4290684"
+        }
+      ],
+      "framesSha256": "a13955a9eb74a7038039a90af79879542f29a20df2b3e706813906ffd622204f"
+    },
+    {
+      "k": 2,
+      "n": 1,
+      "title": "Huset, der løb om kap",
+      "start": 1,
+      "seconds": 1,
+      "walkAt": 23,
+      "first": 30,
+      "count": 30,
+      "sheets": [
+        {
+          "file": "02-01.jpg",
+          "through": 1,
+          "rows": [
+            {
+              "sec": 1,
+              "walk": false,
+              "frame": 30,
+              "samples": [
+                35,
+                45,
+                55
+              ],
+              "crops": [
+                {
+                  "x": 334,
+                  "y": 321,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 678,
+                  "y": 457,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "e1ab15802430d893cb0c1b03f0d4402a8d5633d49457794861d3e7d06d790820"
+        }
+      ],
+      "framesSha256": "d8e380fe7dee9c05aa6e112e54bdfc618a4c789a7bc73b8fc03266aed5879cf8"
+    },
+    {
+      "k": 3,
+      "n": 7,
+      "title": "Fra alle os på havet",
+      "start": 2,
+      "seconds": 1,
+      "walkAt": 28,
+      "first": 4955,
+      "count": 30,
+      "sheets": [
+        {
+          "file": "03-01.jpg",
+          "through": 1,
+          "rows": [
+            {
+              "sec": 2,
+              "walk": false,
+              "frame": 4955,
+              "samples": [
+                4960,
+                4970,
+                4980
+              ],
+              "crops": [
+                {
+                  "x": 344,
+                  "y": 325,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 712,
+                  "y": 469,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "00fbf65dea937769ce5be066168031e73bee384561dfbc11c6ecb906bb7b7dff"
+        }
+      ],
+      "framesSha256": "a6a42dd9b75f24b078c3b7d51515fc21651220355af5f0bf5c5704f5b85352f0"
+    },
+    {
+      "k": 4,
+      "n": 38,
+      "title": "Kani på højkant",
+      "start": 3,
+      "seconds": 1,
+      "walkAt": 23,
+      "first": 29351,
+      "count": 30,
+      "sheets": [
+        {
+          "file": "04-01.jpg",
+          "through": 1,
+          "rows": [
+            {
+              "sec": 3,
+              "walk": false,
+              "frame": 29351,
+              "samples": [
+                29356,
+                29366,
+                29376
+              ],
+              "crops": [
+                {
+                  "x": 372,
+                  "y": 359,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 708,
+                  "y": 423,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "4f90f1662250efda123423d39809e46e62705edb22d7fdf5c469d67c186b0cfb"
+        }
+      ],
+      "framesSha256": "5df3074e0017e16e354e27cc83267021830daa06ea3c1a6ca17740b88a80d1c8"
+    },
+    {
+      "k": 5,
+      "n": 40,
+      "title": "Den fjerde vindklokke",
+      "start": 7,
+      "seconds": 1,
+      "walkAt": 23,
+      "first": 31034,
+      "count": 30,
+      "sheets": [
+        {
+          "file": "05-01.jpg",
+          "through": 1,
+          "rows": [
+            {
+              "sec": 7,
+              "walk": false,
+              "frame": 31034,
+              "samples": [
+                31039,
+                31049,
+                31059
+              ],
+              "crops": [
+                {
+                  "x": 294,
+                  "y": 339,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 710,
+                  "y": 227,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "d6b1a195a9dd1ac61edc8e7e216ac1621c96826d271eca916a65d10139006e03"
+        }
+      ],
+      "framesSha256": "144349612919389fa2564699784641600335e8c44cc5d720fbc0749bbb6c791d"
+    },
+    {
+      "k": 6,
+      "n": 51,
+      "title": "Langs vandkanten",
+      "start": 17,
+      "seconds": 1,
+      "walkAt": 18,
+      "first": 39258,
+      "count": 30,
+      "sheets": [
+        {
+          "file": "06-01.jpg",
+          "through": 1,
+          "rows": [
+            {
+              "sec": 17,
+              "walk": false,
+              "frame": 39258,
+              "samples": [
+                39263,
+                39273,
+                39283
+              ],
+              "crops": [
+                {
+                  "x": 500,
+                  "y": 379,
+                  "width": 352,
+                  "height": 198
+                },
+                {
+                  "x": 500,
+                  "y": 379,
+                  "width": 352,
+                  "height": 198
+                }
+              ]
+            }
+          ],
+          "sha256": "02afab56384fe20f69fe5259b1e53f3aa184f0e2a797ff5bda52c7a47059041d"
+        }
+      ],
+      "framesSha256": "c4f88598988d425750cca4ddf91ba78e55ed38d5613f40727f964244ccf93b06"
+    }
+  ],
+  "movieSha256": "e28ea23aca13908e7b4e0d52c15003a4c706b1ed8a9c81b1a578d3b69488616b"
+}

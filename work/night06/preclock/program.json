@@ -1,0 +1,8212 @@
+{
+ "sha": "92a172e56083e646708ffdfbf4d8ec70f1cf680f758c4b9b852b9123cd3842a0",
+ "fps": 30,
+ "w": 1280,
+ "h": 720,
+ "total": 39288,
+ "seconds": 1309.6,
+ "segments": [
+  {
+   "n": 1,
+   "id": 39,
+   "frames": 690,
+   "first": 0,
+   "route": null,
+   "title": "Huset, der løb om kap",
+   "episode": 40,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 0,
+    "stories": 0,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": null,
+    "boat": null,
+    "glow": null,
+    "letterAt": null,
+    "next": null
+   },
+   "sky": {
+    "next": {
+     "whale": 80,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 0,
+    "duration": 0
+   },
+   "entry": null,
+   "wall": 1800000000000,
+   "bonus": false
+  },
+  {
+   "n": 1,
+   "id": 40,
+   "frames": 89,
+   "first": 690,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 774.0000018278757,
+      "y": 737.0000068942705,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 706.699999153614,
+      "y": 828.3000105222065,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1068.000013510386,
+      "y": 775.0000084042549,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 733.410000214974,
+      "y": 862.9000118970871,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "salute",
+    "story": 40,
+    "seconds": 2.9678211177097564
+   },
+   "title": "Huset, der løb om kap",
+   "episode": 40,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 23,
+    "stories": 1,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": null,
+    "glow": null,
+    "letterAt": null,
+    "next": 40
+   },
+   "sky": {
+    "next": {
+     "whale": 80,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 0,
+    "duration": 0
+   },
+   "entry": {
+    "from": 39,
+    "length": 2.9678211177097564
+   },
+   "wall": 1800000023000,
+   "bonus": false
+  },
+  {
+   "n": 2,
+   "id": 40,
+   "frames": 720,
+   "first": 779,
+   "route": null,
+   "title": "Banke, banke på",
+   "episode": 41,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 25.96666666666667,
+    "stories": 1,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": null,
+    "glow": null,
+    "letterAt": null,
+    "next": 40
+   },
+   "sky": {
+    "next": {
+     "whale": 80,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 25.96666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 39,
+    "length": 2.9678211177097564
+   },
+   "wall": 1800000025966.6667,
+   "bonus": false
+  },
+  {
+   "n": 2,
+   "id": 41,
+   "frames": 104,
+   "first": 1499,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1068.000013510386,
+      "y": 775.0000084042549,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 678.999998052915,
+      "y": 862.9000118970871,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 682.9999982118607,
+      "y": 818.0000101129215,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 870.0000056425731,
+      "y": 821.0000102321308,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "dance",
+    "story": 41,
+    "seconds": 3.4702976343868857
+   },
+   "title": "Banke, banke på",
+   "episode": 41,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 49.96666666666667,
+    "stories": 2,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": null,
+    "glow": null,
+    "letterAt": null,
+    "next": 41
+   },
+   "sky": {
+    "next": {
+     "whale": 80,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 25.96666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 40,
+    "length": 3.4702976343868857
+   },
+   "wall": 1800000049966.6667,
+   "bonus": false
+  },
+  {
+   "n": 3,
+   "id": 41,
+   "frames": 750,
+   "first": 1603,
+   "route": null,
+   "title": "To på et frimærke",
+   "episode": 42,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 53.43333333333334,
+    "stories": 2,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": null,
+    "glow": null,
+    "letterAt": null,
+    "next": 41
+   },
+   "sky": {
+    "next": {
+     "whale": 80,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 53.43333333333334,
+    "duration": 0
+   },
+   "entry": {
+    "from": 40,
+    "length": 3.4702976343868857
+   },
+   "wall": 1800000053433.3333,
+   "bonus": false
+  },
+  {
+   "n": 3,
+   "id": 38,
+   "frames": 82,
+   "first": 2353,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 682.9999982118607,
+      "y": 818.0000101129215,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 968.900009572506,
+      "y": 886.8000128467878,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 920.0000076293945,
+      "y": 735.0000068147976,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1095.0000145832698,
+      "y": 736.8000068863232,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "breeze",
+    "story": 42,
+    "seconds": 2.717367569746546
+   },
+   "title": "To på et frimærke",
+   "episode": 42,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 78.43333333333334,
+    "stories": 3,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": null,
+    "letterAt": 1800000078433.3333,
+    "next": 42
+   },
+   "sky": {
+    "next": {
+     "whale": 80,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 53.43333333333334,
+    "duration": 0
+   },
+   "entry": {
+    "from": 41,
+    "length": 2.717367569746546
+   },
+   "wall": 1800000078433.3333,
+   "bonus": false
+  },
+  {
+   "n": 4,
+   "id": 38,
+   "frames": 720,
+   "first": 2435,
+   "route": null,
+   "title": "Herfra kan vi se det hele",
+   "episode": 39,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 81.16666666666667,
+    "stories": 3,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": null,
+    "letterAt": 1800000078433.3333,
+    "next": 42
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "whale",
+    "start": 82.16666666666667,
+    "duration": 22
+   },
+   "entry": {
+    "from": 41,
+    "length": 2.717367569746546
+   },
+   "wall": 1800000081166.6667,
+   "bonus": false
+  },
+  {
+   "n": 4,
+   "id": 42,
+   "frames": 57,
+   "first": 3155,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 920.0000076293945,
+      "y": 735.0000068147976,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 972.5000097155571,
+      "y": 736.8000068863232,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 922.0000077088673,
+      "y": 751.0000074505806,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 976.0000098546345,
+      "y": 859.000011742115,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 39,
+    "seconds": 1.9108569110810238
+   },
+   "title": "Herfra kan vi se det hele",
+   "episode": 39,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 105.16666666666667,
+    "stories": 4,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": null,
+    "letterAt": 1800000078433.3333,
+    "next": 39
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "whale",
+    "start": 82.16666666666667,
+    "duration": 22
+   },
+   "entry": {
+    "from": 38,
+    "length": 1.9108569110810238
+   },
+   "wall": 1800000105166.6667,
+   "bonus": false
+  },
+  {
+   "n": 5,
+   "id": 42,
+   "frames": 780,
+   "first": 3212,
+   "route": null,
+   "title": "Et svar fra dybet",
+   "episode": 43,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 107.06666666666668,
+    "stories": 4,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": null,
+    "letterAt": 1800000078433.3333,
+    "next": 39
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 107.06666666666668,
+    "duration": 0
+   },
+   "entry": {
+    "from": 38,
+    "length": 1.9108569110810238
+   },
+   "wall": 1800000107066.6667,
+   "bonus": false
+  },
+  {
+   "n": 5,
+   "id": 43,
+   "frames": 72,
+   "first": 3992,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 922.0000077088673,
+      "y": 751.0000074505806,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 974.5000097950299,
+      "y": 859.000011742115,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 737.0000003576279,
+      "y": 811.0000098347664,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 860.0000052452087,
+      "y": 893.0000130931537,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 43,
+    "seconds": 2.4045111111379365
+   },
+   "title": "Et svar fra dybet",
+   "episode": 43,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 133.06666666666666,
+    "stories": 5,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": null,
+    "letterAt": 1800000078433.3333,
+    "next": 43
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 107.06666666666668,
+    "duration": 0
+   },
+   "entry": {
+    "from": 42,
+    "length": 2.4045111111379365
+   },
+   "wall": 1800000133066.6667,
+   "bonus": false
+  },
+  {
+   "n": 6,
+   "id": 43,
+   "frames": 750,
+   "first": 4064,
+   "route": null,
+   "title": "Små spor af morild",
+   "episode": 44,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 135.46666666666667,
+    "stories": 5,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": null,
+    "letterAt": 1800000078433.3333,
+    "next": 43
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 135.46666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 42,
+    "length": 2.4045111111379365
+   },
+   "wall": 1800000135466.6667,
+   "bonus": false
+  },
+  {
+   "n": 6,
+   "id": 44,
+   "frames": 81,
+   "first": 4814,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1056.0000130335488,
+      "y": 795.0000091989834,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1553.500032802423,
+      "y": 849.0000113447508,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 811.0000032981237,
+      "y": 756.0000076492627,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1553.500032802423,
+      "y": 847.6000112891197,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "salute",
+    "story": 44,
+    "seconds": 2.700633551525454
+   },
+   "title": "Små spor af morild",
+   "episode": 44,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 160.46666666666667,
+    "stories": 6,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 44
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 135.46666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 43,
+    "length": 2.700633551525454
+   },
+   "wall": 1800000160466.6667,
+   "bonus": false
+  },
+  {
+   "n": 7,
+   "id": 44,
+   "frames": 840,
+   "first": 4895,
+   "route": null,
+   "title": "Fra alle os på havet",
+   "episode": 45,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 163.16666666666666,
+    "stories": 6,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 44
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 163.16666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 43,
+    "length": 2.700633551525454
+   },
+   "wall": 1800000163166.6667,
+   "bonus": false
+  },
+  {
+   "n": 7,
+   "id": 35,
+   "frames": 90,
+   "first": 5735,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 811.0000032981237,
+      "y": 756.0000076492627,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 870.7000056703885,
+      "y": 758.7000077570568,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 989.0000103712082,
+      "y": 802.0000094771385,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1214.7000193397205,
+      "y": 829.8000105818112,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "tracks",
+    "story": 45,
+    "seconds": 2.9990217841486118
+   },
+   "title": "Fra alle os på havet",
+   "episode": 45,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 191.16666666666666,
+    "stories": 7,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 0
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 163.16666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 44,
+    "length": 2.9990217841486118
+   },
+   "wall": 1800000191166.6667,
+   "bonus": false
+  },
+  {
+   "n": 8,
+   "id": 35,
+   "frames": 720,
+   "first": 5825,
+   "route": null,
+   "title": "En bog og et sandslot",
+   "episode": 36,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 194.16666666666666,
+    "stories": 7,
+    "boot": null,
+    "crown": null,
+    "castle": null,
+    "builds": 0,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 0
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 194.16666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 44,
+    "length": 2.9990217841486118
+   },
+   "wall": 1800000194166.6667,
+   "bonus": false
+  },
+  {
+   "n": 8,
+   "id": 36,
+   "frames": 134,
+   "first": 6545,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 989.0000103712082,
+      "y": 802.0000094771385,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1383.9000260631244,
+      "y": 829.8000105818112,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 662.999997417132,
+      "y": 790.0000090003014,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 721.7999997536341,
+      "y": 832.0000106692314,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "salute",
+    "story": 36,
+    "seconds": 4.475906994195764
+   },
+   "title": "En bog og et sandslot",
+   "episode": 36,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 218.16666666666666,
+    "stories": 8,
+    "boot": null,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 36
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 194.16666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 35,
+    "length": 4.475906994195764
+   },
+   "wall": 1800000218166.6667,
+   "bonus": false
+  },
+  {
+   "n": 9,
+   "id": 36,
+   "frames": 720,
+   "first": 6679,
+   "route": null,
+   "title": "På opdagelse i middagsluren",
+   "episode": 37,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 222.63333333333333,
+    "stories": 8,
+    "boot": null,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 36
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 222.63333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 35,
+    "length": 4.475906994195764
+   },
+   "wall": 1800000222633.3333,
+   "bonus": false
+  },
+  {
+   "n": 9,
+   "id": 37,
+   "frames": 121,
+   "first": 7399,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 662.999997417132,
+      "y": 790.0000090003014,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 810.0000032583872,
+      "y": 832.0000106692314,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1150.0000167687735,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1008.7000111540159,
+      "y": 807.7000097036362,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "wait",
+    "story": 37,
+    "seconds": 4.021883816345929
+   },
+   "title": "På opdagelse i middagsluren",
+   "episode": 37,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 246.63333333333333,
+    "stories": 9,
+    "boot": null,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 37
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 222.63333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 36,
+    "length": 4.021883816345929
+   },
+   "wall": 1800000246633.3333,
+   "bonus": false
+  },
+  {
+   "n": 10,
+   "id": 37,
+   "frames": 690,
+   "first": 7520,
+   "route": null,
+   "title": "En gæst i halerne",
+   "episode": 38,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 250.66666666666666,
+    "stories": 9,
+    "boot": null,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 37
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 250.66666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 36,
+    "length": 4.021883816345929
+   },
+   "wall": 1800000250666.6667,
+   "bonus": false
+  },
+  {
+   "n": 10,
+   "id": 0,
+   "frames": 114,
+   "first": 8210,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1150.0000167687735,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1018.9000115593275,
+      "y": 807.7000097036362,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 703.3000109791756,
+      "y": 789.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 826.0000158548355,
+      "y": 791.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "dance",
+    "story": 38,
+    "seconds": 3.7995384514880524
+   },
+   "title": "En gæst i halerne",
+   "episode": 38,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 273.66666666666663,
+    "stories": 10,
+    "boot": null,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 38
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 250.66666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 37,
+    "length": 3.7995384514880524
+   },
+   "wall": 1800000273666.6667,
+   "bonus": false
+  },
+  {
+   "n": 11,
+   "id": 0,
+   "frames": 570,
+   "first": 8324,
+   "route": null,
+   "title": "Frokost på afveje",
+   "episode": 1,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 277.46666666666664,
+    "stories": 10,
+    "boot": null,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 38
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 277.46666666666664,
+    "duration": 0
+   },
+   "entry": {
+    "from": 37,
+    "length": 3.7995384514880524
+   },
+   "wall": 1800000277466.6667,
+   "bonus": false
+  },
+  {
+   "n": 11,
+   "id": 1,
+   "frames": 130,
+   "first": 8894,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 703.3000109791756,
+      "y": 789.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 826.0000158548355,
+      "y": 791.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1248.3000109791756,
+      "y": 814.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1371.0000158548355,
+      "y": 816.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "tracks",
+    "story": 1,
+    "seconds": 4.344215984409798
+   },
+   "title": "Frokost på afveje",
+   "episode": 1,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 296.46666666666664,
+    "stories": 11,
+    "boot": null,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 1
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 239,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 277.46666666666664,
+    "duration": 0
+   },
+   "entry": {
+    "from": 0,
+    "length": 4.344215984409798
+   },
+   "wall": 1800000296466.6667,
+   "bonus": false
+  },
+  {
+   "n": 12,
+   "id": 1,
+   "frames": 720,
+   "first": 9024,
+   "route": null,
+   "title": "Bid på krogen",
+   "episode": 2,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 300.79999999999995,
+    "stories": 11,
+    "boot": null,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 1
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "aurora",
+    "start": 301.09999999999997,
+    "duration": 23.4
+   },
+   "entry": {
+    "from": 0,
+    "length": 4.344215984409798
+   },
+   "wall": 1800000300800,
+   "bonus": false
+  },
+  {
+   "n": 12,
+   "id": 2,
+   "frames": 80,
+   "first": 9744,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1248.3000109791756,
+      "y": 814.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1371.0000158548355,
+      "y": 816.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1004.3000109791756,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1127.0000158548355,
+      "y": 807.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "breeze",
+    "story": 2,
+    "seconds": 2.678983023142922
+   },
+   "title": "Bid på krogen",
+   "episode": 2,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 324.79999999999995,
+    "stories": 12,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 2
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "aurora",
+    "start": 301.09999999999997,
+    "duration": 23.4
+   },
+   "entry": {
+    "from": 1,
+    "length": 2.678983023142922
+   },
+   "wall": 1800000324800,
+   "bonus": false
+  },
+  {
+   "n": 13,
+   "id": 2,
+   "frames": 660,
+   "first": 9824,
+   "route": null,
+   "title": "Rævetaxa",
+   "episode": 3,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 327.46666666666664,
+    "stories": 12,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 2
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 327.46666666666664,
+    "duration": 0
+   },
+   "entry": {
+    "from": 1,
+    "length": 2.678983023142922
+   },
+   "wall": 1800000327466.6667,
+   "bonus": false
+  },
+  {
+   "n": 13,
+   "id": 3,
+   "frames": 70,
+   "first": 10484,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1004.3000109791756,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1127.0000158548355,
+      "y": 807.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 831.3000109791756,
+      "y": 756.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 954.0000158548355,
+      "y": 758.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 3,
+    "seconds": 2.3234002785521812
+   },
+   "title": "Rævetaxa",
+   "episode": 3,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 349.46666666666664,
+    "stories": 13,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 3
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 327.46666666666664,
+    "duration": 0
+   },
+   "entry": {
+    "from": 2,
+    "length": 2.3234002785521812
+   },
+   "wall": 1800000349466.6667,
+   "bonus": false
+  },
+  {
+   "n": 14,
+   "id": 3,
+   "frames": 600,
+   "first": 10554,
+   "route": null,
+   "title": "To små vifter",
+   "episode": 4,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 351.79999999999995,
+    "stories": 13,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 3
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 351.79999999999995,
+    "duration": 0
+   },
+   "entry": {
+    "from": 2,
+    "length": 2.3234002785521812
+   },
+   "wall": 1800000351800,
+   "bonus": false
+  },
+  {
+   "n": 14,
+   "id": 4,
+   "frames": 94,
+   "first": 11154,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 831.3000109791756,
+      "y": 756.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 954.0000158548355,
+      "y": 758.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1151.3000109791756,
+      "y": 818.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1274.0000158548355,
+      "y": 820.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "dance",
+    "story": 4,
+    "seconds": 3.1308337930957446
+   },
+   "title": "To små vifter",
+   "episode": 4,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 371.79999999999995,
+    "stories": 14,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 4
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 351.79999999999995,
+    "duration": 0
+   },
+   "entry": {
+    "from": 3,
+    "length": 3.1308337930957446
+   },
+   "wall": 1800000371800,
+   "bonus": false
+  },
+  {
+   "n": 15,
+   "id": 4,
+   "frames": 780,
+   "first": 11248,
+   "route": null,
+   "title": "Et ønske i det blå",
+   "episode": 5,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 374.9333333333333,
+    "stories": 14,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 4
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 374.9333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 3,
+    "length": 3.1308337930957446
+   },
+   "wall": 1800000374933.3333,
+   "bonus": false
+  },
+  {
+   "n": 15,
+   "id": 45,
+   "frames": 124,
+   "first": 12028,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1151.3000109791756,
+      "y": 818.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1274.0000158548355,
+      "y": 820.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 644.3000109791756,
+      "y": 788.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 767.0000158548355,
+      "y": 790.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 5,
+    "seconds": 4.136004411109541
+   },
+   "title": "Et ønske i det blå",
+   "episode": 5,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 400.9333333333333,
+    "stories": 15,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 5
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 374.9333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 4,
+    "length": 4.136004411109541
+   },
+   "wall": 1800000400933.3333,
+   "bonus": false
+  },
+  {
+   "n": 16,
+   "id": 45,
+   "frames": 390,
+   "first": 12152,
+   "route": null,
+   "title": "En lille pause",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 405.0666666666666,
+    "stories": 15,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 5
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 405.0666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 4,
+    "length": 4.136004411109541
+   },
+   "wall": 1800000405066.6667,
+   "bonus": false
+  },
+  {
+   "n": 16,
+   "id": 5,
+   "frames": 58,
+   "first": 12542,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 644.3000109791756,
+      "y": 788.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 767.0000158548355,
+      "y": 790.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 748.3000109791756,
+      "y": 812.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 871.0000158548355,
+      "y": 814.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 0,
+    "seconds": 1.9196868094641475
+   },
+   "title": "En lille pause",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 418.0666666666666,
+    "stories": 15,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 5
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 405.0666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 45,
+    "length": 1.9196868094641475
+   },
+   "wall": 1800000418066.6667,
+   "bonus": false
+  },
+  {
+   "n": 17,
+   "id": 5,
+   "frames": 630,
+   "first": 12600,
+   "route": null,
+   "title": "Stor i slaget",
+   "episode": 6,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 419.99999999999994,
+    "stories": 15,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 5
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 419.99999999999994,
+    "duration": 0
+   },
+   "entry": {
+    "from": 45,
+    "length": 1.9196868094641475
+   },
+   "wall": 1800000420000,
+   "bonus": false
+  },
+  {
+   "n": 17,
+   "id": 6,
+   "frames": 101,
+   "first": 13230,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 748.3000109791756,
+      "y": 812.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 871.0000158548355,
+      "y": 814.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1117.200035393238,
+      "y": 800.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1239.900040268898,
+      "y": 802.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "race",
+    "story": 6,
+    "seconds": 3.3691997107279805
+   },
+   "title": "Stor i slaget",
+   "episode": 6,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 440.99999999999994,
+    "stories": 16,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 6
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 419.99999999999994,
+    "duration": 0
+   },
+   "entry": {
+    "from": 5,
+    "length": 3.3691997107279805
+   },
+   "wall": 1800000441000,
+   "bonus": false
+  },
+  {
+   "n": 18,
+   "id": 6,
+   "frames": 750,
+   "first": 13331,
+   "route": null,
+   "title": "Te til to",
+   "episode": 7,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 444.3666666666666,
+    "stories": 16,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 6
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 444.3666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 5,
+    "length": 3.3691997107279805
+   },
+   "wall": 1800000444366.6667,
+   "bonus": false
+  },
+  {
+   "n": 18,
+   "id": 7,
+   "frames": 59,
+   "first": 14081,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1117.200035393238,
+      "y": 800.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1239.900040268898,
+      "y": 802.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1004.3000109791756,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1127.0000158548355,
+      "y": 807.4000096917152,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 7,
+    "seconds": 1.954368439800299
+   },
+   "title": "Te til to",
+   "episode": 7,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 469.3666666666666,
+    "stories": 17,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 7
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 444.3666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 6,
+    "length": 1.954368439800299
+   },
+   "wall": 1800000469366.6667,
+   "bonus": false
+  },
+  {
+   "n": 19,
+   "id": 7,
+   "frames": 720,
+   "first": 14140,
+   "route": null,
+   "title": "Kaptajn Kani",
+   "episode": 8,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 471.33333333333326,
+    "stories": 17,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 7
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 471.33333333333326,
+    "duration": 0
+   },
+   "entry": {
+    "from": 6,
+    "length": 1.954368439800299
+   },
+   "wall": 1800000471333.3333,
+   "bonus": false
+  },
+  {
+   "n": 19,
+   "id": 8,
+   "frames": 72,
+   "first": 14860,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1004.3000109791756,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1127.0000158548355,
+      "y": 807.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1194.3000109791756,
+      "y": 755.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1317.0000158548355,
+      "y": 757.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "wait",
+    "story": 8,
+    "seconds": 2.415463132839144
+   },
+   "title": "Kaptajn Kani",
+   "episode": 8,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 495.33333333333326,
+    "stories": 18,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 8
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 471.33333333333326,
+    "duration": 0
+   },
+   "entry": {
+    "from": 7,
+    "length": 2.415463132839144
+   },
+   "wall": 1800000495333.3333,
+   "bonus": false
+  },
+  {
+   "n": 20,
+   "id": 8,
+   "frames": 600,
+   "first": 14932,
+   "route": null,
+   "title": "Den store vandmelon",
+   "episode": 9,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 497.73333333333323,
+    "stories": 18,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 8
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 497.73333333333323,
+    "duration": 0
+   },
+   "entry": {
+    "from": 7,
+    "length": 2.415463132839144
+   },
+   "wall": 1800000497733.3333,
+   "bonus": false
+  },
+  {
+   "n": 20,
+   "id": 9,
+   "frames": 110,
+   "first": 15532,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1194.3000109791756,
+      "y": 755.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1317.0000158548355,
+      "y": 757.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 776.3000109791756,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 899.0000158548355,
+      "y": 807.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "race",
+    "story": 9,
+    "seconds": 3.655855301061295
+   },
+   "title": "Den store vandmelon",
+   "episode": 9,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 517.7333333333332,
+    "stories": 19,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 9
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 497.73333333333323,
+    "duration": 0
+   },
+   "entry": {
+    "from": 8,
+    "length": 3.655855301061295
+   },
+   "wall": 1800000517733.3333,
+   "bonus": false
+  },
+  {
+   "n": 21,
+   "id": 9,
+   "frames": 660,
+   "first": 15642,
+   "route": null,
+   "title": "En byge på øen",
+   "episode": 10,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 521.3999999999999,
+    "stories": 19,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 9
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 521.3999999999999,
+    "duration": 0
+   },
+   "entry": {
+    "from": 8,
+    "length": 3.655855301061295
+   },
+   "wall": 1800000521400,
+   "bonus": false
+  },
+  {
+   "n": 21,
+   "id": 10,
+   "frames": 138,
+   "first": 16302,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 776.3000109791756,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 899.0000158548355,
+      "y": 807.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1365.3000109791756,
+      "y": 782.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1488.0000158548355,
+      "y": 784.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "tracks",
+    "story": 10,
+    "seconds": 4.5866237301406985
+   },
+   "title": "En byge på øen",
+   "episode": 10,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 543.3999999999999,
+    "stories": 20,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 10
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 521.3999999999999,
+    "duration": 0
+   },
+   "entry": {
+    "from": 9,
+    "length": 4.5866237301406985
+   },
+   "wall": 1800000543400,
+   "bonus": false
+  },
+  {
+   "n": 22,
+   "id": 10,
+   "frames": 810,
+   "first": 16440,
+   "route": null,
+   "title": "En lur i solen",
+   "episode": 11,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 547.9999999999999,
+    "stories": 20,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 10
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 547.9999999999999,
+    "duration": 0
+   },
+   "entry": {
+    "from": 9,
+    "length": 4.5866237301406985
+   },
+   "wall": 1800000548000,
+   "bonus": false
+  },
+  {
+   "n": 22,
+   "id": 22,
+   "frames": 212,
+   "first": 17250,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1365.3000109791756,
+      "y": 782.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1488.0000158548355,
+      "y": 784.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 324.99998398621875,
+      "y": 777.0000084837277,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1585.0000340541205,
+      "y": 787.0000088810921,
+      "s": 1.48,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 11,
+    "seconds": 7.077580346371735
+   },
+   "title": "En lur i solen",
+   "episode": 11,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 574.9999999999999,
+    "stories": 21,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 11
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 547.9999999999999,
+    "duration": 0
+   },
+   "entry": {
+    "from": 10,
+    "length": 7.077580346371735
+   },
+   "wall": 1800000575000,
+   "bonus": false
+  },
+  {
+   "n": 23,
+   "id": 22,
+   "frames": 570,
+   "first": 17462,
+   "route": null,
+   "title": "Løvbunken blinker",
+   "episode": 23,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 582.0666666666666,
+    "stories": 21,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 11
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 582.0666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 10,
+    "length": 7.077580346371735
+   },
+   "wall": 1800000582066.6667,
+   "bonus": false
+  },
+  {
+   "n": 23,
+   "id": 11,
+   "frames": 56,
+   "first": 18032,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 907.0000071128209,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1050.0000127951303,
+      "y": 813.0000099142392,
+      "s": 1.48,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1004.3000109791756,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1127.0000158548355,
+      "y": 807.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "breeze",
+    "story": 23,
+    "seconds": 1.8675690821345565
+   },
+   "title": "Løvbunken blinker",
+   "episode": 23,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 601.0666666666666,
+    "stories": 22,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 23
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 582.0666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 22,
+    "length": 1.8675690821345565
+   },
+   "wall": 1800000601066.6667,
+   "bonus": false
+  },
+  {
+   "n": 24,
+   "id": 11,
+   "frames": 750,
+   "first": 18088,
+   "route": null,
+   "title": "Luftpost",
+   "episode": 12,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 602.9333333333333,
+    "stories": 22,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 23
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 602.9333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 22,
+    "length": 1.8675690821345565
+   },
+   "wall": 1800000602933.3333,
+   "bonus": false
+  },
+  {
+   "n": 24,
+   "id": 12,
+   "frames": 56,
+   "first": 18838,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1004.3000109791756,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1127.0000158548355,
+      "y": 807.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1090.3000109791756,
+      "y": 844.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1213.0000158548355,
+      "y": 846.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "salute",
+    "story": 12,
+    "seconds": 1.8517119787636145
+   },
+   "title": "Luftpost",
+   "episode": 12,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 627.9333333333333,
+    "stories": 23,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 12
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 602.9333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 11,
+    "length": 1.8517119787636145
+   },
+   "wall": 1800000627933.3333,
+   "bonus": false
+  },
+  {
+   "n": 25,
+   "id": 12,
+   "frames": 780,
+   "first": 18894,
+   "route": null,
+   "title": "Sommerfesten",
+   "episode": 13,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 629.8,
+    "stories": 23,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 12
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 629.8,
+    "duration": 0
+   },
+   "entry": {
+    "from": 11,
+    "length": 1.8517119787636145
+   },
+   "wall": 1800000629800,
+   "bonus": false
+  },
+  {
+   "n": 25,
+   "id": 13,
+   "frames": 104,
+   "first": 19674,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1090.3000109791756,
+      "y": 844.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1213.0000158548355,
+      "y": 846.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 711.3000109791756,
+      "y": 772.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 834.0000158548355,
+      "y": 774.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "dance",
+    "story": 13,
+    "seconds": 3.4613725625370533
+   },
+   "title": "Sommerfesten",
+   "episode": 13,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 655.8,
+    "stories": 24,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 13
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 629.8,
+    "duration": 0
+   },
+   "entry": {
+    "from": 12,
+    "length": 3.4613725625370533
+   },
+   "wall": 1800000655800,
+   "bonus": false
+  },
+  {
+   "n": 26,
+   "id": 13,
+   "frames": 840,
+   "first": 19778,
+   "route": null,
+   "title": "Hvem sagde bøh?",
+   "episode": 14,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 659.2666666666667,
+    "stories": 24,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 13
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 659.2666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 12,
+    "length": 3.4613725625370533
+   },
+   "wall": 1800000659266.6667,
+   "bonus": false
+  },
+  {
+   "n": 26,
+   "id": 14,
+   "frames": 70,
+   "first": 20618,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 711.3000109791756,
+      "y": 772.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 834.0000158548355,
+      "y": 774.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 889.3000109791756,
+      "y": 811.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1012.0000158548355,
+      "y": 813.4000096917152,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 14,
+    "seconds": 2.3367535447449574
+   },
+   "title": "Hvem sagde bøh?",
+   "episode": 14,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 687.2666666666667,
+    "stories": 25,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 14
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 659.2666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 13,
+    "length": 2.3367535447449574
+   },
+   "wall": 1800000687266.6667,
+   "bonus": false
+  },
+  {
+   "n": 27,
+   "id": 14,
+   "frames": 930,
+   "first": 20688,
+   "route": null,
+   "title": "Medvind",
+   "episode": 15,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 689.6,
+    "stories": 25,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 14
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 689.6,
+    "duration": 0
+   },
+   "entry": {
+    "from": 13,
+    "length": 2.3367535447449574
+   },
+   "wall": 1800000689600,
+   "bonus": false
+  },
+  {
+   "n": 27,
+   "id": 15,
+   "frames": 118,
+   "first": 21618,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 889.3000109791756,
+      "y": 811.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1012.0000158548355,
+      "y": 813.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 473.9999899069468,
+      "y": 795.0000091989834,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1560.0000330607097,
+      "y": 813.0000099142392,
+      "s": 1.44,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "breeze",
+    "story": 15,
+    "seconds": 3.933757681460424
+   },
+   "title": "Medvind",
+   "episode": 15,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 720.6,
+    "stories": 26,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 15
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 689.6,
+    "duration": 0
+   },
+   "entry": {
+    "from": 14,
+    "length": 3.933757681460424
+   },
+   "wall": 1800000720600,
+   "bonus": false
+  },
+  {
+   "n": 28,
+   "id": 15,
+   "frames": 630,
+   "first": 21736,
+   "route": null,
+   "title": "Muslingekongen",
+   "episode": 16,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 724.5333333333333,
+    "stories": 26,
+    "boot": 324.79999999999995,
+    "crown": null,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 15
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 724.5333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 14,
+    "length": 3.933757681460424
+   },
+   "wall": 1800000724533.3333,
+   "bonus": false
+  },
+  {
+   "n": 28,
+   "id": 48,
+   "frames": 72,
+   "first": 22366,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1072.5000136892,
+      "y": 795.0000091989834,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1185.3000181714694,
+      "y": 813.0000099142392,
+      "s": 1.44,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1264.3000109791756,
+      "y": 752.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1387.0000158548355,
+      "y": 754.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 16,
+    "seconds": 2.4159725472210174
+   },
+   "title": "Muslingekongen",
+   "episode": 16,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 745.5333333333333,
+    "stories": 27,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 16
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 724.5333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 15,
+    "length": 2.4159725472210174
+   },
+   "wall": 1800000745533.3333,
+   "bonus": false
+  },
+  {
+   "n": 29,
+   "id": 48,
+   "frames": 480,
+   "first": 22438,
+   "route": null,
+   "title": "Sejl i det fjerne",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 747.9333333333333,
+    "stories": 27,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 16
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 747.9333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 15,
+    "length": 2.4159725472210174
+   },
+   "wall": 1800000747933.3333,
+   "bonus": false
+  },
+  {
+   "n": 29,
+   "id": 16,
+   "frames": 142,
+   "first": 22918,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1264.3000109791756,
+      "y": 752.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1387.0000158548355,
+      "y": 754.4000096917152,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 647.9999968210856,
+      "y": 795.0000091989834,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1410,
+      "y": 795.0000128746033,
+      "s": 1.42,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "dance",
+    "story": 0,
+    "seconds": 4.743250132863672
+   },
+   "title": "Sejl i det fjerne",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 763.9333333333333,
+    "stories": 27,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 16
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 747.9333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 48,
+    "length": 4.743250132863672
+   },
+   "wall": 1800000763933.3333,
+   "bonus": false
+  },
+  {
+   "n": 30,
+   "id": 16,
+   "frames": 570,
+   "first": 23060,
+   "route": null,
+   "title": "En uventet serv",
+   "episode": 17,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 768.6666666666666,
+    "stories": 27,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 16
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 768.6666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 48,
+    "length": 4.743250132863672
+   },
+   "wall": 1800000768666.6667,
+   "bonus": false
+  },
+  {
+   "n": 30,
+   "id": 17,
+   "frames": 154,
+   "first": 23630,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 912.000007311503,
+      "y": 795.0000091989834,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 966.8597412109375,
+      "y": 650.6194586753845,
+      "s": 1.42,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 468.99998970826465,
+      "y": 795.0000091989834,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1580.0000338554382,
+      "y": 809.0000097552936,
+      "s": 1.51,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": "drop",
+    "style": "salute",
+    "story": 17,
+    "seconds": 5.13888664119268
+   },
+   "title": "En uventet serv",
+   "episode": 17,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 787.6666666666666,
+    "stories": 28,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 17
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 768.6666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 16,
+    "length": 5.13888664119268
+   },
+   "wall": 1800000787666.6667,
+   "bonus": false
+  },
+  {
+   "n": 31,
+   "id": 17,
+   "frames": 720,
+   "first": 23784,
+   "route": null,
+   "title": "Sandslottet stikker af",
+   "episode": 18,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 792.8,
+    "stories": 28,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 17
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 792.8,
+    "duration": 0
+   },
+   "entry": {
+    "from": 16,
+    "length": 5.13888664119268
+   },
+   "wall": 1800000792800,
+   "bonus": false
+  },
+  {
+   "n": 31,
+   "id": 18,
+   "frames": 158,
+   "first": 24504,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1182.7000180681546,
+      "y": 795.0000091989834,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1530.0000318686168,
+      "y": 809.0000097552936,
+      "s": 1.51,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1539.0000322262447,
+      "y": 765.0000080068905,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 702.499998986721,
+      "y": 816.3000100453694,
+      "s": 1.43,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "breeze",
+    "story": 18,
+    "seconds": 5.2619211006693565
+   },
+   "title": "Sandslottet stikker af",
+   "episode": 18,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 816.8,
+    "stories": 29,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 18
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 792.8,
+    "duration": 0
+   },
+   "entry": {
+    "from": 17,
+    "length": 5.2619211006693565
+   },
+   "wall": 1800000816800,
+   "bonus": false
+  },
+  {
+   "n": 32,
+   "id": 18,
+   "frames": 720,
+   "first": 24662,
+   "route": null,
+   "title": "Den fjerde skildpadde",
+   "episode": 19,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 822.0666666666666,
+    "stories": 29,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 18
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 822.0666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 17,
+    "length": 5.2619211006693565
+   },
+   "wall": 1800000822066.6667,
+   "bonus": false
+  },
+  {
+   "n": 32,
+   "id": 23,
+   "frames": 97,
+   "first": 25382,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 662.9999974171321,
+      "y": 765.0000080068905,
+      "s": 1.07,
+      "dir": -0.9999999999999998
+     },
+     "crab": {
+      "x": 963.000009338061,
+      "y": 816.3000100453694,
+      "s": 1.43,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 317.99998370806367,
+      "y": 773.0000083247821,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1070.000013589859,
+      "y": 828.0000105102856,
+      "s": 1.48,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 19,
+    "seconds": 3.2365898059162275
+   },
+   "title": "Den fjerde skildpadde",
+   "episode": 19,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 846.0666666666666,
+    "stories": 30,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 19
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 822.0666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 18,
+    "length": 3.2365898059162275
+   },
+   "wall": 1800000846066.6667,
+   "bonus": false
+  },
+  {
+   "n": 33,
+   "id": 23,
+   "frames": 600,
+   "first": 25479,
+   "route": null,
+   "title": "Med hatten som faldskærm",
+   "episode": 24,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 849.3,
+    "stories": 30,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 19
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 849.3,
+    "duration": 0
+   },
+   "entry": {
+    "from": 18,
+    "length": 3.2365898059162275
+   },
+   "wall": 1800000849300,
+   "bonus": false
+  },
+  {
+   "n": 33,
+   "id": 19,
+   "frames": 169,
+   "first": 26079,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 703.9999990463257,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 604.9999951124191,
+      "y": 810.4000098109245,
+      "s": 1.48,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 494.9999907414118,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1513,
+      "y": 805,
+      "s": 1.41,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "salute",
+    "story": 24,
+    "seconds": 5.644330460676372
+   },
+   "title": "Med hatten som faldskærm",
+   "episode": 24,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 869.3,
+    "stories": 31,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 24
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 656
+    },
+    "kind": "",
+    "start": 849.3,
+    "duration": 0
+   },
+   "entry": {
+    "from": 23,
+    "length": 5.644330460676372
+   },
+   "wall": 1800000869300,
+   "bonus": false
+  },
+  {
+   "n": 34,
+   "id": 19,
+   "frames": 690,
+   "first": 26248,
+   "route": null,
+   "title": "Kys med flaskepost",
+   "episode": 20,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 874.9333333333333,
+    "stories": 31,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 24
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "meteor",
+    "start": 877.4333333333333,
+    "duration": 18
+   },
+   "entry": {
+    "from": 23,
+    "length": 5.644330460676372
+   },
+   "wall": 1800000874933.3333,
+   "bonus": false
+  },
+  {
+   "n": 34,
+   "id": 20,
+   "frames": 94,
+   "first": 26938,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 521.9999918142954,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 863,
+      "y": 805,
+      "s": 1.41,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 410.99998740355164,
+      "y": 797.0000092784564,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1239.0000203053157,
+      "y": 797.0000092784564,
+      "s": 1.35,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "salute",
+    "story": 20,
+    "seconds": 3.1169237596507764
+   },
+   "title": "Kys med flaskepost",
+   "episode": 20,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 897.9333333333333,
+    "stories": 32,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 20
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "meteor",
+    "start": 877.4333333333333,
+    "duration": 18
+   },
+   "entry": {
+    "from": 19,
+    "length": 3.1169237596507764
+   },
+   "wall": 1800000897933.3333,
+   "bonus": false
+  },
+  {
+   "n": 35,
+   "id": 20,
+   "frames": 660,
+   "first": 27032,
+   "route": null,
+   "title": "To på én bølge",
+   "episode": 21,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 901.0666666666666,
+    "stories": 32,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 20
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 901.0666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 19,
+    "length": 3.1169237596507764
+   },
+   "wall": 1800000901066.6667,
+   "bonus": false
+  },
+  {
+   "n": 35,
+   "id": 46,
+   "frames": 164,
+   "first": 27692,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 684.5999982754389,
+      "y": 797.0000092784564,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 394.99998676776886,
+      "y": 797.0000092784564,
+      "s": 1.35,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1142.3000109791756,
+      "y": 756.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1265.0000158548355,
+      "y": 758.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "breeze",
+    "story": 21,
+    "seconds": 5.467768397417154
+   },
+   "title": "To på én bølge",
+   "episode": 21,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 923.0666666666666,
+    "stories": 33,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 21
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 901.0666666666666,
+    "duration": 0
+   },
+   "entry": {
+    "from": 20,
+    "length": 5.467768397417154
+   },
+   "wall": 1800000923066.6667,
+   "bonus": false
+  },
+  {
+   "n": 36,
+   "id": 46,
+   "frames": 450,
+   "first": 27856,
+   "route": null,
+   "title": "Morgengymnastik",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 928.5333333333333,
+    "stories": 33,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 21
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 928.5333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 20,
+    "length": 5.467768397417154
+   },
+   "wall": 1800000928533.3333,
+   "bonus": false
+  },
+  {
+   "n": 36,
+   "id": 21,
+   "frames": 161,
+   "first": 28306,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1142.3000109791756,
+      "y": 756.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1265.0000158548355,
+      "y": 758.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 413.99998752276093,
+      "y": 811.0000098347664,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 794.0000026226044,
+      "y": 811.0000098347664,
+      "s": 1.4136,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "breeze",
+    "story": 0,
+    "seconds": 5.365214502564657
+   },
+   "title": "Morgengymnastik",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 943.5333333333333,
+    "stories": 33,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 21
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 928.5333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 46,
+    "length": 5.365214502564657
+   },
+   "wall": 1800000943533.3333,
+   "bonus": false
+  },
+  {
+   "n": 37,
+   "id": 21,
+   "frames": 690,
+   "first": 28467,
+   "route": null,
+   "title": "En oppustelig redningsmand",
+   "episode": 22,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 948.9,
+    "stories": 33,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 21
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 948.9,
+    "duration": 0
+   },
+   "entry": {
+    "from": 46,
+    "length": 5.365214502564657
+   },
+   "wall": 1800000948900,
+   "bonus": false
+  },
+  {
+   "n": 37,
+   "id": 27,
+   "frames": 104,
+   "first": 29157,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 686.9999983708063,
+      "y": 811.0000098347664,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 998.0000107288361,
+      "y": 811.0000098347664,
+      "s": 1.4136,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 362.999985496203,
+      "y": 776.0000084439914,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 546,
+      "y": 799,
+      "s": 1.48,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 22,
+    "seconds": 3.4783810854587
+   },
+   "title": "En oppustelig redningsmand",
+   "episode": 22,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 971.9,
+    "stories": 34,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 22
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 948.9,
+    "duration": 0
+   },
+   "entry": {
+    "from": 21,
+    "length": 3.4783810854587
+   },
+   "wall": 1800000971900,
+   "bonus": false
+  },
+  {
+   "n": 38,
+   "id": 27,
+   "frames": 690,
+   "first": 29261,
+   "route": null,
+   "title": "Kani på højkant",
+   "episode": 28,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 975.3666666666667,
+    "stories": 34,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 22
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 975.3666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 21,
+    "length": 3.4783810854587
+   },
+   "wall": 1800000975366.6667,
+   "bonus": false
+  },
+  {
+   "n": 38,
+   "id": 25,
+   "frames": 125,
+   "first": 29951,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 693.0912249604103,
+      "y": 799.0000093579292,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 584.9862060546875,
+      "y": 790,
+      "s": 1.48,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 324.99998398621875,
+      "y": 781.0000086426735,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1180.0000179608664,
+      "y": 807.0000096758206,
+      "s": 1.48,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "breeze",
+    "story": 28,
+    "seconds": 4.158291094851476
+   },
+   "title": "Kani på højkant",
+   "episode": 28,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 998.3666666666667,
+    "stories": 35,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 28
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 975.3666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 27,
+    "length": 4.158291094851476
+   },
+   "wall": 1800000998366.6667,
+   "bonus": false
+  },
+  {
+   "n": 39,
+   "id": 25,
+   "frames": 630,
+   "first": 30076,
+   "route": null,
+   "title": "Prosit, solsikke!",
+   "episode": 26,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1002.5333333333333,
+    "stories": 35,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 28
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1002.5333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 27,
+    "length": 4.158291094851476
+   },
+   "wall": 1800001002533.3333,
+   "bonus": false
+  },
+  {
+   "n": 39,
+   "id": 26,
+   "frames": 118,
+   "first": 30706,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 786.0000023047129,
+      "y": 793.0000091195107,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 936.0000082651774,
+      "y": 802.0000094771385,
+      "s": 1.48,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 317.99998370806367,
+      "y": 779.0000085632007,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 415.9999876022339,
+      "y": 786.0000088413556,
+      "s": 1.48,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 26,
+    "seconds": 3.916792118718322
+   },
+   "title": "Prosit, solsikke!",
+   "episode": 26,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1023.5333333333333,
+    "stories": 36,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 26
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1002.5333333333333,
+    "duration": 0
+   },
+   "entry": {
+    "from": 25,
+    "length": 3.916792118718322
+   },
+   "wall": 1800001023533.3333,
+   "bonus": false
+  },
+  {
+   "n": 40,
+   "id": 26,
+   "frames": 690,
+   "first": 30824,
+   "route": null,
+   "title": "Den fjerde vindklokke",
+   "episode": 27,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1027.4666666666667,
+    "stories": 36,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 26
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1027.4666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 25,
+    "length": 3.916792118718322
+   },
+   "wall": 1800001027466.6667,
+   "bonus": false
+  },
+  {
+   "n": 40,
+   "id": 24,
+   "frames": 162,
+   "first": 31514,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 777.000001947085,
+      "y": 819.0000101526578,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 999.0000107685725,
+      "y": 815.0000099937122,
+      "s": 1.48,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1510.0000310738883,
+      "y": 768.0000081260998,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 805.0000030597051,
+      "y": 834.0000107487042,
+      "s": 1.48,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "dance",
+    "story": 27,
+    "seconds": 5.389514379559604
+   },
+   "title": "Den fjerde vindklokke",
+   "episode": 27,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1050.4666666666667,
+    "stories": 37,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 27
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1027.4666666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 26,
+    "length": 5.389514379559604
+   },
+   "wall": 1800001050466.6667,
+   "bonus": false
+  },
+  {
+   "n": 41,
+   "id": 24,
+   "frames": 660,
+   "first": 31676,
+   "route": null,
+   "title": "Papirkrabber på stribe",
+   "episode": 25,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1055.8666666666668,
+    "stories": 37,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 27
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1055.8666666666668,
+    "duration": 0
+   },
+   "entry": {
+    "from": 26,
+    "length": 5.389514379559604
+   },
+   "wall": 1800001055866.6667,
+   "bonus": false
+  },
+  {
+   "n": 41,
+   "id": 28,
+   "frames": 170,
+   "first": 32336,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 761.0000013113022,
+      "y": 804.0000095566113,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1559.0000330209732,
+      "y": 793.0000091195107,
+      "s": 1.48,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1543.0000323851905,
+      "y": 778.0000085234642,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 1620.1000354488692,
+      "y": 815.0000099937122,
+      "s": 1.48,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 25,
+    "seconds": 5.652829484927076
+   },
+   "title": "Papirkrabber på stribe",
+   "episode": 25,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1077.8666666666668,
+    "stories": 38,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 25
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1055.8666666666668,
+    "duration": 0
+   },
+   "entry": {
+    "from": 24,
+    "length": 5.652829484927076
+   },
+   "wall": 1800001077866.6667,
+   "bonus": false
+  },
+  {
+   "n": 42,
+   "id": 28,
+   "frames": 690,
+   "first": 32506,
+   "route": null,
+   "title": "Skyggeteater ved templet",
+   "episode": 29,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1083.5333333333335,
+    "stories": 38,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 25
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1083.5333333333335,
+    "duration": 0
+   },
+   "entry": {
+    "from": 24,
+    "length": 5.652829484927076
+   },
+   "wall": 1800001083533.3333,
+   "bonus": false
+  },
+  {
+   "n": 42,
+   "id": 50,
+   "frames": 59,
+   "first": 33196,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 768.0000015894572,
+      "y": 795.0000091989834,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 919.000007589658,
+      "y": 814.0000099539757,
+      "s": 1.48,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 659.3000109791756,
+      "y": 822.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 782.0000158548355,
+      "y": 824.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 29,
+    "seconds": 1.9828120746472337
+   },
+   "title": "Skyggeteater ved templet",
+   "episode": 29,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1106.5333333333335,
+    "stories": 39,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 29
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1083.5333333333335,
+    "duration": 0
+   },
+   "entry": {
+    "from": 28,
+    "length": 1.9828120746472337
+   },
+   "wall": 1800001106533.3333,
+   "bonus": false
+  },
+  {
+   "n": 43,
+   "id": 50,
+   "frames": 360,
+   "first": 33255,
+   "route": null,
+   "title": "Et åndehul",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1108.5000000000002,
+    "stories": 39,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 29
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1108.5000000000002,
+    "duration": 0
+   },
+   "entry": {
+    "from": 28,
+    "length": 1.9828120746472337
+   },
+   "wall": 1800001108500,
+   "bonus": false
+  },
+  {
+   "n": 43,
+   "id": 29,
+   "frames": 81,
+   "first": 33615,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 659.3000109791756,
+      "y": 822.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 782.0000158548355,
+      "y": 824.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 414.99998756249744,
+      "y": 767.0000080863636,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 695.9999987284342,
+      "y": 804.0000095566113,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 0,
+    "seconds": 2.7135064051395315
+   },
+   "title": "Et åndehul",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1120.5000000000002,
+    "stories": 39,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 29
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1108.5000000000002,
+    "duration": 0
+   },
+   "entry": {
+    "from": 50,
+    "length": 2.7135064051395315
+   },
+   "wall": 1800001120500,
+   "bonus": false
+  },
+  {
+   "n": 44,
+   "id": 29,
+   "frames": 630,
+   "first": 33696,
+   "route": null,
+   "title": "Ildfluernes dans",
+   "episode": 30,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1123.2000000000003,
+    "stories": 39,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 29
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1123.2000000000003,
+    "duration": 0
+   },
+   "entry": {
+    "from": 50,
+    "length": 2.7135064051395315
+   },
+   "wall": 1800001123200,
+   "bonus": false
+  },
+  {
+   "n": 44,
+   "id": 30,
+   "frames": 156,
+   "first": 34326,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 870.0000056425729,
+      "y": 817.000010073185,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1228.000019868215,
+      "y": 834.0000107487042,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 350.99998501936585,
+      "y": 779.0000085632007,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 411.47998742262524,
+      "y": 808.0000097155571,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "wait",
+    "story": 30,
+    "seconds": 5.2115642892316
+   },
+   "title": "Ildfluernes dans",
+   "episode": 30,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1144.2000000000003,
+    "stories": 40,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 30
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1123.2000000000003,
+    "duration": 0
+   },
+   "entry": {
+    "from": 29,
+    "length": 5.2115642892316
+   },
+   "wall": 1800001144200,
+   "bonus": false
+  },
+  {
+   "n": 45,
+   "id": 30,
+   "frames": 570,
+   "first": 34482,
+   "route": null,
+   "title": "Det sidste hop",
+   "episode": 31,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1149.4000000000003,
+    "stories": 40,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 30
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1149.4000000000003,
+    "duration": 0
+   },
+   "entry": {
+    "from": 29,
+    "length": 5.2115642892316
+   },
+   "wall": 1800001149400,
+   "bonus": false
+  },
+  {
+   "n": 45,
+   "id": 31,
+   "frames": 105,
+   "first": 35052,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1386.7200261751811,
+      "y": 784.3889694059008,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 1185.1200181643167,
+      "y": 852.00001146396,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 994.4440105875333,
+      "y": 781.0000086426735,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1275.8200217684112,
+      "y": 785.5000088214874,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 31,
+    "seconds": 3.4973516812806285
+   },
+   "title": "Det sidste hop",
+   "episode": 31,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1168.4000000000003,
+    "stories": 41,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 31
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1149.4000000000003,
+    "duration": 0
+   },
+   "entry": {
+    "from": 30,
+    "length": 3.4973516812806285
+   },
+   "wall": 1800001168400,
+   "bonus": false
+  },
+  {
+   "n": 46,
+   "id": 31,
+   "frames": 630,
+   "first": 35157,
+   "route": null,
+   "title": "En kort genvej",
+   "episode": 32,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1171.9000000000003,
+    "stories": 41,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 31
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1171.9000000000003,
+    "duration": 0
+   },
+   "entry": {
+    "from": 30,
+    "length": 3.4973516812806285
+   },
+   "wall": 1800001171900,
+   "bonus": false
+  },
+  {
+   "n": 46,
+   "id": 32,
+   "frames": 111,
+   "first": 35787,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1002.2600108981131,
+      "y": 781.0000086426735,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1236.7400202155113,
+      "y": 785.5000088214874,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 571.999993801117,
+      "y": 768.0000081260998,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 993.0000105301539,
+      "y": 852.00001146396,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "salute",
+    "story": 32,
+    "seconds": 3.7082119623317427
+   },
+   "title": "En kort genvej",
+   "episode": 32,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1192.9000000000003,
+    "stories": 42,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 32
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1171.9000000000003,
+    "duration": 0
+   },
+   "entry": {
+    "from": 31,
+    "length": 3.7082119623317427
+   },
+   "wall": 1800001192900,
+   "bonus": false
+  },
+  {
+   "n": 47,
+   "id": 32,
+   "frames": 660,
+   "first": 35898,
+   "route": null,
+   "title": "En ræv for meget",
+   "episode": 33,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1196.6000000000004,
+    "stories": 42,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 32
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1196.6000000000004,
+    "duration": 0
+   },
+   "entry": {
+    "from": 31,
+    "length": 3.7082119623317427
+   },
+   "wall": 1800001196600,
+   "bonus": false
+  },
+  {
+   "n": 47,
+   "id": 33,
+   "frames": 108,
+   "first": 36558,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1025.0000118017197,
+      "y": 789.0000089605649,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 993.0000105301539,
+      "y": 852.00001146396,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 611.9999953905741,
+      "y": 773.0000083247821,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 827.0000039339066,
+      "y": 850.0000113844872,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "dance",
+    "story": 33,
+    "seconds": 3.613479710398385
+   },
+   "title": "En ræv for meget",
+   "episode": 33,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1218.6000000000004,
+    "stories": 43,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 33
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1196.6000000000004,
+    "duration": 0
+   },
+   "entry": {
+    "from": 32,
+    "length": 3.613479710398385
+   },
+   "wall": 1800001218600,
+   "bonus": false
+  },
+  {
+   "n": 48,
+   "id": 33,
+   "frames": 630,
+   "first": 36666,
+   "route": null,
+   "title": "Flyvende pandekager",
+   "episode": 34,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1222.2000000000003,
+    "stories": 43,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 33
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1222.2000000000003,
+    "duration": 0
+   },
+   "entry": {
+    "from": 32,
+    "length": 3.613479710398385
+   },
+   "wall": 1800001222200,
+   "bonus": false
+  },
+  {
+   "n": 48,
+   "id": 34,
+   "frames": 110,
+   "first": 37296,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 1140.0000163714092,
+      "y": 821.0000102321308,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 695.9999987284342,
+      "y": 850.0000113844872,
+      "s": 1.24,
+      "dir": 1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1543.0000323851905,
+      "y": 772.0000082850456,
+      "s": 1.07,
+      "dir": -1
+     },
+     "crab": {
+      "x": 1190.0000183582306,
+      "y": 817.000010073185,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "breeze",
+    "story": 34,
+    "seconds": 3.6824136836722614
+   },
+   "title": "Flyvende pandekager",
+   "episode": 34,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1243.2000000000003,
+    "stories": 44,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 34
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1222.2000000000003,
+    "duration": 0
+   },
+   "entry": {
+    "from": 33,
+    "length": 3.6824136836722614
+   },
+   "wall": 1800001243200,
+   "bonus": false
+  },
+  {
+   "n": 49,
+   "id": 34,
+   "frames": 750,
+   "first": 37406,
+   "route": null,
+   "title": "Med stjernerne hjem",
+   "episode": 35,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 1246.866666666667,
+    "stories": 44,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 34
+   },
+   "sky": {
+    "next": {
+     "whale": 1019,
+     "aurora": 1456,
+     "meteor": 2223
+    },
+    "kind": "",
+    "start": 1246.866666666667,
+    "duration": 0
+   },
+   "entry": {
+    "from": 33,
+    "length": 3.6824136836722614
+   },
+   "wall": 1800001246866.6667,
+   "bonus": false
+  },
+  {
+   "n": 50,
+   "id": 47,
+   "frames": 510,
+   "first": 38156,
+   "route": null,
+   "title": "Sommerfuglen",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 17997,
+    "stories": 45,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 35
+   },
+   "sky": {
+    "next": {
+     "whale": 17921,
+     "aurora": 18494,
+     "meteor": 17893
+    },
+    "kind": "",
+    "start": 17997,
+    "duration": 0
+   },
+   "entry": null,
+   "wall": 1800519671866.6667,
+   "bonus": true
+  },
+  {
+   "n": 50,
+   "id": 49,
+   "frames": 82,
+   "first": 38666,
+   "route": {
+    "a": {
+     "girl": {
+      "x": 753.3000109791756,
+      "y": 792.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 876.0000158548355,
+      "y": 794.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "b": {
+     "girl": {
+      "x": 1004.3000109791756,
+      "y": 805.0000095963478,
+      "s": 1.07,
+      "dir": 1
+     },
+     "crab": {
+      "x": 1127.0000158548355,
+      "y": 807.4000096917152,
+      "s": 1.24,
+      "dir": -1
+     }
+    },
+    "age": 0,
+    "jumpOff": null,
+    "style": "stroll",
+    "story": 0,
+    "seconds": 2.7185990492863255
+   },
+   "title": "Sommerfuglen",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 18014,
+    "stories": 45,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 35
+   },
+   "sky": {
+    "next": {
+     "whale": 17921,
+     "aurora": 18494,
+     "meteor": 17893
+    },
+    "kind": "",
+    "start": 17997,
+    "duration": 0
+   },
+   "entry": {
+    "from": 47,
+    "length": 2.7185990492863255
+   },
+   "wall": 1800519688866.6667,
+   "bonus": true
+  },
+  {
+   "n": 51,
+   "id": 49,
+   "frames": 540,
+   "first": 38748,
+   "route": null,
+   "title": "Langs vandkanten",
+   "episode": 0,
+   "book": {
+    "schema": 6,
+    "revision": 0,
+    "birth": 1800000000000,
+    "offset": 7,
+    "seconds": 18016.733333333334,
+    "stories": 45,
+    "boot": 324.79999999999995,
+    "crown": 745.5333333333333,
+    "castle": 218.16666666666666,
+    "builds": 1,
+    "shell": 23,
+    "boat": 78.43333333333334,
+    "glow": 160.46666666666667,
+    "letterAt": 1800000078433.3333,
+    "next": 35
+   },
+   "sky": {
+    "next": {
+     "whale": 17921,
+     "aurora": 18494,
+     "meteor": 17893
+    },
+    "kind": "",
+    "start": 18016.733333333334,
+    "duration": 0
+   },
+   "entry": {
+    "from": 47,
+    "length": 2.7185990492863255
+   },
+   "wall": 1800519691600,
+   "bonus": true
+  }
+ ],
+ "groups": [
+  {
+   "k": 1,
+   "n": 1,
+   "walk": false,
+   "first": 0,
+   "local": 0,
+   "count": 180,
+   "end": 6,
+   "filename": "001.jpg"
+  },
+  {
+   "k": 2,
+   "n": 1,
+   "walk": false,
+   "first": 180,
+   "local": 180,
+   "count": 180,
+   "end": 12,
+   "filename": "002.jpg"
+  },
+  {
+   "k": 3,
+   "n": 1,
+   "walk": false,
+   "first": 360,
+   "local": 360,
+   "count": 150,
+   "end": 17,
+   "filename": "003.jpg"
+  },
+  {
+   "k": 4,
+   "n": 1,
+   "walk": false,
+   "first": 510,
+   "local": 510,
+   "count": 180,
+   "end": 23,
+   "filename": "004.jpg"
+  },
+  {
+   "k": 5,
+   "n": 1,
+   "walk": true,
+   "first": 690,
+   "local": 0,
+   "count": 89,
+   "end": 25.966666666666665,
+   "filename": "005.jpg"
+  },
+  {
+   "k": 6,
+   "n": 2,
+   "walk": false,
+   "first": 779,
+   "local": 0,
+   "count": 180,
+   "end": 31.966666666666665,
+   "filename": "006.jpg"
+  },
+  {
+   "k": 7,
+   "n": 2,
+   "walk": false,
+   "first": 959,
+   "local": 180,
+   "count": 180,
+   "end": 37.96666666666667,
+   "filename": "007.jpg"
+  },
+  {
+   "k": 8,
+   "n": 2,
+   "walk": false,
+   "first": 1139,
+   "local": 360,
+   "count": 180,
+   "end": 43.96666666666667,
+   "filename": "008.jpg"
+  },
+  {
+   "k": 9,
+   "n": 2,
+   "walk": false,
+   "first": 1319,
+   "local": 540,
+   "count": 180,
+   "end": 49.96666666666667,
+   "filename": "009.jpg"
+  },
+  {
+   "k": 10,
+   "n": 2,
+   "walk": true,
+   "first": 1499,
+   "local": 0,
+   "count": 104,
+   "end": 53.43333333333333,
+   "filename": "010.jpg"
+  },
+  {
+   "k": 11,
+   "n": 3,
+   "walk": false,
+   "first": 1603,
+   "local": 0,
+   "count": 180,
+   "end": 59.43333333333333,
+   "filename": "011.jpg"
+  },
+  {
+   "k": 12,
+   "n": 3,
+   "walk": false,
+   "first": 1783,
+   "local": 180,
+   "count": 210,
+   "end": 66.43333333333334,
+   "filename": "012.jpg"
+  },
+  {
+   "k": 13,
+   "n": 3,
+   "walk": false,
+   "first": 1993,
+   "local": 390,
+   "count": 180,
+   "end": 72.43333333333334,
+   "filename": "013.jpg"
+  },
+  {
+   "k": 14,
+   "n": 3,
+   "walk": false,
+   "first": 2173,
+   "local": 570,
+   "count": 180,
+   "end": 78.43333333333334,
+   "filename": "014.jpg"
+  },
+  {
+   "k": 15,
+   "n": 3,
+   "walk": true,
+   "first": 2353,
+   "local": 0,
+   "count": 82,
+   "end": 81.16666666666667,
+   "filename": "015.jpg"
+  },
+  {
+   "k": 16,
+   "n": 4,
+   "walk": false,
+   "first": 2435,
+   "local": 0,
+   "count": 180,
+   "end": 87.16666666666667,
+   "filename": "016.jpg"
+  },
+  {
+   "k": 17,
+   "n": 4,
+   "walk": false,
+   "first": 2615,
+   "local": 180,
+   "count": 180,
+   "end": 93.16666666666667,
+   "filename": "017.jpg"
+  },
+  {
+   "k": 18,
+   "n": 4,
+   "walk": false,
+   "first": 2795,
+   "local": 360,
+   "count": 180,
+   "end": 99.16666666666667,
+   "filename": "018.jpg"
+  },
+  {
+   "k": 19,
+   "n": 4,
+   "walk": false,
+   "first": 2975,
+   "local": 540,
+   "count": 180,
+   "end": 105.16666666666667,
+   "filename": "019.jpg"
+  },
+  {
+   "k": 20,
+   "n": 4,
+   "walk": true,
+   "first": 3155,
+   "local": 0,
+   "count": 57,
+   "end": 107.06666666666666,
+   "filename": "020.jpg"
+  },
+  {
+   "k": 21,
+   "n": 5,
+   "walk": false,
+   "first": 3212,
+   "local": 0,
+   "count": 210,
+   "end": 114.06666666666666,
+   "filename": "021.jpg"
+  },
+  {
+   "k": 22,
+   "n": 5,
+   "walk": false,
+   "first": 3422,
+   "local": 210,
+   "count": 180,
+   "end": 120.06666666666666,
+   "filename": "022.jpg"
+  },
+  {
+   "k": 23,
+   "n": 5,
+   "walk": false,
+   "first": 3602,
+   "local": 390,
+   "count": 210,
+   "end": 127.06666666666666,
+   "filename": "023.jpg"
+  },
+  {
+   "k": 24,
+   "n": 5,
+   "walk": false,
+   "first": 3812,
+   "local": 600,
+   "count": 180,
+   "end": 133.06666666666666,
+   "filename": "024.jpg"
+  },
+  {
+   "k": 25,
+   "n": 5,
+   "walk": true,
+   "first": 3992,
+   "local": 0,
+   "count": 72,
+   "end": 135.46666666666667,
+   "filename": "025.jpg"
+  },
+  {
+   "k": 26,
+   "n": 6,
+   "walk": false,
+   "first": 4064,
+   "local": 0,
+   "count": 180,
+   "end": 141.46666666666667,
+   "filename": "026.jpg"
+  },
+  {
+   "k": 27,
+   "n": 6,
+   "walk": false,
+   "first": 4244,
+   "local": 180,
+   "count": 210,
+   "end": 148.46666666666667,
+   "filename": "027.jpg"
+  },
+  {
+   "k": 28,
+   "n": 6,
+   "walk": false,
+   "first": 4454,
+   "local": 390,
+   "count": 180,
+   "end": 154.46666666666667,
+   "filename": "028.jpg"
+  },
+  {
+   "k": 29,
+   "n": 6,
+   "walk": false,
+   "first": 4634,
+   "local": 570,
+   "count": 180,
+   "end": 160.46666666666667,
+   "filename": "029.jpg"
+  },
+  {
+   "k": 30,
+   "n": 6,
+   "walk": true,
+   "first": 4814,
+   "local": 0,
+   "count": 81,
+   "end": 163.16666666666666,
+   "filename": "030.jpg"
+  },
+  {
+   "k": 31,
+   "n": 7,
+   "walk": false,
+   "first": 4895,
+   "local": 0,
+   "count": 210,
+   "end": 170.16666666666666,
+   "filename": "031.jpg"
+  },
+  {
+   "k": 32,
+   "n": 7,
+   "walk": false,
+   "first": 5105,
+   "local": 210,
+   "count": 210,
+   "end": 177.16666666666666,
+   "filename": "032.jpg"
+  },
+  {
+   "k": 33,
+   "n": 7,
+   "walk": false,
+   "first": 5315,
+   "local": 420,
+   "count": 210,
+   "end": 184.16666666666666,
+   "filename": "033.jpg"
+  },
+  {
+   "k": 34,
+   "n": 7,
+   "walk": false,
+   "first": 5525,
+   "local": 630,
+   "count": 210,
+   "end": 191.16666666666666,
+   "filename": "034.jpg"
+  },
+  {
+   "k": 35,
+   "n": 7,
+   "walk": true,
+   "first": 5735,
+   "local": 0,
+   "count": 90,
+   "end": 194.16666666666666,
+   "filename": "035.jpg"
+  },
+  {
+   "k": 36,
+   "n": 8,
+   "walk": false,
+   "first": 5825,
+   "local": 0,
+   "count": 180,
+   "end": 200.16666666666666,
+   "filename": "036.jpg"
+  },
+  {
+   "k": 37,
+   "n": 8,
+   "walk": false,
+   "first": 6005,
+   "local": 180,
+   "count": 180,
+   "end": 206.16666666666666,
+   "filename": "037.jpg"
+  },
+  {
+   "k": 38,
+   "n": 8,
+   "walk": false,
+   "first": 6185,
+   "local": 360,
+   "count": 180,
+   "end": 212.16666666666666,
+   "filename": "038.jpg"
+  },
+  {
+   "k": 39,
+   "n": 8,
+   "walk": false,
+   "first": 6365,
+   "local": 540,
+   "count": 180,
+   "end": 218.16666666666666,
+   "filename": "039.jpg"
+  },
+  {
+   "k": 40,
+   "n": 8,
+   "walk": true,
+   "first": 6545,
+   "local": 0,
+   "count": 134,
+   "end": 222.63333333333333,
+   "filename": "040.jpg"
+  },
+  {
+   "k": 41,
+   "n": 9,
+   "walk": false,
+   "first": 6679,
+   "local": 0,
+   "count": 180,
+   "end": 228.63333333333333,
+   "filename": "041.jpg"
+  },
+  {
+   "k": 42,
+   "n": 9,
+   "walk": false,
+   "first": 6859,
+   "local": 180,
+   "count": 180,
+   "end": 234.63333333333333,
+   "filename": "042.jpg"
+  },
+  {
+   "k": 43,
+   "n": 9,
+   "walk": false,
+   "first": 7039,
+   "local": 360,
+   "count": 180,
+   "end": 240.63333333333333,
+   "filename": "043.jpg"
+  },
+  {
+   "k": 44,
+   "n": 9,
+   "walk": false,
+   "first": 7219,
+   "local": 540,
+   "count": 180,
+   "end": 246.63333333333333,
+   "filename": "044.jpg"
+  },
+  {
+   "k": 45,
+   "n": 9,
+   "walk": true,
+   "first": 7399,
+   "local": 0,
+   "count": 121,
+   "end": 250.66666666666666,
+   "filename": "045.jpg"
+  },
+  {
+   "k": 46,
+   "n": 10,
+   "walk": false,
+   "first": 7520,
+   "local": 0,
+   "count": 180,
+   "end": 256.6666666666667,
+   "filename": "046.jpg"
+  },
+  {
+   "k": 47,
+   "n": 10,
+   "walk": false,
+   "first": 7700,
+   "local": 180,
+   "count": 180,
+   "end": 262.6666666666667,
+   "filename": "047.jpg"
+  },
+  {
+   "k": 48,
+   "n": 10,
+   "walk": false,
+   "first": 7880,
+   "local": 360,
+   "count": 150,
+   "end": 267.6666666666667,
+   "filename": "048.jpg"
+  },
+  {
+   "k": 49,
+   "n": 10,
+   "walk": false,
+   "first": 8030,
+   "local": 510,
+   "count": 180,
+   "end": 273.6666666666667,
+   "filename": "049.jpg"
+  },
+  {
+   "k": 50,
+   "n": 10,
+   "walk": true,
+   "first": 8210,
+   "local": 0,
+   "count": 114,
+   "end": 277.46666666666664,
+   "filename": "050.jpg"
+  },
+  {
+   "k": 51,
+   "n": 11,
+   "walk": false,
+   "first": 8324,
+   "local": 0,
+   "count": 180,
+   "end": 283.46666666666664,
+   "filename": "051.jpg"
+  },
+  {
+   "k": 52,
+   "n": 11,
+   "walk": false,
+   "first": 8504,
+   "local": 180,
+   "count": 210,
+   "end": 290.46666666666664,
+   "filename": "052.jpg"
+  },
+  {
+   "k": 53,
+   "n": 11,
+   "walk": false,
+   "first": 8714,
+   "local": 390,
+   "count": 180,
+   "end": 296.46666666666664,
+   "filename": "053.jpg"
+  },
+  {
+   "k": 54,
+   "n": 11,
+   "walk": true,
+   "first": 8894,
+   "local": 0,
+   "count": 130,
+   "end": 300.8,
+   "filename": "054.jpg"
+  },
+  {
+   "k": 55,
+   "n": 12,
+   "walk": false,
+   "first": 9024,
+   "local": 0,
+   "count": 180,
+   "end": 306.8,
+   "filename": "055.jpg"
+  },
+  {
+   "k": 56,
+   "n": 12,
+   "walk": false,
+   "first": 9204,
+   "local": 180,
+   "count": 180,
+   "end": 312.8,
+   "filename": "056.jpg"
+  },
+  {
+   "k": 57,
+   "n": 12,
+   "walk": false,
+   "first": 9384,
+   "local": 360,
+   "count": 180,
+   "end": 318.8,
+   "filename": "057.jpg"
+  },
+  {
+   "k": 58,
+   "n": 12,
+   "walk": false,
+   "first": 9564,
+   "local": 540,
+   "count": 180,
+   "end": 324.8,
+   "filename": "058.jpg"
+  },
+  {
+   "k": 59,
+   "n": 12,
+   "walk": true,
+   "first": 9744,
+   "local": 0,
+   "count": 80,
+   "end": 327.46666666666664,
+   "filename": "059.jpg"
+  },
+  {
+   "k": 60,
+   "n": 13,
+   "walk": false,
+   "first": 9824,
+   "local": 0,
+   "count": 180,
+   "end": 333.46666666666664,
+   "filename": "060.jpg"
+  },
+  {
+   "k": 61,
+   "n": 13,
+   "walk": false,
+   "first": 10004,
+   "local": 180,
+   "count": 150,
+   "end": 338.46666666666664,
+   "filename": "061.jpg"
+  },
+  {
+   "k": 62,
+   "n": 13,
+   "walk": false,
+   "first": 10154,
+   "local": 330,
+   "count": 180,
+   "end": 344.46666666666664,
+   "filename": "062.jpg"
+  },
+  {
+   "k": 63,
+   "n": 13,
+   "walk": false,
+   "first": 10334,
+   "local": 510,
+   "count": 150,
+   "end": 349.46666666666664,
+   "filename": "063.jpg"
+  },
+  {
+   "k": 64,
+   "n": 13,
+   "walk": true,
+   "first": 10484,
+   "local": 0,
+   "count": 70,
+   "end": 351.8,
+   "filename": "064.jpg"
+  },
+  {
+   "k": 65,
+   "n": 14,
+   "walk": false,
+   "first": 10554,
+   "local": 0,
+   "count": 210,
+   "end": 358.8,
+   "filename": "065.jpg"
+  },
+  {
+   "k": 66,
+   "n": 14,
+   "walk": false,
+   "first": 10764,
+   "local": 210,
+   "count": 180,
+   "end": 364.8,
+   "filename": "066.jpg"
+  },
+  {
+   "k": 67,
+   "n": 14,
+   "walk": false,
+   "first": 10944,
+   "local": 390,
+   "count": 210,
+   "end": 371.8,
+   "filename": "067.jpg"
+  },
+  {
+   "k": 68,
+   "n": 14,
+   "walk": true,
+   "first": 11154,
+   "local": 0,
+   "count": 94,
+   "end": 374.93333333333334,
+   "filename": "068.jpg"
+  },
+  {
+   "k": 69,
+   "n": 15,
+   "walk": false,
+   "first": 11248,
+   "local": 0,
+   "count": 210,
+   "end": 381.93333333333334,
+   "filename": "069.jpg"
+  },
+  {
+   "k": 70,
+   "n": 15,
+   "walk": false,
+   "first": 11458,
+   "local": 210,
+   "count": 180,
+   "end": 387.93333333333334,
+   "filename": "070.jpg"
+  },
+  {
+   "k": 71,
+   "n": 15,
+   "walk": false,
+   "first": 11638,
+   "local": 390,
+   "count": 210,
+   "end": 394.93333333333334,
+   "filename": "071.jpg"
+  },
+  {
+   "k": 72,
+   "n": 15,
+   "walk": false,
+   "first": 11848,
+   "local": 600,
+   "count": 180,
+   "end": 400.93333333333334,
+   "filename": "072.jpg"
+  },
+  {
+   "k": 73,
+   "n": 15,
+   "walk": true,
+   "first": 12028,
+   "local": 0,
+   "count": 124,
+   "end": 405.06666666666666,
+   "filename": "073.jpg"
+  },
+  {
+   "k": 74,
+   "n": 16,
+   "walk": false,
+   "first": 12152,
+   "local": 0,
+   "count": 210,
+   "end": 412.06666666666666,
+   "filename": "074.jpg"
+  },
+  {
+   "k": 75,
+   "n": 16,
+   "walk": false,
+   "first": 12362,
+   "local": 210,
+   "count": 180,
+   "end": 418.06666666666666,
+   "filename": "075.jpg"
+  },
+  {
+   "k": 76,
+   "n": 16,
+   "walk": true,
+   "first": 12542,
+   "local": 0,
+   "count": 58,
+   "end": 420,
+   "filename": "076.jpg"
+  },
+  {
+   "k": 77,
+   "n": 17,
+   "walk": false,
+   "first": 12600,
+   "local": 0,
+   "count": 210,
+   "end": 427,
+   "filename": "077.jpg"
+  },
+  {
+   "k": 78,
+   "n": 17,
+   "walk": false,
+   "first": 12810,
+   "local": 210,
+   "count": 210,
+   "end": 434,
+   "filename": "078.jpg"
+  },
+  {
+   "k": 79,
+   "n": 17,
+   "walk": false,
+   "first": 13020,
+   "local": 420,
+   "count": 210,
+   "end": 441,
+   "filename": "079.jpg"
+  },
+  {
+   "k": 80,
+   "n": 17,
+   "walk": true,
+   "first": 13230,
+   "local": 0,
+   "count": 101,
+   "end": 444.3666666666667,
+   "filename": "080.jpg"
+  },
+  {
+   "k": 81,
+   "n": 18,
+   "walk": false,
+   "first": 13331,
+   "local": 0,
+   "count": 180,
+   "end": 450.3666666666667,
+   "filename": "081.jpg"
+  },
+  {
+   "k": 82,
+   "n": 18,
+   "walk": false,
+   "first": 13511,
+   "local": 180,
+   "count": 210,
+   "end": 457.3666666666667,
+   "filename": "082.jpg"
+  },
+  {
+   "k": 83,
+   "n": 18,
+   "walk": false,
+   "first": 13721,
+   "local": 390,
+   "count": 180,
+   "end": 463.3666666666667,
+   "filename": "083.jpg"
+  },
+  {
+   "k": 84,
+   "n": 18,
+   "walk": false,
+   "first": 13901,
+   "local": 570,
+   "count": 180,
+   "end": 469.3666666666667,
+   "filename": "084.jpg"
+  },
+  {
+   "k": 85,
+   "n": 18,
+   "walk": true,
+   "first": 14081,
+   "local": 0,
+   "count": 59,
+   "end": 471.3333333333333,
+   "filename": "085.jpg"
+  },
+  {
+   "k": 86,
+   "n": 19,
+   "walk": false,
+   "first": 14140,
+   "local": 0,
+   "count": 180,
+   "end": 477.3333333333333,
+   "filename": "086.jpg"
+  },
+  {
+   "k": 87,
+   "n": 19,
+   "walk": false,
+   "first": 14320,
+   "local": 180,
+   "count": 180,
+   "end": 483.3333333333333,
+   "filename": "087.jpg"
+  },
+  {
+   "k": 88,
+   "n": 19,
+   "walk": false,
+   "first": 14500,
+   "local": 360,
+   "count": 180,
+   "end": 489.3333333333333,
+   "filename": "088.jpg"
+  },
+  {
+   "k": 89,
+   "n": 19,
+   "walk": false,
+   "first": 14680,
+   "local": 540,
+   "count": 180,
+   "end": 495.3333333333333,
+   "filename": "089.jpg"
+  },
+  {
+   "k": 90,
+   "n": 19,
+   "walk": true,
+   "first": 14860,
+   "local": 0,
+   "count": 72,
+   "end": 497.73333333333335,
+   "filename": "090.jpg"
+  },
+  {
+   "k": 91,
+   "n": 20,
+   "walk": false,
+   "first": 14932,
+   "local": 0,
+   "count": 210,
+   "end": 504.73333333333335,
+   "filename": "091.jpg"
+  },
+  {
+   "k": 92,
+   "n": 20,
+   "walk": false,
+   "first": 15142,
+   "local": 210,
+   "count": 180,
+   "end": 510.73333333333335,
+   "filename": "092.jpg"
+  },
+  {
+   "k": 93,
+   "n": 20,
+   "walk": false,
+   "first": 15322,
+   "local": 390,
+   "count": 210,
+   "end": 517.7333333333333,
+   "filename": "093.jpg"
+  },
+  {
+   "k": 94,
+   "n": 20,
+   "walk": true,
+   "first": 15532,
+   "local": 0,
+   "count": 110,
+   "end": 521.4,
+   "filename": "094.jpg"
+  },
+  {
+   "k": 95,
+   "n": 21,
+   "walk": false,
+   "first": 15642,
+   "local": 0,
+   "count": 180,
+   "end": 527.4,
+   "filename": "095.jpg"
+  },
+  {
+   "k": 96,
+   "n": 21,
+   "walk": false,
+   "first": 15822,
+   "local": 180,
+   "count": 150,
+   "end": 532.4,
+   "filename": "096.jpg"
+  },
+  {
+   "k": 97,
+   "n": 21,
+   "walk": false,
+   "first": 15972,
+   "local": 330,
+   "count": 180,
+   "end": 538.4,
+   "filename": "097.jpg"
+  },
+  {
+   "k": 98,
+   "n": 21,
+   "walk": false,
+   "first": 16152,
+   "local": 510,
+   "count": 150,
+   "end": 543.4,
+   "filename": "098.jpg"
+  },
+  {
+   "k": 99,
+   "n": 21,
+   "walk": true,
+   "first": 16302,
+   "local": 0,
+   "count": 138,
+   "end": 548,
+   "filename": "099.jpg"
+  },
+  {
+   "k": 100,
+   "n": 22,
+   "walk": false,
+   "first": 16440,
+   "local": 0,
+   "count": 210,
+   "end": 555,
+   "filename": "100.jpg"
+  },
+  {
+   "k": 101,
+   "n": 22,
+   "walk": false,
+   "first": 16650,
+   "local": 210,
+   "count": 210,
+   "end": 562,
+   "filename": "101.jpg"
+  },
+  {
+   "k": 102,
+   "n": 22,
+   "walk": false,
+   "first": 16860,
+   "local": 420,
+   "count": 180,
+   "end": 568,
+   "filename": "102.jpg"
+  },
+  {
+   "k": 103,
+   "n": 22,
+   "walk": false,
+   "first": 17040,
+   "local": 600,
+   "count": 210,
+   "end": 575,
+   "filename": "103.jpg"
+  },
+  {
+   "k": 104,
+   "n": 22,
+   "walk": true,
+   "first": 17250,
+   "local": 0,
+   "count": 120,
+   "end": 579,
+   "filename": "104.jpg"
+  },
+  {
+   "k": 105,
+   "n": 22,
+   "walk": true,
+   "first": 17370,
+   "local": 120,
+   "count": 92,
+   "end": 582.0666666666667,
+   "filename": "105.jpg"
+  },
+  {
+   "k": 106,
+   "n": 23,
+   "walk": false,
+   "first": 17462,
+   "local": 0,
+   "count": 180,
+   "end": 588.0666666666667,
+   "filename": "106.jpg"
+  },
+  {
+   "k": 107,
+   "n": 23,
+   "walk": false,
+   "first": 17642,
+   "local": 180,
+   "count": 210,
+   "end": 595.0666666666667,
+   "filename": "107.jpg"
+  },
+  {
+   "k": 108,
+   "n": 23,
+   "walk": false,
+   "first": 17852,
+   "local": 390,
+   "count": 180,
+   "end": 601.0666666666667,
+   "filename": "108.jpg"
+  },
+  {
+   "k": 109,
+   "n": 23,
+   "walk": true,
+   "first": 18032,
+   "local": 0,
+   "count": 56,
+   "end": 602.9333333333333,
+   "filename": "109.jpg"
+  },
+  {
+   "k": 110,
+   "n": 24,
+   "walk": false,
+   "first": 18088,
+   "local": 0,
+   "count": 180,
+   "end": 608.9333333333333,
+   "filename": "110.jpg"
+  },
+  {
+   "k": 111,
+   "n": 24,
+   "walk": false,
+   "first": 18268,
+   "local": 180,
+   "count": 210,
+   "end": 615.9333333333333,
+   "filename": "111.jpg"
+  },
+  {
+   "k": 112,
+   "n": 24,
+   "walk": false,
+   "first": 18478,
+   "local": 390,
+   "count": 180,
+   "end": 621.9333333333333,
+   "filename": "112.jpg"
+  },
+  {
+   "k": 113,
+   "n": 24,
+   "walk": false,
+   "first": 18658,
+   "local": 570,
+   "count": 180,
+   "end": 627.9333333333333,
+   "filename": "113.jpg"
+  },
+  {
+   "k": 114,
+   "n": 24,
+   "walk": true,
+   "first": 18838,
+   "local": 0,
+   "count": 56,
+   "end": 629.8,
+   "filename": "114.jpg"
+  },
+  {
+   "k": 115,
+   "n": 25,
+   "walk": false,
+   "first": 18894,
+   "local": 0,
+   "count": 210,
+   "end": 636.8,
+   "filename": "115.jpg"
+  },
+  {
+   "k": 116,
+   "n": 25,
+   "walk": false,
+   "first": 19104,
+   "local": 210,
+   "count": 180,
+   "end": 642.8,
+   "filename": "116.jpg"
+  },
+  {
+   "k": 117,
+   "n": 25,
+   "walk": false,
+   "first": 19284,
+   "local": 390,
+   "count": 210,
+   "end": 649.8,
+   "filename": "117.jpg"
+  },
+  {
+   "k": 118,
+   "n": 25,
+   "walk": false,
+   "first": 19494,
+   "local": 600,
+   "count": 180,
+   "end": 655.8,
+   "filename": "118.jpg"
+  },
+  {
+   "k": 119,
+   "n": 25,
+   "walk": true,
+   "first": 19674,
+   "local": 0,
+   "count": 104,
+   "end": 659.2666666666667,
+   "filename": "119.jpg"
+  },
+  {
+   "k": 120,
+   "n": 26,
+   "walk": false,
+   "first": 19778,
+   "local": 0,
+   "count": 210,
+   "end": 666.2666666666667,
+   "filename": "120.jpg"
+  },
+  {
+   "k": 121,
+   "n": 26,
+   "walk": false,
+   "first": 19988,
+   "local": 210,
+   "count": 210,
+   "end": 673.2666666666667,
+   "filename": "121.jpg"
+  },
+  {
+   "k": 122,
+   "n": 26,
+   "walk": false,
+   "first": 20198,
+   "local": 420,
+   "count": 210,
+   "end": 680.2666666666667,
+   "filename": "122.jpg"
+  },
+  {
+   "k": 123,
+   "n": 26,
+   "walk": false,
+   "first": 20408,
+   "local": 630,
+   "count": 210,
+   "end": 687.2666666666667,
+   "filename": "123.jpg"
+  },
+  {
+   "k": 124,
+   "n": 26,
+   "walk": true,
+   "first": 20618,
+   "local": 0,
+   "count": 70,
+   "end": 689.6,
+   "filename": "124.jpg"
+  },
+  {
+   "k": 125,
+   "n": 27,
+   "walk": false,
+   "first": 20688,
+   "local": 0,
+   "count": 180,
+   "end": 695.6,
+   "filename": "125.jpg"
+  },
+  {
+   "k": 126,
+   "n": 27,
+   "walk": false,
+   "first": 20868,
+   "local": 180,
+   "count": 180,
+   "end": 701.6,
+   "filename": "126.jpg"
+  },
+  {
+   "k": 127,
+   "n": 27,
+   "walk": false,
+   "first": 21048,
+   "local": 360,
+   "count": 210,
+   "end": 708.6,
+   "filename": "127.jpg"
+  },
+  {
+   "k": 128,
+   "n": 27,
+   "walk": false,
+   "first": 21258,
+   "local": 570,
+   "count": 180,
+   "end": 714.6,
+   "filename": "128.jpg"
+  },
+  {
+   "k": 129,
+   "n": 27,
+   "walk": false,
+   "first": 21438,
+   "local": 750,
+   "count": 180,
+   "end": 720.6,
+   "filename": "129.jpg"
+  },
+  {
+   "k": 130,
+   "n": 27,
+   "walk": true,
+   "first": 21618,
+   "local": 0,
+   "count": 118,
+   "end": 724.5333333333333,
+   "filename": "130.jpg"
+  },
+  {
+   "k": 131,
+   "n": 28,
+   "walk": false,
+   "first": 21736,
+   "local": 0,
+   "count": 210,
+   "end": 731.5333333333333,
+   "filename": "131.jpg"
+  },
+  {
+   "k": 132,
+   "n": 28,
+   "walk": false,
+   "first": 21946,
+   "local": 210,
+   "count": 210,
+   "end": 738.5333333333333,
+   "filename": "132.jpg"
+  },
+  {
+   "k": 133,
+   "n": 28,
+   "walk": false,
+   "first": 22156,
+   "local": 420,
+   "count": 210,
+   "end": 745.5333333333333,
+   "filename": "133.jpg"
+  },
+  {
+   "k": 134,
+   "n": 28,
+   "walk": true,
+   "first": 22366,
+   "local": 0,
+   "count": 72,
+   "end": 747.9333333333333,
+   "filename": "134.jpg"
+  },
+  {
+   "k": 135,
+   "n": 29,
+   "walk": false,
+   "first": 22438,
+   "local": 0,
+   "count": 150,
+   "end": 752.9333333333333,
+   "filename": "135.jpg"
+  },
+  {
+   "k": 136,
+   "n": 29,
+   "walk": false,
+   "first": 22588,
+   "local": 150,
+   "count": 180,
+   "end": 758.9333333333333,
+   "filename": "136.jpg"
+  },
+  {
+   "k": 137,
+   "n": 29,
+   "walk": false,
+   "first": 22768,
+   "local": 330,
+   "count": 150,
+   "end": 763.9333333333333,
+   "filename": "137.jpg"
+  },
+  {
+   "k": 138,
+   "n": 29,
+   "walk": true,
+   "first": 22918,
+   "local": 0,
+   "count": 142,
+   "end": 768.6666666666666,
+   "filename": "138.jpg"
+  },
+  {
+   "k": 139,
+   "n": 30,
+   "walk": false,
+   "first": 23060,
+   "local": 0,
+   "count": 180,
+   "end": 774.6666666666666,
+   "filename": "139.jpg"
+  },
+  {
+   "k": 140,
+   "n": 30,
+   "walk": false,
+   "first": 23240,
+   "local": 180,
+   "count": 210,
+   "end": 781.6666666666666,
+   "filename": "140.jpg"
+  },
+  {
+   "k": 141,
+   "n": 30,
+   "walk": false,
+   "first": 23450,
+   "local": 390,
+   "count": 180,
+   "end": 787.6666666666666,
+   "filename": "141.jpg"
+  },
+  {
+   "k": 142,
+   "n": 30,
+   "walk": true,
+   "first": 23630,
+   "local": 0,
+   "count": 154,
+   "end": 792.8,
+   "filename": "142.jpg"
+  },
+  {
+   "k": 143,
+   "n": 31,
+   "walk": false,
+   "first": 23784,
+   "local": 0,
+   "count": 180,
+   "end": 798.8,
+   "filename": "143.jpg"
+  },
+  {
+   "k": 144,
+   "n": 31,
+   "walk": false,
+   "first": 23964,
+   "local": 180,
+   "count": 180,
+   "end": 804.8,
+   "filename": "144.jpg"
+  },
+  {
+   "k": 145,
+   "n": 31,
+   "walk": false,
+   "first": 24144,
+   "local": 360,
+   "count": 180,
+   "end": 810.8,
+   "filename": "145.jpg"
+  },
+  {
+   "k": 146,
+   "n": 31,
+   "walk": false,
+   "first": 24324,
+   "local": 540,
+   "count": 180,
+   "end": 816.8,
+   "filename": "146.jpg"
+  },
+  {
+   "k": 147,
+   "n": 31,
+   "walk": true,
+   "first": 24504,
+   "local": 0,
+   "count": 158,
+   "end": 822.0666666666667,
+   "filename": "147.jpg"
+  },
+  {
+   "k": 148,
+   "n": 32,
+   "walk": false,
+   "first": 24662,
+   "local": 0,
+   "count": 180,
+   "end": 828.0666666666667,
+   "filename": "148.jpg"
+  },
+  {
+   "k": 149,
+   "n": 32,
+   "walk": false,
+   "first": 24842,
+   "local": 180,
+   "count": 180,
+   "end": 834.0666666666667,
+   "filename": "149.jpg"
+  },
+  {
+   "k": 150,
+   "n": 32,
+   "walk": false,
+   "first": 25022,
+   "local": 360,
+   "count": 180,
+   "end": 840.0666666666667,
+   "filename": "150.jpg"
+  },
+  {
+   "k": 151,
+   "n": 32,
+   "walk": false,
+   "first": 25202,
+   "local": 540,
+   "count": 180,
+   "end": 846.0666666666667,
+   "filename": "151.jpg"
+  },
+  {
+   "k": 152,
+   "n": 32,
+   "walk": true,
+   "first": 25382,
+   "local": 0,
+   "count": 97,
+   "end": 849.3,
+   "filename": "152.jpg"
+  },
+  {
+   "k": 153,
+   "n": 33,
+   "walk": false,
+   "first": 25479,
+   "local": 0,
+   "count": 210,
+   "end": 856.3,
+   "filename": "153.jpg"
+  },
+  {
+   "k": 154,
+   "n": 33,
+   "walk": false,
+   "first": 25689,
+   "local": 210,
+   "count": 180,
+   "end": 862.3,
+   "filename": "154.jpg"
+  },
+  {
+   "k": 155,
+   "n": 33,
+   "walk": false,
+   "first": 25869,
+   "local": 390,
+   "count": 210,
+   "end": 869.3,
+   "filename": "155.jpg"
+  },
+  {
+   "k": 156,
+   "n": 33,
+   "walk": true,
+   "first": 26079,
+   "local": 0,
+   "count": 169,
+   "end": 874.9333333333333,
+   "filename": "156.jpg"
+  },
+  {
+   "k": 157,
+   "n": 34,
+   "walk": false,
+   "first": 26248,
+   "local": 0,
+   "count": 180,
+   "end": 880.9333333333333,
+   "filename": "157.jpg"
+  },
+  {
+   "k": 158,
+   "n": 34,
+   "walk": false,
+   "first": 26428,
+   "local": 180,
+   "count": 180,
+   "end": 886.9333333333333,
+   "filename": "158.jpg"
+  },
+  {
+   "k": 159,
+   "n": 34,
+   "walk": false,
+   "first": 26608,
+   "local": 360,
+   "count": 150,
+   "end": 891.9333333333333,
+   "filename": "159.jpg"
+  },
+  {
+   "k": 160,
+   "n": 34,
+   "walk": false,
+   "first": 26758,
+   "local": 510,
+   "count": 180,
+   "end": 897.9333333333333,
+   "filename": "160.jpg"
+  },
+  {
+   "k": 161,
+   "n": 34,
+   "walk": true,
+   "first": 26938,
+   "local": 0,
+   "count": 94,
+   "end": 901.0666666666667,
+   "filename": "161.jpg"
+  },
+  {
+   "k": 162,
+   "n": 35,
+   "walk": false,
+   "first": 27032,
+   "local": 0,
+   "count": 180,
+   "end": 907.0666666666667,
+   "filename": "162.jpg"
+  },
+  {
+   "k": 163,
+   "n": 35,
+   "walk": false,
+   "first": 27212,
+   "local": 180,
+   "count": 150,
+   "end": 912.0666666666667,
+   "filename": "163.jpg"
+  },
+  {
+   "k": 164,
+   "n": 35,
+   "walk": false,
+   "first": 27362,
+   "local": 330,
+   "count": 180,
+   "end": 918.0666666666667,
+   "filename": "164.jpg"
+  },
+  {
+   "k": 165,
+   "n": 35,
+   "walk": false,
+   "first": 27542,
+   "local": 510,
+   "count": 150,
+   "end": 923.0666666666667,
+   "filename": "165.jpg"
+  },
+  {
+   "k": 166,
+   "n": 35,
+   "walk": true,
+   "first": 27692,
+   "local": 0,
+   "count": 164,
+   "end": 928.5333333333333,
+   "filename": "166.jpg"
+  },
+  {
+   "k": 167,
+   "n": 36,
+   "walk": false,
+   "first": 27856,
+   "local": 0,
+   "count": 150,
+   "end": 933.5333333333333,
+   "filename": "167.jpg"
+  },
+  {
+   "k": 168,
+   "n": 36,
+   "walk": false,
+   "first": 28006,
+   "local": 150,
+   "count": 150,
+   "end": 938.5333333333333,
+   "filename": "168.jpg"
+  },
+  {
+   "k": 169,
+   "n": 36,
+   "walk": false,
+   "first": 28156,
+   "local": 300,
+   "count": 150,
+   "end": 943.5333333333333,
+   "filename": "169.jpg"
+  },
+  {
+   "k": 170,
+   "n": 36,
+   "walk": true,
+   "first": 28306,
+   "local": 0,
+   "count": 161,
+   "end": 948.9,
+   "filename": "170.jpg"
+  },
+  {
+   "k": 171,
+   "n": 37,
+   "walk": false,
+   "first": 28467,
+   "local": 0,
+   "count": 180,
+   "end": 954.9,
+   "filename": "171.jpg"
+  },
+  {
+   "k": 172,
+   "n": 37,
+   "walk": false,
+   "first": 28647,
+   "local": 180,
+   "count": 180,
+   "end": 960.9,
+   "filename": "172.jpg"
+  },
+  {
+   "k": 173,
+   "n": 37,
+   "walk": false,
+   "first": 28827,
+   "local": 360,
+   "count": 150,
+   "end": 965.9,
+   "filename": "173.jpg"
+  },
+  {
+   "k": 174,
+   "n": 37,
+   "walk": false,
+   "first": 28977,
+   "local": 510,
+   "count": 180,
+   "end": 971.9,
+   "filename": "174.jpg"
+  },
+  {
+   "k": 175,
+   "n": 37,
+   "walk": true,
+   "first": 29157,
+   "local": 0,
+   "count": 104,
+   "end": 975.3666666666667,
+   "filename": "175.jpg"
+  },
+  {
+   "k": 176,
+   "n": 38,
+   "walk": false,
+   "first": 29261,
+   "local": 0,
+   "count": 180,
+   "end": 981.3666666666667,
+   "filename": "176.jpg"
+  },
+  {
+   "k": 177,
+   "n": 38,
+   "walk": false,
+   "first": 29441,
+   "local": 180,
+   "count": 180,
+   "end": 987.3666666666667,
+   "filename": "177.jpg"
+  },
+  {
+   "k": 178,
+   "n": 38,
+   "walk": false,
+   "first": 29621,
+   "local": 360,
+   "count": 150,
+   "end": 992.3666666666667,
+   "filename": "178.jpg"
+  },
+  {
+   "k": 179,
+   "n": 38,
+   "walk": false,
+   "first": 29771,
+   "local": 510,
+   "count": 180,
+   "end": 998.3666666666667,
+   "filename": "179.jpg"
+  },
+  {
+   "k": 180,
+   "n": 38,
+   "walk": true,
+   "first": 29951,
+   "local": 0,
+   "count": 125,
+   "end": 1002.5333333333333,
+   "filename": "180.jpg"
+  },
+  {
+   "k": 181,
+   "n": 39,
+   "walk": false,
+   "first": 30076,
+   "local": 0,
+   "count": 210,
+   "end": 1009.5333333333333,
+   "filename": "181.jpg"
+  },
+  {
+   "k": 182,
+   "n": 39,
+   "walk": false,
+   "first": 30286,
+   "local": 210,
+   "count": 210,
+   "end": 1016.5333333333333,
+   "filename": "182.jpg"
+  },
+  {
+   "k": 183,
+   "n": 39,
+   "walk": false,
+   "first": 30496,
+   "local": 420,
+   "count": 210,
+   "end": 1023.5333333333333,
+   "filename": "183.jpg"
+  },
+  {
+   "k": 184,
+   "n": 39,
+   "walk": true,
+   "first": 30706,
+   "local": 0,
+   "count": 118,
+   "end": 1027.4666666666667,
+   "filename": "184.jpg"
+  },
+  {
+   "k": 185,
+   "n": 40,
+   "walk": false,
+   "first": 30824,
+   "local": 0,
+   "count": 180,
+   "end": 1033.4666666666667,
+   "filename": "185.jpg"
+  },
+  {
+   "k": 186,
+   "n": 40,
+   "walk": false,
+   "first": 31004,
+   "local": 180,
+   "count": 180,
+   "end": 1039.4666666666667,
+   "filename": "186.jpg"
+  },
+  {
+   "k": 187,
+   "n": 40,
+   "walk": false,
+   "first": 31184,
+   "local": 360,
+   "count": 150,
+   "end": 1044.4666666666667,
+   "filename": "187.jpg"
+  },
+  {
+   "k": 188,
+   "n": 40,
+   "walk": false,
+   "first": 31334,
+   "local": 510,
+   "count": 180,
+   "end": 1050.4666666666667,
+   "filename": "188.jpg"
+  },
+  {
+   "k": 189,
+   "n": 40,
+   "walk": true,
+   "first": 31514,
+   "local": 0,
+   "count": 162,
+   "end": 1055.8666666666666,
+   "filename": "189.jpg"
+  },
+  {
+   "k": 190,
+   "n": 41,
+   "walk": false,
+   "first": 31676,
+   "local": 0,
+   "count": 180,
+   "end": 1061.8666666666666,
+   "filename": "190.jpg"
+  },
+  {
+   "k": 191,
+   "n": 41,
+   "walk": false,
+   "first": 31856,
+   "local": 180,
+   "count": 150,
+   "end": 1066.8666666666666,
+   "filename": "191.jpg"
+  },
+  {
+   "k": 192,
+   "n": 41,
+   "walk": false,
+   "first": 32006,
+   "local": 330,
+   "count": 180,
+   "end": 1072.8666666666666,
+   "filename": "192.jpg"
+  },
+  {
+   "k": 193,
+   "n": 41,
+   "walk": false,
+   "first": 32186,
+   "local": 510,
+   "count": 150,
+   "end": 1077.8666666666666,
+   "filename": "193.jpg"
+  },
+  {
+   "k": 194,
+   "n": 41,
+   "walk": true,
+   "first": 32336,
+   "local": 0,
+   "count": 170,
+   "end": 1083.5333333333333,
+   "filename": "194.jpg"
+  },
+  {
+   "k": 195,
+   "n": 42,
+   "walk": false,
+   "first": 32506,
+   "local": 0,
+   "count": 180,
+   "end": 1089.5333333333333,
+   "filename": "195.jpg"
+  },
+  {
+   "k": 196,
+   "n": 42,
+   "walk": false,
+   "first": 32686,
+   "local": 180,
+   "count": 180,
+   "end": 1095.5333333333333,
+   "filename": "196.jpg"
+  },
+  {
+   "k": 197,
+   "n": 42,
+   "walk": false,
+   "first": 32866,
+   "local": 360,
+   "count": 150,
+   "end": 1100.5333333333333,
+   "filename": "197.jpg"
+  },
+  {
+   "k": 198,
+   "n": 42,
+   "walk": false,
+   "first": 33016,
+   "local": 510,
+   "count": 180,
+   "end": 1106.5333333333333,
+   "filename": "198.jpg"
+  },
+  {
+   "k": 199,
+   "n": 42,
+   "walk": true,
+   "first": 33196,
+   "local": 0,
+   "count": 59,
+   "end": 1108.5,
+   "filename": "199.jpg"
+  },
+  {
+   "k": 200,
+   "n": 43,
+   "walk": false,
+   "first": 33255,
+   "local": 0,
+   "count": 180,
+   "end": 1114.5,
+   "filename": "200.jpg"
+  },
+  {
+   "k": 201,
+   "n": 43,
+   "walk": false,
+   "first": 33435,
+   "local": 180,
+   "count": 180,
+   "end": 1120.5,
+   "filename": "201.jpg"
+  },
+  {
+   "k": 202,
+   "n": 43,
+   "walk": true,
+   "first": 33615,
+   "local": 0,
+   "count": 81,
+   "end": 1123.2,
+   "filename": "202.jpg"
+  },
+  {
+   "k": 203,
+   "n": 44,
+   "walk": false,
+   "first": 33696,
+   "local": 0,
+   "count": 210,
+   "end": 1130.2,
+   "filename": "203.jpg"
+  },
+  {
+   "k": 204,
+   "n": 44,
+   "walk": false,
+   "first": 33906,
+   "local": 210,
+   "count": 210,
+   "end": 1137.2,
+   "filename": "204.jpg"
+  },
+  {
+   "k": 205,
+   "n": 44,
+   "walk": false,
+   "first": 34116,
+   "local": 420,
+   "count": 210,
+   "end": 1144.2,
+   "filename": "205.jpg"
+  },
+  {
+   "k": 206,
+   "n": 44,
+   "walk": true,
+   "first": 34326,
+   "local": 0,
+   "count": 156,
+   "end": 1149.4,
+   "filename": "206.jpg"
+  },
+  {
+   "k": 207,
+   "n": 45,
+   "walk": false,
+   "first": 34482,
+   "local": 0,
+   "count": 180,
+   "end": 1155.4,
+   "filename": "207.jpg"
+  },
+  {
+   "k": 208,
+   "n": 45,
+   "walk": false,
+   "first": 34662,
+   "local": 180,
+   "count": 210,
+   "end": 1162.4,
+   "filename": "208.jpg"
+  },
+  {
+   "k": 209,
+   "n": 45,
+   "walk": false,
+   "first": 34872,
+   "local": 390,
+   "count": 180,
+   "end": 1168.4,
+   "filename": "209.jpg"
+  },
+  {
+   "k": 210,
+   "n": 45,
+   "walk": true,
+   "first": 35052,
+   "local": 0,
+   "count": 105,
+   "end": 1171.9,
+   "filename": "210.jpg"
+  },
+  {
+   "k": 211,
+   "n": 46,
+   "walk": false,
+   "first": 35157,
+   "local": 0,
+   "count": 210,
+   "end": 1178.9,
+   "filename": "211.jpg"
+  },
+  {
+   "k": 212,
+   "n": 46,
+   "walk": false,
+   "first": 35367,
+   "local": 210,
+   "count": 210,
+   "end": 1185.9,
+   "filename": "212.jpg"
+  },
+  {
+   "k": 213,
+   "n": 46,
+   "walk": false,
+   "first": 35577,
+   "local": 420,
+   "count": 210,
+   "end": 1192.9,
+   "filename": "213.jpg"
+  },
+  {
+   "k": 214,
+   "n": 46,
+   "walk": true,
+   "first": 35787,
+   "local": 0,
+   "count": 111,
+   "end": 1196.6,
+   "filename": "214.jpg"
+  },
+  {
+   "k": 215,
+   "n": 47,
+   "walk": false,
+   "first": 35898,
+   "local": 0,
+   "count": 180,
+   "end": 1202.6,
+   "filename": "215.jpg"
+  },
+  {
+   "k": 216,
+   "n": 47,
+   "walk": false,
+   "first": 36078,
+   "local": 180,
+   "count": 150,
+   "end": 1207.6,
+   "filename": "216.jpg"
+  },
+  {
+   "k": 217,
+   "n": 47,
+   "walk": false,
+   "first": 36228,
+   "local": 330,
+   "count": 180,
+   "end": 1213.6,
+   "filename": "217.jpg"
+  },
+  {
+   "k": 218,
+   "n": 47,
+   "walk": false,
+   "first": 36408,
+   "local": 510,
+   "count": 150,
+   "end": 1218.6,
+   "filename": "218.jpg"
+  },
+  {
+   "k": 219,
+   "n": 47,
+   "walk": true,
+   "first": 36558,
+   "local": 0,
+   "count": 108,
+   "end": 1222.2,
+   "filename": "219.jpg"
+  },
+  {
+   "k": 220,
+   "n": 48,
+   "walk": false,
+   "first": 36666,
+   "local": 0,
+   "count": 210,
+   "end": 1229.2,
+   "filename": "220.jpg"
+  },
+  {
+   "k": 221,
+   "n": 48,
+   "walk": false,
+   "first": 36876,
+   "local": 210,
+   "count": 210,
+   "end": 1236.2,
+   "filename": "221.jpg"
+  },
+  {
+   "k": 222,
+   "n": 48,
+   "walk": false,
+   "first": 37086,
+   "local": 420,
+   "count": 210,
+   "end": 1243.2,
+   "filename": "222.jpg"
+  },
+  {
+   "k": 223,
+   "n": 48,
+   "walk": true,
+   "first": 37296,
+   "local": 0,
+   "count": 110,
+   "end": 1246.8666666666666,
+   "filename": "223.jpg"
+  },
+  {
+   "k": 224,
+   "n": 49,
+   "walk": false,
+   "first": 37406,
+   "local": 0,
+   "count": 180,
+   "end": 1252.8666666666666,
+   "filename": "224.jpg"
+  },
+  {
+   "k": 225,
+   "n": 49,
+   "walk": false,
+   "first": 37586,
+   "local": 180,
+   "count": 210,
+   "end": 1259.8666666666666,
+   "filename": "225.jpg"
+  },
+  {
+   "k": 226,
+   "n": 49,
+   "walk": false,
+   "first": 37796,
+   "local": 390,
+   "count": 180,
+   "end": 1265.8666666666666,
+   "filename": "226.jpg"
+  },
+  {
+   "k": 227,
+   "n": 49,
+   "walk": false,
+   "first": 37976,
+   "local": 570,
+   "count": 180,
+   "end": 1271.8666666666666,
+   "filename": "227.jpg"
+  },
+  {
+   "k": 228,
+   "n": 50,
+   "walk": false,
+   "first": 38156,
+   "local": 0,
+   "count": 180,
+   "end": 1277.8666666666666,
+   "filename": "228.jpg"
+  },
+  {
+   "k": 229,
+   "n": 50,
+   "walk": false,
+   "first": 38336,
+   "local": 180,
+   "count": 150,
+   "end": 1282.8666666666666,
+   "filename": "229.jpg"
+  },
+  {
+   "k": 230,
+   "n": 50,
+   "walk": false,
+   "first": 38486,
+   "local": 330,
+   "count": 180,
+   "end": 1288.8666666666666,
+   "filename": "230.jpg"
+  },
+  {
+   "k": 231,
+   "n": 50,
+   "walk": true,
+   "first": 38666,
+   "local": 0,
+   "count": 82,
+   "end": 1291.6,
+   "filename": "231.jpg"
+  },
+  {
+   "k": 232,
+   "n": 51,
+   "walk": false,
+   "first": 38748,
+   "local": 0,
+   "count": 180,
+   "end": 1297.6,
+   "filename": "232.jpg"
+  },
+  {
+   "k": 233,
+   "n": 51,
+   "walk": false,
+   "first": 38928,
+   "local": 180,
+   "count": 180,
+   "end": 1303.6,
+   "filename": "233.jpg"
+  },
+  {
+   "k": 234,
+   "n": 51,
+   "walk": false,
+   "first": 39108,
+   "local": 360,
+   "count": 180,
+   "end": 1309.6,
+   "filename": "234.jpg"
+  }
+ ]
+}
