@@ -1,4 +1,4 @@
-// Check the six local deliverables and audit their provenance.
+// Check the seven local deliverables and audit their provenance.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),
  crypto=require('node:crypto'),{execFileSync}=require('node:child_process'),zip=require('jszip');
 process.chdir(path.join(__dirname,'..'));

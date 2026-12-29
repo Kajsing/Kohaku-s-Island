@@ -31,4 +31,8 @@ The [source](work/src), [assets](work/assets), [Windows build notes](work/window
 
 ## Review archive
 
-The [0.9 review log](work/live09/STATUS.md) records the first screening, revisions and partial second screening. The repository includes the scripts, story schedules and saved reviews. Full-length films, frame sheets, local browser profiles and build caches stay on the production machine. Some production and review tools require those files.
+Open [Dommerpanelet.html](outputs/Raeveoen-09/Dommerpanelet.html) locally to compare both versions side by side. Choose **Før og nu** for a comparison or **Dette kapitel** to read the seven judges’ comments on the current scene. The player runs offline without the separate MP4 files.
+
+The same seven AI judges reviewed 121 chapters twice using timed image sheets from normal-speed playback. The [0.9 review log](work/live09/STATUS.md) covers the 96 revised chapters, interruptions, timing and all 1,694 ratings. Requests for changes dropped from 262 to 111 on the second viewing.
+
+The repository includes the scripts, story schedules and saved reviews. Full-length films, frame sheets, local browser profiles and build caches stay on the production machine. Some production and review tools require those files.

@@ -2,7 +2,7 @@ const fs=require('fs');process.chdir(__dirname);
 const read=f=>fs.readFileSync(f,'utf8').trim().replace(/^\uFEFF/,'');
 const pg=require('./program.json'),scenes=pg.segments.filter(k=>!k.route);
 let t=Date.now();
-for(let v of ['first','second','third']){
+for(let v of ['first','second','third','resume-74','resume-85']){
  let log=v+'/events.jsonl'; if(!fs.existsSync(log))continue;
  const lines=read(log).split(/\r?\n/);const row=JSON.parse(lines.at(-1));
  console.log(v,row.k,'of',pg.groups.length,'chapter',row.n,scenes[row.n-1].title,'lag',row.delta+'ms')

@@ -38,6 +38,8 @@ Thumbs.db
 /work/**/first/
 /work/**/second/
 /work/**/third/
+/work/gensyn09/resume-*/
+/work/gensyn09/notes/*/resume-*.txt
 /work/live*/test/
 /work/gensyn*/test/
 /work/live05/pass*/
@@ -75,6 +77,7 @@ Thumbs.db
 !/outputs/Raeveoen-09/
 /outputs/Raeveoen-09/*
 !/outputs/Raeveoen-09/Raeveoen.html
+!/outputs/Raeveoen-09/Dommerpanelet.html
 !/outputs/Raeveoen-09/Mens-Kohaku-sover.webp
 !/outputs/Raeveoen-09/Raeveoen-panorama.png
 !/outputs/Raeveoen-09/Raeveoen-Windows.zip

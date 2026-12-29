@@ -9,7 +9,8 @@ store('views'+n,[]);
 let r=await tools.exec_command({cmd:"& './work/gensyn09/reader.ps1' "+job+' '+n,yield_time_ms:1200});
 for(;;){
  const queue=r.output.trim().split(/\\r?\\n/).filter(Boolean);
- const folder=['art','motion','personality'].includes(job)?'first/':job==='story'?'third/':'second/';
+ const restart={audience:74,world:74,long:85}[job];
+ const folder=restart&&n>=restart?'resume-'+restart+'/':['art','motion','personality'].includes(job)?'first/':job==='story'?'third/':'second/';
  while(queue.length){
    const lines=queue.splice(0,4);
    const blocks=await Promise.all(lines.map(line=>{

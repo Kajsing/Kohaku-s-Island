@@ -108,3 +108,39 @@ En brugsgrænse afbrød de tre dommere omkring 13.54 UTC. Publikum havde da skre
 ## Stoppet efter brugerens ønske 2026-12-28T14:27:02.409Z
 
 Dommerne er stoppet. Forpremieren er komplet med 847 domme. Gensynet har 593 gemte domme. art 121, motion 121, personality 121, long 84, audience 73, world 73, story 0. Ved eventuel fortsættelse skal de samme dommere begynde ved første ugemte kapitel. Fortælleren mangler hele sin visning. Den reviderede film uden undertekster findes i gensyn09/visning.mp4. Ingen ny rendering nødvendig. Dommerpanelet er foreløbigt. Slutkontrol af den samlede udgivelse og de sidste undertekstspor afventer alle domme.
+
+## Gensynet fortsatte 29. december 2026
+
+Ved genstarten var der 593 domme i gensyn09. SHA-256 for HTML i både outputs og pilotkopien stemte stadig med filmen. Der er ikke ændret i selve pauseskærmen efter dommernes gensyn. Fortælleren fik sin første fulde afspilning af den reviderede film fra 07.28.24 til 08.20.35 UTC. Den varede 3.131,458 s.
+
+De samme tre dommere fra den afbrudte anden visning fortsatte ved det første kapitel uden en gemt dom. Publikum og Øens sammenhæng fik en ny afspilning fra kapitel 74 ved 1×. Den tog 1.140,464 s, fra kl. 07.30.05 til 07.49.06 UTC. Langtidsindtryk fik en afspilning fra kapitel 85. Den tog 856,436 s, fra kl. 08.03.15 til 08.17.32 UTC. Begge starter ved det foregående hele sekund. I gensyn09/replay.cjs er de to kørsler angivet med --resume=74 og --resume=85. De oprindelige visninger og deres tidsmærker er bevaret. Der er ikke ændret i dommene fra før pausen.
+
+De sidste 416 ark til hver af de to dommere og de sidste 311 til Langtidsindtryk er registreret særskilt i resume-74 og resume-85. I de tre læselogge går henholdsvis 6, 6 og 13 tidligere ark igen, fordi vi begyndte et kapitel forfra. Hver af de tre rækker med tidsmærker i de gemte domme omfatter præcis 1.136 forskellige ark. Forsinkelse er målt fra den afspilning der blev brugt ved bedømmelsen. Det omfatter ventetiden under den første afbrydelse den 28. december.
+
+
+## Alle syv dommere er færdige
+
+Begge film har 121 kapitler med 108 ture og 93.943 billeder. De samme syv dommere har givet 847 vurderinger pr. film. Hver af de 1.694 vurderinger har et tidsmærke og et fuldstændigt sæt ark i rækkefølge for sit kapitel. I sidste runde er alle 847 kommentarer læst tilbage fra de syv danske undertekstspor i Gensynet.mp4, også efter opdelingen i kortere tekstbidder. Hele den udgivne film kunne afkodes. Den største forsinkelse fra afspilning til frigivelse i anden runde var 43 ms.
+
+| Dommer | Favorit før → nu | Virker før → nu | Justér før → nu | Median i sek. | 95 % i sek. | Maks. i sek. |
+|---|---:|---:|---:|---:|---:|---:|
+| Billedet | 24 → 38 | 49 → 69 | 48 → 14 | 218,5 | 635,2 | 715,0 |
+| Bevægelserne | 18 → 9 | 60 → 81 | 43 → 31 | 75,3 | 130,5 | 161,2 |
+| Publikum | 35 → 38 | 50 → 75 | 36 → 8 | 392,5 | 1.923,9 | 1.996,8 |
+| Langtidsindtryk | 22 → 30 | 54 → 73 | 45 → 18 | 238,5 | 1.652,2 | 1.714,1 |
+| Personlighed | 34 → 45 | 60 → 72 | 27 → 4 | 430,2 | 992,2 | 1.067,0 |
+| Øens sammenhæng | 43 → 38 | 51 → 63 | 27 → 20 | 388,6 | 1.929,2 | 1.987,3 |
+| Fortælleren | 30 → 46 | 55 → 59 | 36 → 16 | 914,7 | 1.834,7 | 1.969,5 |
+| I alt | 206 → 244 | 379 → 492 | 262 → 111 | | | |
+
+De tre tidskolonner viser forsinkelsen fra frigivelse til åbning af arket under gensynet. Filmene blev afspillet ved 1×. Dommerne læste de store billedark i eget tempo og kunne være langt efter filmen. Ingen af resultaterne er en måling af menneskelige seeres reaktioner.
+
+Af de 262 oprindelige »justér« blev 164 til »virker« og 44 til »favorit«. 54 fik »justér« igen fra samme dommer, enten af samme grund eller for en anden detalje. 57 andre vurderinger blev til nye »justér«. De 20 nye kapitler gik fra 46 til 17 »justér«. Samlet var der færre »justér« i 73 kapitler, uændret antal i 29 og flere i 19. Det eneste kapitel med syv favoritstemmer ved gensynet er Den forbudte gynge.
+
+### Det vil dommerne stadig gerne se
+
+Fire kapitler fik hver fire »justér« på gensynet. I Månekaninen foreslog alle fire at flytte landingen fri af hytten. I De tre aftryk handler det både om skummets bevægelse, lyset fra månen og de tre spors placering. I Bare fem minutter handler det om kronen, lysene og pladsen omkring Sumi. I Den sidste brise savnede dommerne, at spiren blev stående, eller at vennerne fulgte den med arm og blik. Det er forslag til næste version. Den udgivne HTML svarer fortsat til den gennemgåede udgave.
+
+## Slutkontrol
+
+Alle syv filer i outputs/Raeveoen-09 bestod den lokale udgivelseskontrol. De to films billedspor svarer til de afspillede udgaver. Panelet bestod i fire bredder fra 320 til 1.400 px, inklusive tidslinje, zoom, begge sæt af syv undertekstspor og alle 1.694 vurderinger. Alle 96 sammenligninger viste ændringer. Windows-arkivet indeholder samme HTML som gensynet. Filernes kontrolsummer findes i live09/integrity.json. Alle seks leverancer fra 0.8 er uændrede.
