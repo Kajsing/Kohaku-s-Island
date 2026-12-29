@@ -11,7 +11,7 @@ function waveMark(x,y,turn,side){
   const px=x+side*(83+13*sin(5*t))*turn,py=y-67-174*turn;
   return [px,py]
 }
-moment('Stadionbølgen',20,()=>{
+moment('Doing the Wave',20,()=>{
   const back=env.world?.waveDays>=2;
   const x=islandX(1050+233*nearCamera()),y=roamY(817),kx=roamX(866),ky=roamY(808);
   const sx=islandX(616-156*nearCamera()+(back?139*(1-nearCamera()):0)),sy=roamY(807);
@@ -58,7 +58,7 @@ moment('Stadionbølgen',20,()=>{
 });
 // The lights remember three different silhouettes, even if a high tide
 // has taken the actual dents in the sand. The friends follow them home.
-moment('De tre aftryk',23,()=>{
+moment('Three Prints in the Sand',23,()=>{
  const later=env.world?.imprintDays>=2;
  const dy=later?34:0;
  const x=roamX(688),y=roamY(836-dy),kx=roamX(1014),ky=roamY(832-dy);
@@ -409,7 +409,7 @@ function mindSumi(id,x,y){
  }
  under();shade(x,y,88);const p=sumi(x+dx,y+dy,pose,1.16);paint(p)
 }
-for(const [id,title] of ['Bare fem minutter','Jeg gør ligesom dig'].entries())moment(title,19,()=>{
+for(const [id,title] of ['Just Five Minutes','Just Like You'].entries())moment(title,19,()=>{
  const w=env.world||{};
  // The clock is sampled just once per story. A hot day prompts a hair tie.
  const n=floor(((w.sec??u)-t+.1)/19),later=!!(w.rituals&(4<<id));
@@ -420,7 +420,7 @@ for(const [id,title] of ['Bare fem minutter','Jeg gør ligesom dig'].entries())m
  mindKani((shift*3+id*5)%10,b,low,listen,[3,4].includes((shift*7+id)%10)?d:0);
  mindSumi((shift*7+id*1)%10,d-((shift*7+id)%10===2?96*(1-nearCamera())/actorSize:0),low+27)
 });
-moment('Lys i vinduet',19,()=>{
+moment('A Light in the Window',19,()=>{
  const sleep=env.source>=75&&env.source<85;
  const stay=sleep?1:gate(2.06,17.96,2);
  const x=roamX(620),y=roamY(780),door=islandX(1258),mat=islandY(717);

@@ -168,7 +168,7 @@ const acts=[];
 function act(name,seconds,draw,still=seconds/2){acts.push({name,seconds,draw,still})}
 
 // 1 • A conjured lunch and a particularly determined little thief.
-act('Frokost på afveje',19,()=>{
+act('Lunch on the Run',19,()=>{
   const snatch=ease(4.5,5.3),caught=ease(5.3,5.48);
   // The rice keeps going when he brakes. A hop and two sidesteps save lunch.
   const wobble=arch(8.48,9.23)-.64*arch(9.23,9.83)+.21*arch(9.83,10.36);
@@ -247,7 +247,7 @@ function fishingRod(x,y,a,s,bend){
   end();return pos(418,endY)
 }
 const redColor='#f34238';
-act('Bid på krogen',24,()=>{
+act('A Bite on the Line',24,()=>{
   const pull=ease(8.15,9.25),cast=ease(2,3.55),strike=gate(7.43,8.35,.24);
   const rod=gate(.42,20,.78),reel=gate(1.05,19.5,.9);
   const a=key([0,-.7],[1.3,-.68],[2,-.77],[2.94,-.1],[4,-.23],[7.5,-.23],[8.08,.04],[8.93,-.62],[9.88,-.41],[13.84,-.35],[14.5,-.59],[15.3,-.25],[19.8,-.4]);
@@ -338,7 +338,7 @@ act('Bid på krogen',24,()=>{
 },11.7);
 
 // 3 • Fox taxi. The passenger boards just before the sprint.
-act('Rævetaxa',22,()=>{
+act('Fox Taxi',22,()=>{
   const turn=4.05,back=18.41;
   const shift=gate(1.35,4.35,.51)+gate(17.7,19.7,.54);
   const here=win(turn,back);
@@ -387,7 +387,7 @@ act('Rævetaxa',22,()=>{
 function fan(x,y,scale,a){
   prop('fan',x+43*scale*sin(a),y-43*scale*cos(a),scale,a)
 }
-act('To små vifter',20,()=>{
+act('Two Little Fans',20,()=>{
   const move=gate(1.34,17.92,1.3),f=gate(.82,18.75,.65),tempo=3.36;
   const beat=sin(tempo*t),swing=cos(tempo*t),turn=sin(tempo*t*.5);
   const danceL=[-.93-.7*swing, -1.97-.79*turn,-2.16-.37*turn,'fist'];
@@ -441,7 +441,7 @@ function lightBalloon(x,y,scale,a){
   glow(x,y,137*scale,'#ffb642',.36+.07*sin(3*u));
   prop('lantern',x,y,scale,a);glow(x,y,57*scale,'#fff690',.48);
 }
-act('Et ønske i det blå',26,()=>{
+act('A Wish Takes Flight',26,()=>{
   const fly=ease(4.64,16.5),small=ease(7.02,18.6),reach=gate(2.82,7.34,1.53);
   const together=gate(8.27,19.93,.89),pivot=sin(PI*together);
   if(t>6.5){
@@ -484,7 +484,7 @@ act('Et ønske i det blå',26,()=>{
 },10.72);
 
 // 6 • A very literal application of a growth spell.
-act('Stor i slaget',21,()=>{
+act('Kani Thinks Big',21,()=>{
   const start=ease(4.3,5.25),shrink=ease(12.38,12.95),right=ease(17.06,17.64);
   const big=start-shrink,tiny=shrink-right;
   const size=B+3.26*big-.78*tiny+.49*arch(4.89,5.54)+.22*arch(17.38,17.91);
@@ -576,7 +576,7 @@ function teaBowl(x,y,s,angle,warm){
   star(-16,-18,5+5*warm,'#fffde3',.28);
   end()
 }
-act('Te til to',25,()=>{
+act('Tea for Two',25,()=>{
   // Keep the walk into the light clear of a returning sandcastle.
   // At close range leave space in front of her knees for the little shell.
   save(islandX(1308-517*actorSize)-pivotX,-54*nearCamera());
@@ -622,7 +622,7 @@ act('Te til to',25,()=>{
 },14.6);
 
 // 8 • A paper boat is a perfect size for the smallest member of the crew.
-act('Kaptajn Kani',24,()=>{
+act('Captain Kani',24,()=>{
   const craft=gate(.93,22,.58),cast=ease(3.11,4.78),jump=ease(5.52,6.83),returning=ease(17.37,18.82),sail=jump-returning;
   const x=key([0,X],[4.2,X],[5.3,X],[7.25,roamX(660)],[8.79,roamX(660)],[9.97,roamX(816)],[14.65,roamX(816)],[17.47,X]);
   const walk=gate(5.44,7.29,.34)+gate(8.82,9.99,.29)+gate(14.65,17.42,.54);
@@ -736,7 +736,7 @@ function bittenMelon(x,y,s,a,bite){
   }
   prop('slice',0,0);end()
 }
-act('Den store vandmelon',20,()=>{
+act('The Giant Watermelon',20,()=>{
   const cx=C-92*gate(1.2,18.93,1.76),hold=gate(4.39,15.72,.7);
   const chomp=gate(10.03,12.54,.8),taste=gate(11.83,14.7,.86),bounce=arch(8.48,8.94);
   const p=girl({
@@ -789,7 +789,7 @@ act('Den store vandmelon',20,()=>{
 },3.78);
 
 // 10 • A brief summer shower. Two parasols, one much too small.
-act('En byge på øen',22,()=>{
+act('A Summer Shower',22,()=>{
   const move=gate(4.31,18.67,2.22),cx=C-128*move,shade=gate(3.58,17.56,.74);
   const petite=gate(7.3,15.85,.56);
   const opt={mood:pick([0,'neutral'],[1.6,'curious'],[2.8,'surprised'],[4.34,'happy'],[6.3,'sad'],[7.14,'smug'],[8.17,'happy'],[13.7,'curious'],[14.7,'happy'],[16.1,'wink'],[16.7,'happy'],[20.85,'neutral']),
@@ -829,7 +829,7 @@ function dream(x,y,s,fromX,fromY,inside){
   line('M-66 -32Q-55 -58 -24 -69','#fff',8);dot(-72,-12,4,'#fff');
   inside();end()
 }
-act('En lur i solen',27,()=>{
+act('A Nap in the Sun',27,()=>{
   const ready=3.12,back=23.79;
   const cx=C-224*gate(4.79,22.94,2.52);
   if(win(ready,back)){
@@ -865,7 +865,7 @@ act('En lur i solen',27,()=>{
 },12.55);
 
 // 12 • Island air mail. A goggled gull steals lunch but gets a stowaway.
-act('Luftpost',25,()=>{
+act('Airmail',25,()=>{
   const visit=gate(2.56,22.4,.51);
   const left=islandX(env.panorama?-1190:-201),right=islandX(env.panorama?3110:2185);
   const dive=key([0,left],[2.43,left],[6.88,C],[7.56,C],[10.23,islandX(937)],[11.28,islandX(937)],[14.5,islandX(1543)],[15.4,islandX(1543)],[17.71,C],[18.89,C],[22.87,right]);
@@ -964,7 +964,7 @@ function foxFinale(x,y,age){
   }
   end()
 }
-act('Sommerfesten',26,()=>{
+act('The Summer Festival',26,()=>{
   const golds=['#ffaf53','#fff7a4','#fff0d6'],pinks=['#ff848d','#ffe4f9','#ef84f7'],blue=['#6cffff','#eeffff','#5fabff'];
   const shots=[[1320,223,3.3,191,golds],[921,215,5.25,130,pinks],[1637,274,6.43,125,blue],
     [917,159,8.4,102,pinks],[1130,224,9.34,148,golds],[911,252,11.31,129,blue],
@@ -1016,7 +1016,7 @@ function ghost(x,y,s,a,mood){
   line('M-17 -144L0 -131L21 -132','#537332',2.1);
   end()
 }
-act('Hvem sagde bøh?',28,()=>{
+act('Who Said Boo?',28,()=>{
   const hiding=gate(1.7,23.57,1.32);
   const hideX=key([0,C],[1.84,C],[3.22,1757],[5.91,1757],[10.23,1185],[11.27,1185],[14.12,1023],[15.48,1023],[17.31,1415],[19.9,1415],[20.54,1335],[21,1335],[22.75,1028],[24.33,1028],[26.88,C]);
   const cx=hideX+9*sin(t*4)*hiding;
@@ -1127,7 +1127,7 @@ function knotCarp(k,q){
   save();c.globalAlpha*=keep;line(d,cream,8);line(d,ink,3.8);
   carp(bx,by,.74,-.39+.14*sin(2.4*u));dot(rx,ry,21,'#f34d2c',ink,4);dot(rx,ry,12,gold,cream,3);dot(rx,ry,5,ink);end()
 }
-act('Medvind',31,()=>{
+act('A Fair Wind',31,()=>{
   const pull=ease(10.21,10.78)-ease(11.02,12.24),brace=arch(10.78,11.79);
   const walk=gate(.42,5.25,.84)+gate(21.3,25.89,.8)+gate(10.21,10.78,.13)+gate(11.02,12.24,.23);
   const x=key([0,X],[.5,X],[5.1,1190-262*nearCamera()],[21.5,1190-262*nearCamera()],[25.77,X])+128*pull;

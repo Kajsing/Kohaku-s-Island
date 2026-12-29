@@ -80,7 +80,7 @@
       const [a,b,r]=driftIn(.77*q,i,x,y,z);maple(a,b,i+r,.84+.5*z,i)
     }
   };
-  extra(23,'Løvbunken blinker',19,()=>{
+  extra(23,'The Leaf Pile Blinks',19,()=>{
     const g=route([0,325,777],[.75,325,777],[7,1240,798],[9.1,1240,798],[11.95,725,810],[14.5,725,810],[16.65,907,805],[19,907,805]);
     const k=route([0,1585,787],[4.3,1585,787],[6.8,1415,801],[9,1415,801],[12,1050,813],[19,1050,813]);
     k.x=max(k.x,g.x+317);
@@ -169,7 +169,7 @@
   }
 
   // 24. A runaway sun hat carries its rescuer back like a parachute.
-  extra(24,'Med hatten som faldskærm',20,()=>{
+  extra(24,'A Sun Hat Parachute',20,()=>{
     const g=route([0,318,773],[2.67,600,787],[3,600,787],[7.38,1395,785],[9.36,1395,785],[13.1,992,800],[14.59,992,800],[17.95,704,805],[20,704,805]);
     const k=route([0,1070,828],[2.1,1210,805],[3.32,1210,805],[6.68,1574,787],[8.02,1574,787],[11.52,890,790],[13.06,1014,801],[20,1014,801]);
     const sail=phase(8,13.94),stack=ease(11.87,13.94),catching=ease(2.11,6.85);
@@ -271,7 +271,7 @@
       end()
     }
   });
-  extra(25,'Papirkrabber på stribe',22,()=>{
+  extra(25,'Paper Crab Parade',22,()=>{
     const g=route([0,1510,768],[5.49,438,786],[10.49,438,786],[14.13,761,804],[22,761,804]);
     const k=route([0,805,834],[3.3,804,834],[8.46,1210,812],[10.66,1210,812],[14.21,1559,793],[22,1559,793]);
     const fold=ease(5.32,6.42),cast=ease(6.7,7.99);
@@ -421,7 +421,7 @@
     }
   });
   // 26. One tiny seed, a great big sneeze and two new blooms.
-  extra(26,'Prosit, solsikke!',21,()=>{
+  extra(26,'Bless You, Sunflower!',21,()=>{
     const root=roamX(1348),ground=roamY(797),s=.355/actorSize;
     const water=gate(5.41,7.89,.62),grow=ease(7.5,10.55),open=ease(9.03,11.1);
     const sniff=gate(11.9,14.46,.78),blast=gate(14.03,15.92,.36),fling=arch(14.55,16.19);
@@ -550,7 +550,7 @@
     }
   });
   // 27. The last glass wind chime has a very unusual clapper.
-  extra(27,'Den fjerde vindklokke',23,()=>{
+  extra(27,'The Fourth Chime',23,()=>{
     const times=[4.13,7.03,9.92,12.76],cols=chimeColors;
     const g=route([0,318,779],[2.5,549,777],[4.35,549,777],[6.76,799,796],[7.38,799,796],[9.63,1049,813],[10.23,1049,813],[12.52,1299,808],[17.95,1299,808],[20.7,777,819],[23,777,819]);
     const k=route([0,416,786],[3.3,714,800],[4.83,714,800],[6.33,964,811],[7.74,964,811],[9.23,1214,808],[10.58,1214,808],[12,1464,789],[18.79,1464,789],[21,999,815],[23,999,815]);
@@ -733,7 +733,7 @@
     star(-165,-83,83*arch(17.06,17.36),'#fff9c2',.24);end()
   }
   // 28. A treasure hunt ends with a dizzy ride inside a giant coin.
-  extra(28,'Kani på højkant',23,()=>{
+  extra(28,'Kani’s on a Roll',23,()=>{
     const root=roamX(1380),ground=roamY(799),s=.347/actorSize;
     const g=route([0,363,776],[6.26,1172,797],[12.72,1172,797],[18.49,589,799],[23,589,799]);
     const k=route([0,546,799],[5.41,1552,784],[9.67,1552,784],[23,1552,784]);
@@ -934,7 +934,7 @@
     c.globalAlpha*=.25*(1-lit);
     path('M-231 -388H231V-75H-231Z','#362343');end()
   }
-  extra(29,'Skyggeteater ved templet',23,()=>{
+  extra(29,'Temple Shadow Play',23,()=>{
     const g=route([0,1543,778],[5.35,512,791],[10.49,512,791],[12.37,333,771],[13.17,333,771],[15.35,563,784],[20.15,563,784],[22.75,768,795],[23,768,795]);
     const k=route([0,843,815],[5.68,1038,817],[7.54,1038,817],[10.84,872,802],[12.82,872,802],[15.42,978,828],[20.61,978,828],[22.69,919,814],[23,919,814]);
     g.x-=153*nearCamera();

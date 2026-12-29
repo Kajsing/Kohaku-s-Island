@@ -4,57 +4,57 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const reefs=[
- 'Det er første gang, vi har sejlet i sand.',
- 'Kani tog det sidste hop to gange.',
- 'Jeg har stadig det første brev fra Kohaku.',
- 'Vi burde have målt halerne først.',
- 'Der er nu syv sten mindre på stranden.',
- 'Hun i vandet kender alle mine grimasser.',
- 'Selv med lyset slukket kan jeg finde hjem.',
- 'Dem med flest ben var hurtigst væk.',
- 'Vinden er ligeglad med, hvad vingerne er lavet af.',
- 'Der var egentlig god plads, da vi kom.',
- 'Inde i en boble kan man tage hele øen med.',
- 'Det er let at danse, når man ingen fødder har.',
- 'Jeg lånte lige en hånd.',
- 'Vi nåede det. Næsten tørskoede.',
- 'Den tredje plads er til mig.'
+ 'We’ve never sailed on sand before.',
+ 'Kani took the last hop twice.',
+ 'I still have the first letter Kohaku sent me.',
+ 'We should have measured the tails first.',
+ 'The beach is seven stones lighter now.',
+ 'The fox in the pool knows all my silly faces.',
+ 'I can find my way home even in the dark.',
+ 'The ones with the most legs got away first.',
+ 'The wind doesn’t care what your wings are made of.',
+ 'There was plenty of room when we got here.',
+ 'You can fit a whole island inside a bubble.',
+ 'Dancing is easy when you have no feet.',
+ 'I just borrowed a hand.',
+ 'We made it. And we’re almost dry.',
+ 'They saved the third seat for me.'
 ];
 const friendNotes=[
- 'Jeg øvede mig på at sige hej under vandet.',
- 'Der er plads til alle otte arme i en spand.',
- 'Kani sagde, at min skygge måtte blive.',
- 'Det kildede helt ud i den ottende arm.',
- 'Jeg gravede en lille stjerne op til Kohaku.',
- 'Vi ville bare have den allersidste nød med.',
- 'Det er tilladt at låne lidt højde af en ven.',
- 'Jeg lånte en hale. Kani lånte en arm.',
- 'Ingen af os ved, hvem der sprøjtede først.',
- 'Der gik en lille smule knude på dansen.',
- 'I dag lærte vinden Kani at flyve.',
- 'Vi rykkede tættere sammen, da det begyndte at regne.',
- 'Jeg så to lange ører i månen.',
- 'Selv med otte arme holdt jeg godt fast.',
- 'Engang vinkede jeg fra vandet. Nu vinker vi sammen.'
+ 'I practiced saying hello underwater.',
+ 'All eight arms fit in one bucket.',
+ 'Kani said my shadow could stay.',
+ 'It tickled all the way to the tip of my eighth arm.',
+ 'I dug up a little star for Kohaku.',
+ 'We just wanted to fit one last coconut on top.',
+ 'It’s okay to borrow a little height from a friend.',
+ 'I borrowed a tail. Kani borrowed an arm.',
+ 'None of us knows who splashed first.',
+ 'We got a little tangled up in the dance.',
+ 'Today the wind taught Kani to fly.',
+ 'We squeezed in closer when the rain started.',
+ 'I saw two long ears in the moon.',
+ 'I held on tight. With all eight arms.',
+ 'I used to wave from the water. Now we wave together.'
 ];
 const nightnotes=[
- 'Jeg talte til ti. Så tjekkede jeg igen.',
- 'En sløjfe kan godt sidde på en klo.',
- 'Man skal helst liste med alle ben på én gang.',
- 'Vi har kun brugt de farver, hun bedst kan lide.',
- 'Bjerget vendte sig, da vi nåede toppen.',
- 'Vi vandt. Begge to.',
- 'Vi dansede uden at larme. Næsten.',
- 'Indenfor er der plads til én konge. Og en ven.',
- 'Vi havde lovet ikke at gynge på månen.',
- 'Vi satte den op igen før daggry.',
- 'Jeg fejede også mig selv op.',
- 'Der er en hel strand i de tre haler.',
- 'Der blev en til hver. Næsten lige store.',
- 'Det er et meget levende maleri.',
- 'Jeg er stadig ret sikker på, hun sov.'
+ 'I counted to ten. Then I checked again.',
+ 'A bow looks good on a claw, too.',
+ 'The trick is to tiptoe with all your feet at once.',
+ 'We only used her favorite colors.',
+ 'Just as we reached the top, the mountain rolled over.',
+ 'We won. Both of us.',
+ 'We danced without making a sound. Almost.',
+ 'There’s room inside for one king. And a friend.',
+ 'We promised we wouldn’t swing from the moon.',
+ 'We put it back before dawn.',
+ 'I swept myself up, too.',
+ 'There’s a whole beach in those three tails.',
+ 'One for each of us. Almost the same size.',
+ 'That painting really comes to life.',
+ 'I’m still pretty sure she was asleep.'
 ];
-const paper=['Et vink fra vandet','På besøg hos Kani','Tre på stranden','Her hører jeg til'];
+const paper=['A Wave from the Water','Visiting Kani','Three on the Beach','This Is Where I Belong'];
 function badge(canvas,bond,night){
  const g=canvas.getContext('2d');g.clearRect(0,0,216,184);
  g.save();g.fillStyle='#ffdfa8';g.beginPath();g.arc(108,96,79,0,Math.PI*2);g.fill();
@@ -66,24 +66,25 @@ let previous=0;
 function open(w,render,light,save,volume=0){
  const night=volume===2,reef=volume===1;
  const first=night?75:reef?60:45,notes=night?nightnotes:reef?reefs:friendNotes;
- $('volumes').textContent=['Revet ↗','Kanis bog ↗','Venskabet ↗'][volume];
+ $('volumes').textContent=['The Reef ↗','Kani’s Scrapbook ↗','Friends ↗'][volume];
  const seen=k=>!!((night?w.nightbook:reef?w.reef:w.friends)&(1<<k));
  let i=seen(previous)?previous:Math.max(0,notes.findLastIndex((n,k)=>seen(k)));
  const count=night||reef?notes.filter((_,k)=>seen(k)).length:w.visits,bond=w.bond;
- $('bondStage').textContent=(night?'KANIS BOG':reef?'REVET':'SUMIS BOG')+'　·　'+count+' AF 15 MINDER';
- $('bondTitle').textContent=night?['Mens Kohaku sover','En nøgle til Kani','Sumi flytter indbo','Gardiner fra Kohaku','Brev til kongen','Lys i vinduet'][w.home||0]:reef?['Ved hulens indgang','Plads til to','En plads til hver'][(w.seats||1)-1]:paper[bond];
+ $('volumeTitle').textContent=night?'KANI’S SCRAPBOOK':reef?'THE REEF':'SUMI’S SCRAPBOOK';
+ $('volumeCount').textContent=count+' OF 15 MEMORIES';
+ $('bondTitle').textContent=night?['While Kohaku Sleeps','A Key for Kani','Sumi Brings the Furniture','Curtains from Kohaku','Mail for the King','A Light in the Window'][w.home||0]:reef?['At the Cave Entrance','Room for Two','A Seat for Everyone'][(w.seats||1)-1]:paper[bond];
  $('bondHelp').textContent=night?[
-   'Se nr. 76–90 til ende. Kani gemmer et billede fra hver tur. Tryk T ude på øen for de fem traditioner.',
-   'Kani er flyttet ind i kokosnødden. I morgen hjælper Sumi med at indrette den lille stue.',
-   'Nu har huset et møbleret værelse. Efter to døgn kommer Kohaku med gardiner.',
-   'En blomstret rest fra Kohakus gemmer. Efter tre døgn er der postkasse ved døren.',
-   'Der er kommet en postkasse. Fem døgn efter indflytning tænder Kani sin lanterne.',
-   'Kig efter Kani i vinduet om aftenen. Tryk T på øen for de fem traditioner.'
- ][w.home||0]:reef?(!count?'Se historierne 61–75. Sumi samler sine skatte i hulen, når vandet trækker sig.':w.seats===3?'Tre siddepladser ved Sumis hule. Tryk J ude på øen for at se de fem stille stunder.':w.seats===2?'To sten ved hulen. Tre døgn efter det første besøg er der plads til alle.':'Én sten ved hulen. I morgen er der plads til to.'):[
-   'Se en af historierne 46–60 til ende. Sumi gemmer et billede fra hver af dem.',
-   'Sumi kigger frem mellem bølgerne. Efter fire forskellige minder og et døgn tør hun vinke tilbage.',
-   'Sumi tør nu komme tættere på. Efter ni forskellige minder og to døgn hører hun til på øen.',
-   count<15?'Nu bliver Sumi og leger. Vælg et tomt felt for at finde det næste minde.':'Alle femten billeder er her. Se efter et lille hjerte, når Sumi går med de andre.'
+   'Watch stories 76–90. Kani saves a picture as each one ends. Press T on the island for five little traditions.',
+   'Kani has moved into the coconut. Tomorrow Sumi will help furnish his little room.',
+   'The furniture is in place. Two days after Kani moves in, Kohaku brings curtains.',
+   'Kohaku found a scrap of flowered fabric. Three days after Kani moves in, he gets a mailbox.',
+   'There’s a mailbox by the door. Five days after moving in, Kani lights his lantern.',
+   'Look for Kani at his window after sunset. Press T on the island for five little traditions.'
+ ][w.home||0]:reef?(!count?'Watch stories 61–75. As the tide goes out, Sumi gathers her treasures in the cave.':w.seats===3?'Three seats by Sumi’s cave. Back on the island, press J for five quiet moments.':w.seats===2?'Two stones by the cave. Three days after your first visit, there’s room for everyone.':'One stone by the cave. Tomorrow there’ll be room for two.'):[
+   'Watch stories 46–60. Sumi saves a picture as each one ends.',
+   'Sumi peeks out between the waves. After a day and four different memories, she’s brave enough to wave back.',
+   'Sumi dares to come a little closer. After two days and nine different memories, the island feels like home.',
+   count<15?'Sumi is here to stay and play. Pick an empty spot to find the next memory.':'All fifteen pictures are here. Look for a little heart when Sumi walks with her friends.'
  ][bond];
  badge($('sumiBadge'),bond,night);
  const out=$('souvenirImage'),g=out.getContext('2d'),fg=document.createElement('canvas'),v=document.createElement('canvas');
@@ -92,15 +93,15 @@ function open(w,render,light,save,volume=0){
  const buttons=notes.map((_,k)=>{
    const b=document.createElement('button');b.textContent=k+first+1;
    b.className=seen(k)?'seen':'';
-   b.title=(k+first+1)+' · '+reel[first+k].name+(seen(k)?' · Gemt':' · Endnu ikke set');
+   b.title=(k+first+1)+' · '+reel[first+k].name+(seen(k)?' · Saved':' · Not seen yet');
    b.setAttribute('aria-label',b.title);b.onclick=()=>choose(k);caps.append(b);return b
  });
  function choose(k){
    previous=i=k;
-   const page=reel[first+k],got=seen(k),name=page.name,quote=got?notes[k]:night?'Se historien til ende for at få Kanis billede.':'Se historien til ende for at få Sumis billede.';
+   const page=reel[first+k],got=seen(k),name=page.name,quote=got?notes[k]:night?'Watch to the end to get Kani’s picture.':'Watch to the end to get Sumi’s picture.';
    for(const [j,b] of buttons.entries())b.setAttribute('aria-pressed',String(j===k));
    $('revisit').dataset.scene=k+first+1;
-   $('revisit').textContent=(got?'Gense nr. ':'Se nr. ')+(k+first+1);
+   $('revisit').textContent=(got?'Replay ':'Watch ')+(k+first+1);
    $('savePrint').hidden=!got;
    $('albumCaption').textContent=name+' · '+quote;
    out.setAttribute('aria-label',name+'. '+quote);
@@ -128,7 +129,7 @@ function open(w,render,light,save,volume=0){
        for(let x=0;x<=1504;x+=4)g.lineTo(x,y+24*Math.sin(x/101-j)+8*Math.sin(x/39+j));
        g.lineTo(1504,846);g.fill()
      }
-     g.textAlign='center';g.fillStyle='#f9dfb1';g.font='600 29px Segoe UI';g.fillText('ET MINDE PÅ VEJ',752,761)
+     g.textAlign='center';g.fillStyle='#f9dfb1';g.font='600 29px Segoe UI';g.fillText('A MEMORY IN THE MAKING',752,761)
    }
    g.restore();
    g.save();g.translate(64,964);g.fillStyle='#3e2445';g.font='bold 54px Georgia';g.fillText(name,0,0,1270);
@@ -140,7 +141,7 @@ function open(w,render,light,save,volume=0){
  }
  $('previousPrint').onclick=()=>choose((i+notes.length-1)%notes.length);
  $('nextPrint').onclick=()=>choose((i+1)%notes.length);
- $('savePrint').onclick=()=>{if(seen(i)){const n=i+first+1;out.toBlob(b=>save(b,'Ræveøen - '+(night?'Kanis':'Sumis')+' minde '+n+'.png'),'image/png')}};
+ $('savePrint').onclick=()=>{if(seen(i)){const n=i+first+1;out.toBlob(b=>save(b,"Kohaku's Island - "+(night?"Kani's":"Sumi's")+' Memory '+n+'.png'),'image/png')}};
  choose(i)
 }
 globalThis.Venner={open}

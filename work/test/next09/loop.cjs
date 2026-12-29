@@ -1,5 +1,5 @@
 const {chromium}=require('playwright-core'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
-const URL=require('url').pathToFileURL(path.resolve(process.argv[2]||process.env.ISLE09_DEV||'../outputs/Raeveoen-09/Raeveoen.html')).href;
+const URL=require('url').pathToFileURL(path.resolve(process.argv[2]||process.env.ISLE09_DEV||'../outputs/Kohakus-Island/Kohakus-Island.html')).href;
 (async()=>{
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--mute-audio','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND']});
 const errors=[];
@@ -67,6 +67,6 @@ try {
  await page.keyboard.press('l');const more=await page.evaluate(()=>simStep(490));
  const seen=await page.evaluate(()=>historyLog.slice(91));assert(seen[0]>=90&&seen[0]<110);
  assert(seen[1]>=0&&seen[1]<90);
- assert.equal(errors.length,0);console.log('PASS ordered playback + transitions + Øliv, seconds',result.total,result.newTime,JSON.stringify(more))
+ assert.equal(errors.length,0);console.log('PASS ordered playback + transitions + Island Life, seconds',result.total,result.newTime,JSON.stringify(more))
 } finally{await browser.close()}
 })()

@@ -92,7 +92,7 @@ function pictureBook(p,read,turn,lower){
 }
 
 // 36 · A castle from the cover of a book.
-extra(36,'En bog og et sandslot',24,()=>{
+extra(36,'Storybook Sandcastle',24,()=>{
   const sit=gate(.37,23.76,1.36),read=gate(1.11,env.castleCrown?19.81:22.09,.77);
   const compare=gate(16.33,18.95,.58),lower=gate(15.7,21.6,1)-.84*compare,nod=arch(18.87,19.65);
   const turn=phase(4.63,5.63)+phase(10.47,11.38)+phase(14.03,14.87);
@@ -174,7 +174,7 @@ function shoreFriend(x,y,travel,peek,step){
 }
 
 // 37 · A seashell with company inside.
-extra(37,'På opdagelse i middagsluren',24,()=>{
+extra(37,'A Naptime Adventure',24,()=>{
   const sit=gate(.37,23.91,1.56),nap=gate(1.48,22.07,.93);
   // Stay clear of yesterday's castle at all zoom levels.
   const gx=islandX(663-174*nearCamera()),gy=roamY(790),h=roamY(832);
@@ -235,7 +235,7 @@ function hairbrush(x,y,a,s){
 }
 const reverseFace=q=>(q<.5?1:-1)*(.69+.31*abs(2*q-1));
 // 38 · A little stowaway in the white fur.
-extra(38,'En gæst i halerne',23,()=>{
+extra(38,'Hiding in Her Tails',23,()=>{
   const gx=roamX(1150),gy=roamY(805);
   const sit=gate(.35,22.88,1.46),turn=gate(.81,21.35,.61);
   const brushing=gate(2.77,12.04,.63),stroke=brushing*(.5+.5*sin(t*2.9));
@@ -291,7 +291,7 @@ extra(38,'En gæst i halerne',23,()=>{
 }
 {
 // 39 · A view to share. Let passing birds draw the gaze out into the bay.
-extra(39,'Herfra kan vi se det hele',24,()=>{
+extra(39,'We Can See It All!',24,()=>{
   const sit=ease(.42,2.19)*(1-ease(20.21,21.64)),watch=gate(1.05,22.26,.78);
   const close=gate(8.92,21.04,1.8);
   const gx=islandX(920-91*nearCamera()),gy=roamY(735),h=gy+6;

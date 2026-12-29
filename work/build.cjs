@@ -6,6 +6,7 @@ const data='const artwork='+JSON.stringify(['day.png','sunset.png','night.png','
 const scripts=['head','kohaku','crab','props','fox','gull','sea','panosea','island','climate','keepsakes','stories','walk','beach','grove','evening','moments','daily','post','sumi','arrival','playmates','trio','visitors','ebb','pools','diving','interludes','sleep','midnight','dawn','rituals','secrets','end-stories','tidemarks','reef','coconut','sound','stationery','album','view'].map(f=>src(f+'.js')).join('\n');
 new Function(scripts);
 const page=src('view.html').replace('/*__EMBED__*/',()=>data+'\n'+scripts);
-const out=process.argv[2]||'Raeveoen.html';
+const out=process.argv[2]||'Kohakus-Island.html';
+fs.mkdirSync(require('node:path').dirname(out),{recursive:true});
 fs.writeFileSync(out,page);
 console.log(out,page.length);

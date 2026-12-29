@@ -12,7 +12,7 @@ $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path -LiteralPath $compiler)) { throw 'Missing .NET Framework x64 compiler.' }
 $page = (Resolve-Path -LiteralPath $Html).ProviderPath
 if ($SdkPackage) { $pkg = (Resolve-Path -LiteralPath $SdkPackage).ProviderPath }
-$hostCode = Join-Path $PSScriptRoot 'Raeveoen.cs'
+$hostCode = Join-Path $PSScriptRoot 'Kohakus-Island.cs'
 $smokeCode = Join-Path $PSScriptRoot 'Smoke.cs'
 $build = Join-Path $PSScriptRoot 'obj'
 New-Item -ItemType Directory -Force -Path $build | Out-Null
@@ -44,16 +44,16 @@ try {
         }
     } finally { $zip.Dispose() }
     $common = @('/nologo','/platform:x64','/optimize+','/warnaserror+','/codepage:65001',
-        '/win32manifest:..\app.manifest','/win32icon:..\Raeveoen.ico',
+        '/win32manifest:..\app.manifest','/win32icon:..\Kohakus-Island.ico',
         '/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:dist\Microsoft.Web.WebView2.Core.dll')
-    & $compiler @common /target:winexe /out:dist\Raeveoen.scr $hostCode
+    & $compiler @common /target:winexe /out:dist\Kohakus-Island.scr $hostCode
     if ($LASTEXITCODE) { throw 'Host build failed.' }
-    $destPage = Join-Path $build 'dist\Raeveoen.html'
+    $destPage = Join-Path $build 'dist\Kohakus-Island.html'
     if ($page -ne $destPage) { Copy-Item -LiteralPath $page -Destination $destPage -Force }
     if ($WithSource) {
-        New-Item -ItemType Directory -Force -Path dist\kilde | Out-Null
-        foreach ($file in 'Raeveoen.cs','Raeveoen.ico','app.manifest','build.ps1','Smoke.cs','BUILD.md') {
-            Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination dist\kilde -Force
+        New-Item -ItemType Directory -Force -Path dist\source | Out-Null
+        foreach ($file in 'Kohakus-Island.cs','Kohakus-Island.ico','app.manifest','build.ps1','Smoke.cs','BUILD.md') {
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination dist\source -Force
         }
         $guide = if (Test-Path -LiteralPath '..\Windows.txt') { '..\Windows.txt' } else { '..\..\Windows.txt' }
         Copy-Item -LiteralPath $guide -Destination dist -Force

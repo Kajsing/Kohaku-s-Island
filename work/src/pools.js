@@ -112,7 +112,7 @@ function lookingGlass(gx,gy,p,pose,wet){
   }
   end()
 }
-extra(66,'Spejlbilledet',24,()=>{
+extra(66,'The Reflection',24,()=>{
   const close=nearCamera(),gx=islandX(964-230*close)-83,gy=islandY(862-19*close);
   const sit=gate(.42,23.86,1.64),wet=gate(.76,22.94,1.64);
   const jump=arch(7.98,8.58),lean=key([0,.1],[2.5,.36],[3.23,.12],[4.01,.36],
@@ -184,7 +184,7 @@ function pearl(x,y,s,turn,flat){
   e(-13,-16,11,6,'#fff',null,0,-.51);dot(-23,-4,4,'#fff');
   save(0,0,turn);star(15,-9,10,'#fffaf6');dot(24,2,2.4,'#eefaff');end();end()
 }
-extra(67,'Perlen på afveje',23,()=>{
+extra(67,'The Runaway Pearl',23,()=>{
   const close=nearCamera(),y=islandY(850),x=islandX(1055);
   const gx=islandX(489-59*close),gy=y-17,base=islandX(715),target=islandX(1498);
   const hit=4.18,second=10.08,catchAt=12.4,release=15.37,returnAt=17.88;
@@ -320,7 +320,7 @@ function burrow(x,y,q,behind){
   }
   end()
 }
-extra(68,'De generte blomster',22,()=>{
+extra(68,'The Shy Flowers',22,()=>{
   const close=nearCamera(),x=islandX(900+210*close),y=islandY(884);
   const spread=132+12/actorSize-7*close;
   const first=islandX(480),last=x-3*spread-191;
@@ -462,7 +462,7 @@ globalThis.drawReefMill=(ctx,x,y)=>{
   const old=c;c=ctx;
   try{seaMill(x,y,0,millRest,.292,true,0)}finally{c=old}
 };
-extra(69,'Den knækkede mølle',25,()=>{
+extra(69,'The Broken Pinwheel',25,()=>{
   const close=nearCamera(),base=islandX(818+220*close),ground=islandY(858);
   const pickup=ease(2.94,4.36),carry=gate(16.92,21.73,.57),trip=sandStep(t,17.16,21.37);
   const step=(islandX(1496)-base)*trip/61;
@@ -633,7 +633,7 @@ function thankYou(x,y,start,big){
   e(-.45*r,-.63*r,.28*r,.11*r,'#fff',null,0,-.48);
   littleHeart(0,.1*r,.032*r,.17*sin(4*q));end()
 }
-extra(70,'Kuglefisken',26,()=>{
+extra(70,'The Pufferfish',26,()=>{
   const close=nearCamera(),base=islandX(934+164*close),shore=islandX(1428-108*close);
   const pool=islandX(1155-71*close),shallow=islandY(952),land=islandY(877);
   const parade=sandStep(t,13.43,17.49,.21),march=gate(13.43,17.49,.47);

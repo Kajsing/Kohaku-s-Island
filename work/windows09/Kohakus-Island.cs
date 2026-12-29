@@ -10,9 +10,9 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 
-[assembly: AssemblyTitle("Ræveøen 0.9 · Mens Kohaku sover")]
-[assembly: AssemblyDescription("Lydløs pauseskærm med Kohaku, Kani og Sumi")]
-[assembly: AssemblyProduct("Ræveøen 0.9 · Mens Kohaku sover")]
+[assembly: AssemblyTitle("Kohaku’s Island 0.9 · While Kohaku Sleeps")]
+[assembly: AssemblyDescription("A silent screensaver featuring Kohaku, Kani and Sumi")]
+[assembly: AssemblyProduct("Kohaku’s Island 0.9 · While Kohaku Sleeps")]
 [assembly: AssemblyVersion("0.9.0.0")]
 [assembly: AssemblyFileVersion("0.9.0.0")]
 
@@ -22,7 +22,7 @@ namespace Raeveoen
 
     static class Program
     {
-        internal const string Title = "Ræveøen 0.9 · Mens Kohaku sover";
+        internal const string Title = "Kohaku’s Island 0.9 · While Kohaku Sleeps";
         internal static Mode Parse(string[] args, out IntPtr parent)
         {
             parent = IntPtr.Zero;
@@ -51,11 +51,11 @@ namespace Raeveoen
             if (mode == Mode.Invalid) return 2;
             if (mode == Mode.Info)
             {
-                MessageBox.Show("Kohaku, Kani og Sumi på Ræveøen\r\n\r\n" +
-                    "Pauseskærmen viser en lydløs historie på hver skærm. " +
-                    "Tryk på en tast, klik eller flyt musen for at vende tilbage.\r\n\r\n" +
-                    "Åbn Raeveoen.html i en browser for at vælge historier og lyd. " +
-                    "Lad filerne i mappen blive sammen.",
+                MessageBox.Show("Kohaku, Kani and Sumi\r\n\r\n" +
+                    "The screensaver plays a silent story on each display. " +
+                    "Press any key, click or move the mouse to return to your desktop.\r\n\r\n" +
+                    "Open Kohakus-Island.html in a browser to choose a story or turn on sound. " +
+                    "Keep all the files in the same folder.",
                     Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return 0;
             }
@@ -63,7 +63,7 @@ namespace Raeveoen
             {
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
                 Application.EnableVisualStyles();
-                string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Raeveoen.html");
+                string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Kohakus-Island.html");
                 if (!File.Exists(path)) return 3;
                 string profile = Path.Combine(Environment.GetFolderPath(
                     Environment.SpecialFolder.LocalApplicationData), "Raeveoen", "WebView2");

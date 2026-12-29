@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const saver=location.hash==='#saver',studio=location.hash==='#studio';
 const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(x=clamp(x),x*x*(3-2*x));
-const modes=['Skiftende lys','Dag','Solnedgang','Nat'];
+const modes=['Day and night','Day','Sunset','Night'];
 const stages=[0,1,2,3,4,5].map((_,i)=>{const a=new Image();a.src=artwork[i];return a});
 const N=reel.length,allScenes=reel.concat(moments);
 const probe=document.createElement('canvas');probe.width=probe.height=1;
@@ -32,7 +32,7 @@ if(!studio&&!saver)window.addEventListener('storage',e=>{
   if($('journal').open)$('whereSaved').textContent=changedMessage;
   if(!document.hidden)message(changedMessage)
 });
-const changedMessage='Øen blev skiftet i en anden fane. Genindlæs siden for at besøge den.';
+const changedMessage='A different island is open in another tab. Reload this page to visit it.';
 function remember(){if(!studio){savingAt=logbook.seconds;local=!nativeView&&!changedElsewhere&&IslandLife.persist(storage,logbook)}}
 let sky=null, touches={}, volume=2;
 function worldNow(){return IslandLife.sample(logbook,logbook.seconds,Date.now(),guest,sky)}
@@ -135,7 +135,7 @@ function autoCut(now){
 }
 function changeReel(){
   wild=!wild;recent=[scene];resetDeck();icons();
-  message(wild?'Øliv · Blandede scener med små pauser':'Alle '+N+' scener i rækkefølge');
+  message(wild?'Island Life · Shuffled stories with quiet moments in between':'All '+N+' stories in order');
 }
 if(saver)document.body.classList.add('saver');
 const seaSound=new Audio();seaSound.loop=true;seaSound.volume=.88;
@@ -147,22 +147,22 @@ function icons(){
   drawIcon('shuffle','<path d="M3 6h2.5C11 6 13 18 18.5 18H21m-3 3 3-3-3-3M3 18h2.5q2 0 4-3m5-6q2-3 4-3H21m-3-3 3 3-3 3"/>');
   $('shuffle').dataset.active=wild;
   $('shuffle').setAttribute('aria-pressed',String(wild));
-  $('shuffle').setAttribute('aria-label',wild?'Scener i rækkefølge (L)':'Øliv · bland scener (L)');
+  $('shuffle').setAttribute('aria-label',wild?'Play in order (L)':'Island Life · Shuffle stories (L)');
   drawIcon('pause',paused?'<path d="M7 4L20 12 7 20Z" fill="currentColor"/>':'<path d="M9 5V19M15 5V19" stroke-width="3.3"/>');
-  $('pause').setAttribute('aria-label',paused?'Afspil (mellemrum)':'Pause (mellemrum)');
+  $('pause').setAttribute('aria-label',paused?'Play (Space)':'Pause (Space)');
   drawIcon('mute','<path d="M3 9h4l5-4v14l-5-4H3Z"/>'+(muted?'<path d="m16 10 5 5m0-5-5 5"/>':'<path d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/>'));
   $('mute').dataset.active=!muted;
-  $('mute').setAttribute('aria-label',muted?'Slå lyd til (M)':'Slå lyd fra (M)');
+  $('mute').setAttribute('aria-label',muted?'Unmute (M)':'Mute (M)');
   const sun='<circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.6 4.6l1.7 1.7m11.4 11.4 1.7 1.7m-14.8 0 1.7-1.7M17.7 6.3l1.7-1.7"/>';
   drawIcon('time',['<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>',sun,'<path d="M3 16h18M6 20h12M7 16a5 5 0 1 1 10 0M12 4v3M5 7l2 2M19 7l-2 2M2 12h2m16 0h2"/>','<path d="M20.9 14.2a9.3 9.3 0 0 1-11.2-11A9.3 9.3 0 1 0 20.9 14.2Z"/><path d="M17 3v6m-3-3h6"/>'][mode]);
   $('time').dataset.phase=mode;
-  $('time').setAttribute('aria-label',modes[mode]+' · Skift lys (D)');
+  $('time').setAttribute('aria-label',modes[mode]+' · Change lighting (D)');
   const f=!!document.fullscreenElement;
   drawIcon('full',f?'<path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/>':'<path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/>');
-  $('full').setAttribute('aria-label',f?'Forlad fuld skærm (F)':'Fuld skærm (F)');
+  $('full').setAttribute('aria-label',f?'Exit full screen (F)':'Full screen (F)');
 }
 function identify(){
-  $('chapter').textContent=trip?(trip.a.sumi||trip.b.sumi?'Tre på tur':'På tur med Kani'):allScenes[current()].name;
+  $('chapter').textContent=trip?(trip.a.sumi||trip.b.sumi?'A Walk for Three':'A Walk with Kani'):allScenes[current()].name;
   [...$('tiles').children].forEach((el,i)=>el.setAttribute('aria-current',String(i===scene)));
 }
 function light(time,num=0){
@@ -386,7 +386,7 @@ function photograph(){
   canvas.toBlob(b=>{
     if(!b)return;
     const a=document.createElement('a');a.href=URL.createObjectURL(b);
-    a.download='Raeveoen - '+allScenes[current()].name.replace('?','')+'.png';a.click();
+    a.download="Kohaku's Island - "+allScenes[current()].name.replace(/[<>:"/\\|?*]/g,'')+'.png';a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),10000)
   },'image/png')
 }
@@ -456,11 +456,11 @@ function sizePanel(open){
 function adjustSize(value){
   if(trip){entry.length=trip.age;trip=null;planSky();identify()}
   actorPercent=Math.max(20,Math.min(100,Math.round(value/5)*5));
-  const label=actorPercent+' %';
+  const label=actorPercent+'%';
   $('sizeValue').textContent=label;$('actorRange').value=actorPercent;
   $('actorRange').setAttribute('aria-valuetext',label);
   if(!$('gallery').hidden)gallery(false);
-  if($('sizePanel').hidden)message('Figurstørrelse · '+label);
+  if($('sizePanel').hidden)message('Character size · '+label);
   selected=-1e5;forced=true;reveal()
 }
 function filterGallery(onlyNew){
@@ -493,14 +493,14 @@ function sound(){
   if(muted||paused||$('journal').open){seaSound.pause();sfx.stop()}
   else{
     sfx.enable(effects);if(!seaSound.src)seaSound.src=lagoon;
-    seaSound.play().catch(()=>{muted=true;icons();message('Lyden kunne ikke afspilles')})
+    seaSound.play().catch(()=>{muted=true;icons();message('Couldn’t play the sound')})
   }icons()
 }
 function pause(){paused=!paused;sound();reveal()}
 function lights(){const now=performance.now();previous=liveLight(now);lastChange=now;mode=(mode+1)%4;message(modes[mode]);icons();forced=true}
 async function full(){
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
-  catch{message('Brug F11 for fuld skærm')}
+  catch{message('Press F11 for full screen')}
 }
 let tab=0,postal=0,available=0,incoming=null,readThrough=0;
 function letterId(){return Math.min(7,worldNow().mailDay)}
@@ -516,14 +516,14 @@ function turnPage(){
   if(empty){Strandkort.envelope($('envelope'));return}
   postal=Math.max(0,Math.min(available-1,postal));
   Strandkort.picture($('postcard'),postal,render,light);
-  $('cardIndex').textContent='Kort '+(postal+1)+' af '+available;
+  $('cardIndex').textContent='Card '+(postal+1)+' of '+available;
   const control=document.activeElement;
   $('inscription').textContent=Strandkort.cards[postal].slice(3).join(' ')+'  ·  Kani';
   $('older').disabled=postal===0;$('newer').disabled=postal===available-1;
   if(available>1&&control===$('older')&&control.disabled)$('newer').focus();
   if(available>1&&control===$('newer')&&control.disabled)$('older').focus();
-  $('letterHelp').textContent=available===7?'Alle syv kort er kommet frem. Vælg et kort, og gem det i fuld størrelse.':
-    'Der kommer et nyt kort hver dag i en uge. Du behøver ikke holde øen åben.';
+  $('letterHelp').textContent=available===7?'All seven postcards have arrived. Pick a favorite to save at full size.':
+    'A new postcard arrives each day for a week, even while you’re away.';
   readThrough=Math.max(readThrough,postal+1);
   try{if(!changedElsewhere)storage?.setItem('raeveoen.opened.09',JSON.stringify([logbook.birth,readThrough,logbook.revision]))}catch{}
   refreshMail()
@@ -555,7 +555,7 @@ function wireBook(){
   restored();
   for(const name of ['shell','boat','glow'])Strandkort.stampCanvas($(name+'Stamp'),name);
   $('older').onclick=()=>{postal--;turnPage()};$('newer').onclick=()=>{postal++;turnPage()};
-  $('saveCard').onclick=()=>{const name='Strandpost '+String(postal+1).padStart(2,'0')+' - Kani.png';$('postcard').toBlob(b=>saveAs(b,name),'image/png')};
+  $('saveCard').onclick=()=>{const name="Kohaku's Island - Postcard "+String(postal+1).padStart(2,'0')+' - Kani.png';$('postcard').toBlob(b=>saveAs(b,name),'image/png')};
   $('rituals').onclick=()=>{$('journal').close();watchReef(true)};
   $('stillReef').onclick=()=>{$('journal').close();watchReef()};
   $('bookTabs').onclick=e=>{const el=e.target.closest('button[data-tab]');if(el)openLeaf(+el.dataset.tab)};
@@ -572,16 +572,16 @@ function wireBook(){
   function cancel(txt=welcome){
     incoming=null;$('islandFile').value='';$('importChoice').hidden=true;$('copyText').textContent=txt
   }
-  $('saveIsland').onclick=()=>saveAs(new Blob([JSON.stringify(logbook)],{type:'application/json'}),'Raeveoen - mine minder.json');
+  $('saveIsland').onclick=()=>saveAs(new Blob([JSON.stringify(logbook)],{type:'application/json'}),"Kohaku's Island - My Memories.json");
   $('readIsland').onclick=()=>{cancel();$('islandFile').click()};
   $('cancelIsland').onclick=()=>cancel();
   $('islandFile').onchange=async()=>{
     const [file]=$('islandFile').files;if(!file)return;
     try{if(file.size<2048)incoming=IslandLife.decode(await file.text())}catch{}
-    if(!incoming){cancel('Filen indeholder ingen gyldig ø. Din egen ø er uændret.');return}
+    if(!incoming){cancel('We couldn’t find an island in that file. Your island is unchanged.');return}
     const count=incoming.stories;
-    $('copyText').textContent='Dag '+(1+Math.floor(IslandLife.sample(incoming).ageDays))+' · '+count+(count===1?' historie. ':' historier. ')+
-       'Hvis du vælger denne ø, erstatter den din nuværende ø. Gem en kopi først, hvis du vil beholde begge.';
+    $('copyText').textContent='Day '+(1+Math.floor(IslandLife.sample(incoming).ageDays))+' · '+count+(count===1?' story. ':' stories. ')+
+       'This will replace your current island. Save a copy first if you’d like to keep both.';
     $('importChoice').hidden=false;$('confirmIsland').focus()
   };
   $('confirmIsland').onclick=()=>{
@@ -591,9 +591,9 @@ function wireBook(){
     changedElsewhere=false;local=IslandLife.adopt(storage,book);
     Object.assign(logbook,book);guest=null;touches={};sky=null;version=0;clock=0;
     remember();restored();$('journal').close();
-    if(wild)changeReel();select(book.next??firstNew);message(local?'Din ø er flyttet ind':'Øen er åben i dette vindue')
+    if(wild)changeReel();select(book.next??firstNew);message(local?'Welcome back to your island':'Your island is open in this window')
   };
-  $('journal').addEventListener('close',()=>{cancel();$('transfer').open=false})
+  $('journal').addEventListener('close',()=>{cancel();$('transfer').open=false;$('guide').open=false})
 }
 
 
@@ -602,23 +602,23 @@ function openBook(leaf){
   gallery(false);sizePanel(false);
   const w=worldNow(),seen=logbook.stories;
   refreshMail();postal=Math.max(0,available-1);
-  $('shellText').textContent=w.shell<0?'Der er nogen inde i den lilla skal.':'Se efter to øjne ved lavvande. Den lille nabo kan stadig løbe.';
-  $('boatText').textContent=w.boat<0?'En tegning kan komme langt omkring.':'Båden vugger i vandkanten. Kig i dine postkort.';
-  $('glowText').textContent=w.glow<0?'Hvem tænder alle de små lys i vandet?':'Rør ved den blå stjerne ved vandet, når mørket falder på.';
-  $('ageLine').textContent='RÆVEØEN   ·   DAG '+(Math.floor(w.ageDays)+1)+'   ·   '+seen+(seen===1?' HISTORIE':' HISTORIER');
-  $('bootText').textContent=w.age<0?'Hvad kan man mon fange ud over fisk?':w.age<26?'De har stillet støvlen ved trappen.':w.bloom<.4?'Et lille skud har fundet vej op af støvlen.':'Støvlen er blevet en blomsterpotte.';
-  $('royalText').textContent=w.crown<0?'En hemmelighed gemmer sig i skallen.':'Kani tager stadig kronen på til en gåtur.';
-  $('fortText').textContent=!logbook.builds?'Kani venter på en rolig stund i sandet.':!w.castle?'Havet har taget slottet. Kani kan bygge et nyt.':w.wash>0?'Nu skyller bølgerne ind over tårnene.':'Slottet står, til højvandet kommer.';
-  $('palmText').textContent=w.ageDays<.13?'En kokosnød er drevet i land.':w.growth<.21?'Se efter det første lille grønne skud.':w.growth<.98?'Bladene bliver større dag for dag.':'Den lille palme har fået sine egne kokosnødder.';
-  $('palmAge').textContent=w.growth>.98?'Vokset på tre dage':'Vokser også mellem besøg';
-  $('tidetext').textContent=w.tide>.9?'Højvande':w.tide<.1?'Lavvande':IslandLife.sample(logbook,logbook.seconds+1).tide>w.tide?'Vandet stiger':'Vandet trækker sig tilbage';
+  $('shellText').textContent=w.shell<0?'Someone’s home in the purple shell.':'Look for two tiny eyes at low tide. That little neighbor can still run!';
+  $('boatText').textContent=w.boat<0?'A drawing can travel a long way.':'The boat bobs by the shore. Check your postcards.';
+  $('glowText').textContent=w.glow<0?'Who turns on all those little lights in the water?':'Tap the blue star by the shore after dark.';
+  $('islandStats').textContent='DAY '+(Math.floor(w.ageDays)+1)+' · '+seen+(seen===1?' STORY':' STORIES');
+  $('bootText').textContent=w.age<0?'What else might you catch besides fish?':w.age<26?'They left the boot by the steps.':w.bloom<.4?'A tiny sprout peeks out of the boot.':'The boot is a flowerpot now.';
+  $('royalText').textContent=w.crown<0?'There’s a secret inside the shell.':'Kani still wears his crown on walks.';
+  $('fortText').textContent=!logbook.builds?'Kani is waiting for a quiet moment on the beach.':!w.castle?'The sea took the castle. Kani can build another.':w.wash>0?'Waves are washing over the towers.':'The castle will stand until high tide.';
+  $('palmText').textContent=w.ageDays<.13?'A coconut has washed ashore.':w.growth<.21?'Look for the first tiny green shoot.':w.growth<.98?'The leaves grow bigger every day.':'The little palm has coconuts of its own.';
+  $('palmAge').textContent=w.growth>.98?'Grew in three days':'Grows while you’re away';
+  $('tidetext').textContent=w.tide>.9?'High tide':w.tide<.1?'Low tide':IslandLife.sample(logbook,logbook.seconds+1).tide>w.tide?'Tide coming in':'Tide going out';
   $('tidelevel').style.width=(5+95*w.tide)+'%';
-  $('whereSaved').textContent=changedElsewhere?changedMessage:local?'Minderne gemmes her på enheden. Se en historie til ende for at lade den sætte spor.':'Minderne varer, indtil dette vindue lukkes. Din browser tillader ikke lokal lagring her.';
+  $('whereSaved').textContent=changedElsewhere?changedMessage:local?'Memories are saved on this device. Watch a story to the end to leave a little trace on the island.':'Your browser blocks local storage here. Save a copy before closing this window to keep your memories.';
   openLeaf(typeof leaf==='number'?leaf:available>readThrough?2:logbook.friends&&tab===0?3:tab);$('journal').showModal();sound();reveal()
 }
 function wire(){
   wireBook();
-  $('showNew').textContent='Nye · '+(firstNew+1)+'–'+N;
+  $('showNew').textContent='New · '+(firstNew+1)+'–'+N;
   $('memory').onclick=openBook;
   $('journal').onclose=()=>{lastTick=0;sound();reveal()};
   $('closeBook').onclick=()=>$('journal').close();
@@ -632,7 +632,7 @@ function wire(){
     if(kind==='aurora'||kind==='meteor'){mode=0;previous=null;icons()}
     if(paused)pause();forced=true;message(magic.textContent.trim())
   });
-  $('showAll').textContent='Alle · '+N;
+  $('showAll').textContent='All · '+N;
   $('showNew').onclick=()=>filterGallery(true);
   $('showAll').onclick=()=>filterGallery(false);
   $('sizeButton').onclick=()=>sizePanel($('sizePanel').hidden);
@@ -672,7 +672,7 @@ function wire(){
     else if(k==='arrowleft')select(scene-1);
     else if(k==='arrowright')select(scene+1);
     else if(k===' ')pause();
-    else if(k==='n'){if(wild)changeReel();select(firstNew);message('Mens Kohaku sover · 76–90')}
+    else if(k==='n'){if(wild)changeReel();select(firstNew);message('While Kohaku Sleeps · 76–90')}
     else if(k==='l')changeReel();
     else if(k==='h')openBook();
     else if(k==='j')watchReef();
@@ -702,5 +702,5 @@ Promise.all(stages.map(i=>i.decode())).then(()=>{
       render(ctx,layer,id,age,seconds,typeof tone==='number'?light(seconds,tone):tone,edition,actorScale)
     }
   }else requestAnimationFrame(tick)
-}).catch(err=>{console.error(err);message('Kunne ikke åbne øen')})
+}).catch(err=>{console.error(err);message('Couldn’t open the island')})
 })();

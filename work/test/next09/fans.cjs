@@ -1,4 +1,4 @@
-process.env.ISLE09_DEV='../outputs/Raeveoen-09/Raeveoen.html';
+process.env.ISLE09_DEV='../outputs/Kohakus-Island/Kohakus-Island.html';
 const {make}=require('../../live09/project.cjs'),fs=require('fs'),assert=require('node:assert/strict');
 const now=Date.now(),day=864e5,data=new Map(),storage={getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)};
 const book=IslandLife.empty(now-6*day,5),out=make(960,300);

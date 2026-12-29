@@ -4,8 +4,15 @@ process.chdir(path.join(__dirname,'..'));
 const master=process.env.ISLE09_DEV||'live09/pilot/Raeveoen.html';
 const html=fs.readFileSync(master,'utf8');
 const sha=crypto.createHash('sha256').update(html).digest('hex');
-assert(html.includes('Ræveøen 0.9'));
-const src=f=>fs.readFileSync((process.env.ISLE09_DEV?'src/':'live09/pilot/src/')+f+'.js','utf8');
+// Match either screening by its HTML digest, even when the file has been copied.
+function sourcesFor(hash){
+ if(hash===require('./program.json').sha)return 'live09/pilot/src';
+ if(hash===require('../gensyn09/program.json').sha)return 'gensyn09/pilot/src';
+ return 'src'
+}
+const sourceDir=process.env.ISLE09_DEV?sourcesFor(sha):'live09/pilot/src';
+assert(html.includes(sourceDir==='src'?'Kohaku’s Island 0.9':'Ræveøen 0.9'));
+const src=f=>fs.readFileSync(sourceDir+'/'+f+'.js','utf8');
 const code=['head','kohaku','crab','props','fox','gull','sea','panosea','island','climate','keepsakes','stories','walk','beach','grove','evening','moments','daily','post','sumi','arrival','playmates','trio','visitors','ebb','pools','diving','interludes','sleep','midnight','dawn','rituals','secrets','end-stories','tidemarks','reef','coconut'].map(src).join('\n');
 const view=src('view');
 assert(html.includes(code)&&html.includes(view));
@@ -28,7 +35,7 @@ assert.deepEqual(sequence.slice(0,110).sort((a,b)=>a-b),Array.from({length:110},
 const scenes=reel.concat(moments),birthday=1800000000000;
 const book=IslandLife.empty(birthday,7);
 // A controlled replay retains the first cut's blocking time for each walk.
-const timings=process.env.ISLE09_DEV?require("./program.json").segments:null;
+const timings=sourceDir==='live09/pilot/src'?null:require('./program.json').segments;
 let sky=null,entry=null;
 assert.equal(reel.length,90);
 assert.equal(moments.length,20);
@@ -81,8 +88,8 @@ const create=async()=>{
  const draw=new Function('ctx','layer','snapshot','stages',script)(ctx,layer,snapshot,stages);
  return {ctx,draw,layer}
 };
-module.exports={sha,fps,w,h,format,create,segments,groups,make,total,createCanvas};
+module.exports={sha,fps,w,h,format,create,segments,groups,make,total,createCanvas,sourcesFor,view};
 if(require.main===module){
- fs.writeFileSync('live09/program.json',JSON.stringify(format,null,1));
+ if(!process.env.ISLE09_DEV)fs.writeFileSync('live09/program.json',JSON.stringify(format,null,1));
  console.log(total,total/30,segments.length,groups.length,groups[0],groups.at(-1))
 }

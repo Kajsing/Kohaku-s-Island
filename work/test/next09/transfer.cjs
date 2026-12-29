@@ -6,7 +6,7 @@ const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const input=process.argv[2]||process.env.ISLE09_DEV;
-const html=input?path.resolve(input):path.resolve(__dirname,'../../../outputs/Raeveoen-09/Raeveoen.html');
+const html=input?path.resolve(input):path.resolve(__dirname,'../../../outputs/Kohakus-Island/Kohakus-Island.html');
 const dir=path.join(__dirname,'import');
 fs.mkdirSync(dir,{recursive:true});
 const data=(name,value)=>{
@@ -68,7 +68,7 @@ async function run(){
         item.ms=Date.now()-start;
         item.trace=await page.evaluate(()=>window.transferTrace)
       });
-      assert.equal(d.suggestedFilename(),'Raeveoen - mine minder.json');
+      assert.equal(d.suggestedFilename(),"Kohaku's Island - My Memories.json");
       const file=path.join(dir,name+'.json');
       await d.saveAs(file);
       return JSON.parse(fs.readFileSync(file,'utf8'));
@@ -82,7 +82,7 @@ async function run(){
       await choose(path.join(dir,name+'.json'));
       await page.waitForSelector('#confirmIsland');
       const msg=await page.textContent('#copyText');
-      assert.ok(msg.includes(source.stories+' historier.')&&msg.includes('erstatter'));
+      assert.ok(msg.includes(source.stories+' stories.')&&msg.includes('replace your current island'));
       assert.deepEqual(await state(),before);
       return before;
     };
@@ -106,7 +106,7 @@ async function run(){
       // Active time can advance between loading the page and opening the journal.
       assert.ok(second.seconds>=first.seconds&&second.seconds-first.seconds<5);
       assert.deepEqual(second,{...first,seconds:second.seconds});
-      assert.ok((await page.textContent('#ageLine')).includes(source.stories+' HISTORIER'));
+      assert.ok((await page.textContent('#ageLine')).includes(source.stories+' STORIES'));
       pass(name+' confirmed, exported, reloaded and re-exported');
       return second;
     };
@@ -126,15 +126,15 @@ async function run(){
     assert.deepEqual(await legacy(),prior);
     assert.equal(await page.locator('#memory.hasLetter').count(),0);
     assert.equal(await page.locator('#spreads button.seen').count(),0);
-    assert.equal(await page.textContent('#bondTitle'),'Mens Kohaku sover');
+    assert.equal(await page.textContent('#bondTitle'),'While Kohaku Sleeps');
     await page.click('#volumes');
     assert.equal(await page.locator('#spreads button.seen').count(),15);
     await page.click('#volumes');
     assert.equal(await page.locator('#spreads button.seen').count(),15);
-    assert.equal(await page.textContent('#bondTitle'),'En plads til hver');
+    assert.equal(await page.textContent('#bondTitle'),'A Seat for Everyone');
     await page.click('#volumes');
     assert.equal(await page.locator('#spreads button.seen').count(),0);
-    assert.equal(await page.textContent('#bondTitle'),'Mens Kohaku sover');
+    assert.equal(await page.textContent('#bondTitle'),'While Kohaku Sleeps');
     pass('stored 08 with 30 memories opened at 75, read postcards preserved, nightbook empty');
     const stale=await ctx.newPage();
     stale.on('pageerror',err=>report.errors.push(err.message));
@@ -145,7 +145,7 @@ async function run(){
     assert.equal(await stale.locator('#spreads button.seen').count(),15);
     const original=await adopt('v9',v9);
     const saved=await state();
-    await stale.waitForFunction(()=>document.querySelector('#whereSaved').textContent.includes('anden fane'));
+    await stale.waitForFunction(()=>document.querySelector('#whereSaved').textContent.includes('another tab'));
     // A real pagehide on the old tab must leave the newly confirmed island intact.
     await stale.goto('about:blank');await stale.close();
     assert.deepEqual(await state(),saved);
@@ -165,7 +165,7 @@ async function run(){
       badLetter:{...v6,letterAt:null},badCastle:{...v5,castle:900}
     })){
       await choose(data(name,value));
-      await page.waitForFunction(()=>document.querySelector('#copyText').textContent.includes('uændret'));
+      await page.waitForFunction(()=>document.querySelector('#copyText').textContent.includes('unchanged'));
       assert.equal(await page.isVisible('#confirmIsland'),false);
       assert.deepEqual(await state(),saved);
       assert.deepEqual(await download(name+'-unchanged'),original);

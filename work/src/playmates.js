@@ -64,7 +64,7 @@ function wholeNut(x,y,angle,dent){
 }
 
 // 51. The quiet reader, two builders and one last, incriminating coconut.
-extra(51,'Bare én til',24,()=>{
+extra(51,'Just One More',24,()=>{
   const close=nearCamera(),x=islandX(1110+115*close),y=islandY(779-17*close);
   const gx=islandX(559-61*close),gy=islandY(809),sit=gate(.22,23.91,1.43);
   const read=gate(.96,22.72,.88),lower=gate(15.13,20.56,.54),nod=arch(19.34,20.36);
@@ -176,7 +176,7 @@ function ruler(x,y,size,height,marks){
   line('M-47 -6H15','#ffb961',4.7);dot(0,0,9,gold,ink,3.1);
   end();end()
 }
-extra(52,'Hvem er højest?',24,()=>{
+extra(52,'Who’s the Tallest?',24,()=>{
   const x=islandX(737+151*nearCamera()),y=islandY(791);
   const post=gate(.42,22.58,.72),sit=gate(.44,15.46,1.52)+gate(17.06,22.97,1.16);
   const lower=gate(17.14,21.98,.97),giggle=gate(18,20.72,.46);
@@ -251,7 +251,7 @@ function borrowedTail([x,y],a,s){
   dot(0,0,9,gold,ink,3.8);dot(-2,-3,3,cream);end()
 }
 walkLeaf=borrowedTail;
-extra(53,'Haler til låns',25,()=>{
+extra(53,'Borrowed Tails',25,()=>{
   const gx=islandX(1063+417*nearCamera()),gy=islandY(728+53*nearCamera());
   const y=gy+37;
   const sway=(q)=>sin(5.83*q)*smooth((q-5.34)/.42)*smooth((8.36-q)/.45)
@@ -390,7 +390,7 @@ function shallows(x,y,f,size){
   }
   end()
 }
-extra(54,'En dråbe for meget',25,()=>{
+extra(54,'One Drop Too Many',25,()=>{
   const close=nearCamera(),gx=islandX(637-78*close),gy=islandY(831);
   const surf=islandY(env.panorama?976:944),dock=islandX(1127-48*close),sx=islandX(1375+101*close);
   const giggle=gate(19.62,22.72,.8),react=hop(11.57,12.41);
@@ -501,7 +501,7 @@ function giftBow(x,y,scale,turn){
   }
   dot(0,3,17,gold,ink,4);star(0,2,15,cream,.28);end()
 }
-extra(55,'En sløjfe om Kani',25,()=>{
+extra(55,'A Bow for Kani',25,()=>{
   const close=nearCamera(),gx=islandX(699-208*close),y=islandY(815);
   const sx=islandX(1135-9*close),kx=(gx+sx)/2+22;
   const show=gate(1.13,22.07,.62),twin=gate(8.67,21.98,.61),wrap=gate(14.86,21.34,1.25);

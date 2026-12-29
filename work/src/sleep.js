@@ -122,7 +122,7 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
 
   // 76. The last yawn, a cautious tap, then a conspiratorial wave.
   // The bubble proves she's asleep. A second one catches Sumi out.
-  extra(76,'Sover hun nu?',26,()=>{
+  extra(76,'Is She Asleep Yet?',26,()=>{
     const x=ux(),y=uy(),rest=1-ease(2.4,6.53);
     const yawn=gate(.42,3.83,.81),ear=gate(10.27,12.58,.59)+gate(20.62,22.69,.55);
     const rustle=gate(20.64,22.93,.74);
@@ -221,7 +221,7 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
 
   // 77. A gust unties the knot. The ribbon suits a crab very well.
   // Sumi borrows it too, then gently steers it back to the same ear.
-  extra(77,'Den lånte hårsløjfe',26,()=>{
+  extra(77,'A Borrowed Hair Bow',26,()=>{
     const x=ux(),y=uy();
     const f0=ease(3.83,6.97),f1=ease(11.42,12.58),f2=ease(19.52,20.85);
     const f3=ease(21.57,23.24),free=win(3.83,23.24);
@@ -317,7 +317,7 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
 
   // 78. They cleared the three little bells. Neither had counted the
   // one buried at the end of the string. The first awake ear gets a hush.
-  extra(78,'På listefødder',26,()=>{
+  extra(78,'On Tiptoe',26,()=>{
     const x=ux(),y=uy(),Y=islandY(807);
     const start=islandX(1380+146*nearCamera());
     const finish=max(x+537,islandX(846));
@@ -515,7 +515,7 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
     end();mahlStick(0,-high-14,false);mahlStick(0,high+14,true);end()
   }
 
-  extra(79,'Otte arme og en pensel',27,()=>{
+  extra(79,'Eight Arms and a Brush',27,()=>{
     const x=ux(),y=uy(),Y=islandY(809),z=min(1.13,.53/actorSize);
     const center=max(islandX(1062),x+811*z+211*nearCamera());
     const reach=gate(7.85,19.34,.73),fidget=gate(5.52,8.57,.44);
@@ -620,7 +620,7 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
     save();c.setLineDash([11*s,8*s]);line(q,'#fff8c4',5*s);end();
     dot(x1,y1,9*s,gold,musk,3*s);dot(x2,y2,8*s,gold,musk,3*s)
   }
-  extra(80,'Den sovende bjergkæde',29,()=>{
+  extra(80,'Sleeping Mountains',29,()=>{
     const x=ux(),y=uy(),Y=islandY(813),near=nearCamera();
     const z=1-.31*near;
     const startK=max(x+509,islandX(1051)),startS=max(startK+312,islandX(1377));

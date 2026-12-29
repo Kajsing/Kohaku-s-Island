@@ -16,7 +16,7 @@ function crossing(...marks){
   return {x,y,dir,step,walk}
 }
 // 30 · A glass jar refuses to contain the summer night.
-extra(30,'Ildfluernes dans',21,()=>{
+extra(30,'Dance of the Fireflies',21,()=>{
   const trail=crossing([0,415,767],[.92,415,767],[6.68,1511,785],[7.95,1511,785],[12.72,870,817],[21,870,817]);
   const {x,y,walk,step}=trail;
   const dir=win(7.43,12.99)?-1:1;
@@ -81,7 +81,7 @@ extra(30,'Ildfluernes dans',21,()=>{
 
 // 31 · Kani makes a hopscotch board out of coloured shells. The last
 // square, much to her surprise, has legs of its own.
-extra(31,'Det sidste hop',19,()=>{
+extra(31,'The Last Hop',19,()=>{
   const colours=['#fa635e','#4685ec','#1ecbaa','#9691fc','#fd5bab'];
   const edges=['#b94b48','#384598','#08766f','#6559c8','#9f195b'];
   // Keep the eight stones distinct even when the characters fill the frame.
@@ -186,7 +186,7 @@ extra(31,'Det sidste hop',19,()=>{
 
 // 32 · One beach, two doors. Draw the same stride on either side of the
 // portal, clipped to the interval between the doors to avoid a jump cut.
-extra(32,'En kort genvej',21,()=>{
+extra(32,'A Little Shortcut',21,()=>{
   const L=islandX(631-110*nearCamera()),R=islandX(1608),y=roamY(781),d=R-L;
   const start=.372;
   const through=key([0,start],[2.46,start],[8.46,1.43],[8.94,1.43],[14.27,2.38],[21,2.38]);
@@ -253,7 +253,7 @@ extra(32,'En kort genvej',21,()=>{
 },11.66,2,[[.46,'magic'],[5.46,'bell'],[8.72,'pop'],[11.43,'hop'],[16.43,'pop'],[18.45,'bell']]);
 
 // 33 · The mirror twin gets every move right until Kani makes a third copy.
-extra(33,'En ræv for meget',22,()=>{
+extra(33,'One Fox Too Many',22,()=>{
   const move=crossing([0,572,768],[.6,572,768],[4.51,826,793],[6.36,826,793],[9.18,640,755],[10.23,640,755],[13.17,764,817],[17.82,764,817],[21.4,1025,789]);
   const {y,walk,step}=move,lag=gate(10.24,13.43);
   const x=move.x-143*nearCamera()*(1-ease(17.82,21.4));
@@ -311,7 +311,7 @@ extra(33,'En ræv for meget',22,()=>{
 },15.85,1,[[4.06,'magic'],[5.51,'pop'],[9.52,'hop'],[14.48,'pop'],[17.12,'hop'],[18.48,'pop'],[19.3,'bell']]);
 
 // 34 · A toss, a sprint, a catch. A delivery service the chef didn't order.
-extra(34,'Flyvende pandekager',21,()=>{
+extra(34,'Flying Pancakes',21,()=>{
   const close=nearCamera();
   const launch=612-312*close,catchX=934+122*close;
   // She gives ground on the catch. Both the pan and the gull now meet
@@ -445,7 +445,7 @@ extra(34,'Flyvende pandekager',21,()=>{
 },10.72,1,[[.92,'pop'],[3.16,'hop'],[6.77,'drop'],[8.34,'hop'],[10.47,'pop'],[14.55,'magic'],[17.4,'bell']]);
 
 // 35 · A shooting star accepts two hitchhikers for one trip across the bay.
-extra(35,'Med stjernerne hjem',25,()=>{
+extra(35,'Ride a Star Home',25,()=>{
   const sparkle=gate(.17,24.71,.55);
   const approach=crossing([0,1543,772],[.9,1543,772],[6.36,625,817]);
   const take=ease(6.69,7.99),land=ease(19.49,20.86),aboard=take-land;

@@ -1,7 +1,6 @@
-// Run the actual Øliv scorer on the same sequences of shuffled cards.
-const fs=require('node:fs'),assert=require('node:assert/strict');
-require('../../live09/project.cjs');
-const source=fs.readFileSync((process.env.ISLE09_DEV?'src':'live09/pilot/src')+'/view.js','utf8');
+// Run the actual Island Life scorer on the same sequences of shuffled cards.
+const assert=require('node:assert/strict');
+const {view: source}=require('../../live09/project.cjs');
 const ranking=source.slice(source.indexOf('const theme='),source.indexOf('function autoCut('));
 const order=new Function('deck','recent','logbook','clock','mode','scene','sky','light','reel',
  'let version=0;'+ranking+';const played=[];while(deck.length){scene=nextStory();played.push(scene);logbook.seconds+=reel[scene].seconds;IslandLife.complete(logbook,scene)}return played');

@@ -2,7 +2,7 @@
 // vignette returns to the same neutral position at the end of the pause.
 const rests=[];
 function moment(name,seconds,draw){rests.push({name,seconds,draw})}
-moment('En lille pause',13,()=>{
+moment('A Little Break',13,()=>{
   const sky=env.world?.event?gate(5.56,11.76,1.22)*sin(PI*(env.world.phase??0)):0;
   const gaze=gate(2.07,6.11,.82),wink=gate(8.35,10.76,.46);
   const nod=arch(3.56,4.76);
@@ -27,7 +27,7 @@ function tossToPeg(at){
   const x=lerp(C,islandX(1307),f),y=lerp(H-(76+2*sin(3.8*u)+45*throwUp)*B,islandY(676),f)-83/actorSize*sin(PI*f);
   globalThis.wearKaniCrown(x,y,lerp(.78*B,.25/actorSize,f),.16*f+.43*sin(TAU*f))
 }
-moment('Morgengymnastik',15,()=>{
+moment('Morning Stretches',15,()=>{
   // She leads the first stretch. He calls for one more and this time she copies him.
   const first=gate(1.24,7.85,1.38),again=gate(9.61,13.41,.84),lift=first+again;
   const bend=key([0,0],[2.5,0],[3.77,-1],[4.32,-1],[5.86,1],[6.36,1],[7.42,0],
@@ -54,7 +54,7 @@ moment('Morgengymnastik',15,()=>{
     mood:pick([0,'normal'],[2.03,'surprised'],[3.82,'sleep'],[7.9,'normal'],[8.72,'happy'],[13.88,'normal'])},C-163*approach,H);
   tossToPeg(env.hangCrown)
 });
-moment('Sommerfuglen',17,()=>{
+moment('The Butterfly',17,()=>{
   const a=ease(0,6.8),b=ease(8.82,11.86),d=ease(13.45,17);
   const p=girl({lead:arm([0,'hang'],[3.11,'hang'],[5.98,'spell'],[10.07,'spell'],[11.94,'hang']),
     near:arm([0,'hip'],[4.2,'shy'],[9.49,'shy'],[12.17,'hip']),
@@ -73,7 +73,7 @@ moment('Sommerfuglen',17,()=>{
   }
   line('M-3 -14L0 -5L4 -14M0 -7L0 6',ink,2.5);end()
 });
-moment('Sejl i det fjerne',16,()=>{
+moment('A Distant Sail',16,()=>{
   worldSpace();
   const pos=phase(0,16),x=440+1313*pos,y=563+3*sin(t*3);
   save(x,y,.045*sin(t*3),gate(0,16,1.2)*.94);
@@ -103,7 +103,7 @@ moment('Sejl i det fjerne',16,()=>{
     mood:win(4.64,9.39)?'curious':win(9.39,14.5)?'happy':'neutral'});
   crab({back:win(5.8,13.82),crownLift:39*gate(9.9,12.62,.61),lift:gate(9.8,12.72,.56),direction:pos<.65?-1:1,wave:gate(11,14.59),mood:win(8.18,13.71)?'happy':'normal'})
 });
-moment('Langs vandkanten',18,()=>{
+moment('Along the Water’s Edge',18,()=>{
   const right=key([0,X],[1.11,X],[5.58,roamX(1537)],[7.28,roamX(1537)],[12.35,roamX(374)],[13.46,roamX(374)],[16.19,X]);
   const dir=win(6.39,12.94)?-1:1;
   const walk=gate(.96,5.75,.95)+gate(7.04,12.63,.97)+gate(13.36,16.32,.68);
@@ -152,7 +152,7 @@ moment('Langs vandkanten',18,()=>{
     }
   }
 });
-moment('Et åndehul',12,()=>{
+moment('A Moment to Breathe',12,()=>{
   // A single cherry petal chooses a perch. Kani presents it like a crown.
   const doze=gate(.42,6.49,1.74),watch=gate(5.87,8.27,.64);
   const wonder=env.world?.event==='aurora'?gate(4.44,7.36,.71):0;

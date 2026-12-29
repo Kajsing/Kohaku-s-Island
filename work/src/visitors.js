@@ -242,7 +242,7 @@ function quietCoast(index){
 function easeCurve(x,a,b){return smooth((x-a)/(b-a))}
 
 // Quiet moments unique to the new edition.
-moment('Det klør lige dér',14,()=>{
+moment('That’s the Spot!',14,()=>{
  const s=gate(2.06,8.75,1.22),itch=gate(3.43,7.38,.73);
  const tick=sin(17*t)*itch;
  const listenForHim=gate(7.21,12.41,1.05),closer=gate(8.42,11.31,.83);
@@ -256,7 +256,7 @@ moment('Det klør lige dér',14,()=>{
  crab({walk:approach,mood:copy>.3?'surprised':'happy',wave:gate(4,6),pat:{x:28+4*sin(14*t),y:-68+7*cos(14*t),amount:mimic},lift:copy,balance:{x:37,y:-82+19*sin(9*t),f:copy},glance:-1.3*gate(1,9.4),dance:copy},cx,H-7*copy*abs(sin(14*t)));
  shock(cx,H-123,10.4);heart(cx-16,H-119,11.2,1.39)
 });
-moment('En hale i vejen',15,()=>{
+moment('Mind That Tail!',15,()=>{
  const left=key([0,0],[1,.02],[4.9,1],[6,1],[6.68,1.4],[8.93,1.4],[10.23,1.125],[11.68,1.125],[14.71,0]);
  const trip=arch(5.58,6.52),land=arch(6.31,7.2);
  const gait=gate(.42,4.98,1.16)+gate(8.97,10.26,.45)+gate(11.62,14.88,.75);
@@ -282,7 +282,7 @@ moment('En hale i vejen',15,()=>{
  if(tug>.01)shade(scamper,H,58,.17*tug);
  crab({shadow:tug<.08,walk:hurry*(1-tug),grip:{amount:tug,x:40,y:-94},direction:t<8.72?-1:1,mood:win(5.11,9.3)?'surprised':'happy',wave:gate(8.44,10.41)+gate(12.6,14.5),lift:gate(6,8)+tug*(1-gate(6,8))},scamper,H-85*tug-48*arch(5.54,6.12)+74*towardWater)
 });
-moment('Vejret på snuden',16,()=>{
+moment('A Nose for Weather',16,()=>{
  const w=env.world||{},p=gate(.42,15.64,1.68),wind=(w.breeze??.4),gust=gate(3,8.18,1.09);
  const rain=env.squall>.18,cold=env.night>.5,blow=wind>.58;
  const shadeHand=rain||blow?'shade':cold?'shy':[.33,2.62,2.41+.38*sin(11*t),'open'];
@@ -322,7 +322,7 @@ moment('Vejret på snuden',16,()=>{
    line('M61 123Q105 151 194 149',cream,8);end()
  }
 });
-moment('Et fnug på næsen',15,()=>{
+moment('A Petal on Her Nose',15,()=>{
  const d=phase(.4,5.2),ache=gate(5.46,8.01,.97),sneeze=arch(7.92,8.62),f=phase(8,10.68);
  const p=girl({lead:mixArm('hang','cheek',gate(5.67,9.35,.61)),near:mixArm('hip','out',sneeze),
    mood:pick([0,'neutral'],[3.17,'curious'],[6.1,'sleep'],[8.74,'surprised'],[10.2,'laugh'],[13.65,'neutral']),

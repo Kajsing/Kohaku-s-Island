@@ -94,7 +94,7 @@
   }
   // 46. Two little bubbles answer Kani's two taps. His third answer
   // comes with a passenger. A single arm sets him down in a waiting hand.
-  extra(46,'Boblerne svarer',24,()=>{
+  extra(46,'The Bubbles Answer',24,()=>{
     const close=nearCamera();
     const gx=islandX(539+25*close),gy=islandY(812+17*close),pool=islandX(799+157*close);
     const water=islandY(env.panorama?961:933),sand=islandY(857);
@@ -174,7 +174,7 @@
   };
   // 47. As soon as Kani looks back the feet fold up. He tries looking
   // away for only half a beat and catches the bucket in mid-step.
-  extra(47,'En spand med ben',25,()=>{
+  extra(47,'A Bucket with Legs',25,()=>{
     const z=min(2.74,.65+.44/actorSize-.38*nearCamera()),center=islandX(1069-63*nearCamera());
     const gx=center+407*z,gy=islandY(785),by=islandY(847),ky=by+10;
     const stop=min(gx-338,islandX(1025)+363*min(2.01,1+.357*(1/actorSize-1)));
@@ -406,7 +406,7 @@
 
   // 48. A second claw waves on after Kani lowers his own. The extra arms
   // belong to someone who has been playing along from inside the bucket.
-  extra(48,'Den tredje skygge',26,()=>{
+  extra(48,'The Third Shadow',26,()=>{
     const z=min(2.01,1+.357*(1/actorSize-1)),x=islandX(1025),y=islandY(847);
     const open=gate(1.09,23.91,1.56);
     const rise=198-62*nearCamera(),screenY=y-204-208*z-rise;
@@ -474,7 +474,7 @@
 
   // 49. Stopping just short, backing away, then finding the courage to
   // touch first a fingertip and then a claw. All three move as one.
-  extra(49,'En fingerspids fra hinanden',23,()=>{
+  extra(49,'A Fingertip Apart',23,()=>{
     const z=max(1.31,min(2.07,.75+.29/actorSize));
     const gx=islandX(644),gy=islandY(792),oy=gy+17;
     const kneel=gate(1.47,21.99,1.51),bow=gate(3.92,8.56,1.3)+gate(11.04,19.41,1.53);
@@ -574,7 +574,7 @@
   // 50. The little brass star on the bucket, this time made of light.
   // A gift retrieved, nearly dropped, passed from one hand to the other,
   // and divided into three small stars so everyone gets to wear one.
-  extra(50,'En stjerne i sandet',25,()=>{
+  extra(50,'A Star in the Sand',25,()=>{
     const gx=islandX(1448-110*nearCamera()),gy=islandY(767);
     const hx=gx-318,hy=gy+37;
     const squat=gate(.37,20.86,1.66),study=gate(1.43,8.52,1.33),receive=gate(10.49,14.82,1.32);

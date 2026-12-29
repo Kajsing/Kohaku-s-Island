@@ -2,13 +2,13 @@
 (()=>{
 'use strict';
 const cards=[
- [42,1,'boat','Kohaku tegnede mig på et brev.','Jeg skrev under med begge kløer.'],
- [43,2,'boat','Der kom svar helt ude fra revet.','Jeg talte otte underskrifter.'],
- [40,1,'shell','En skal overhalede mig i dag.','Jeg lod den vinde. Næsten.'],
- [16,1,'shell','Jeg blev konge i morges.','Min første lov var en lang middagslur.'],
- [39,2,'glow','Vi sad helt stille. Så kom der et lille','pust ved siden af det store.'],
- [44,3,'glow','Nogen tegnede stjerner i sandet.','Sporene passer til mine fødder.'],
- [45,3,'boat','Jeg sendte dig én lille båd.','De andre fulgte bare med.']
+ [42,1,'boat','Kohaku drew me on her letter.','I signed it with both claws.'],
+ [43,2,'boat','A reply came from beyond the reef.','I counted eight signatures.'],
+ [40,1,'shell','A shell raced past me today.','I let it win. Almost.'],
+ [16,1,'shell','I became king this morning.','My first law? A nice long nap.'],
+ [39,2,'glow','We sat very still. One big spout.','Then a little one right beside it.'],
+ [44,3,'glow','Someone drew stars in the sand.','Funny. The tracks fit my feet.'],
+ [45,3,'boat','I sent you one little boat.','The others just tagged along.']
 ];
 const pi=Math.PI;
 function wave(c,x,y,width,amplitude){
@@ -87,7 +87,7 @@ function picture(canvas,page,render,light){
  const ink='#392c46';
  c.fillStyle='#ac5343';c.font='700 25px "Segoe UI",sans-serif';
  const no=String(page+1).padStart(2,'0');
- c.fillText('S T R A N D P O S T     /     '+no+'    ·    R Æ V E Ø E N',60,733);
+ c.fillText('B E A C H   M A I L     /     '+no+'    ·    K O H A K U ’ S   I S L A N D',60,733);
  c.fillStyle=ink;c.font='49px "Segoe Print","Georgia",serif';
  c.fillText(a,56,815,1130);c.fillText(b,56,896,1130);
  c.font='bold 54px "Segoe Script",Georgia,serif';c.fillStyle='#a73f45';c.fillText('Kani',71,985);
@@ -100,11 +100,11 @@ function picture(canvas,page,render,light){
  c.save();c.globalAlpha=.81;c.translate(1338,904);c.rotate(-.15);
  c.strokeStyle=c.fillStyle='#394660';c.lineWidth=4;
  for(const r of [78,69]){c.beginPath();c.arc(0,0,r,0,pi*2);c.stroke()}
- c.font='bold 23px Georgia,serif';c.textAlign='center';c.fillText('ØPOST',0,-19);
+ c.font='bold 23px Georgia,serif';c.textAlign='center';c.fillText('POST',0,-19);
  c.font='bold 48px Georgia,serif';c.fillText(no,0,33);
  c.lineWidth=3.3;for(let j=0;j<4;j++)wave(c,73,4+j*17,132,11);
  c.restore();c.restore();
- canvas.setAttribute('aria-label','Postkort '+no+' · '+story.name+'. '+a+' '+b+' Kani.');
+ canvas.setAttribute('aria-label','Postcard '+no+' · '+story.name+'. '+a+' '+b+' Kani.');
  tmp.width=layer.width=1
 }
 globalThis.Strandkort={cards,stampCanvas,envelope,picture}

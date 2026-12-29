@@ -1,6 +1,6 @@
 // Observe the browser with a real wall clock and untouched playback loop.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright-core');
-const url=require('node:url').pathToFileURL(path.resolve(process.argv[2]||process.env.ISLE09_DEV||'../outputs/Raeveoen-09/Raeveoen.html')).href;
+const url=require('node:url').pathToFileURL(path.resolve(process.argv[2]||process.env.ISLE09_DEV||'../outputs/Kohakus-Island/Kohakus-Island.html')).href;
 const file=path.join(__dirname,'autoplay-'+(process.argv[3]||'pilot')+'.json');
 (async()=>{
  const b=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,args:['--mute-audio','--disable-background-networking','--host-resolver-rules=MAP * ~NOTFOUND']});
@@ -36,7 +36,7 @@ const file=path.join(__dirname,'autoplay-'+(process.argv[3]||'pilot')+'.json');
       const ids=out.seen.map(s=>s.chapter).filter(Boolean);
       assert.deepEqual(ids,Array.from({length:16},(_,i)=>(i+75)%90+1));
       assert.equal(out.seen.length,31);
-      assert(out.seen.filter((_,i)=>i%2).every(s=>['Tre på tur','På tur med Kani'].includes(s.title)));
+      assert(out.seen.filter((_,i)=>i%2).every(s=>['A Walk for Three','A Walk with Kani'].includes(s.title)));
       assert.equal(out.book.schema,9);assert.equal(out.book.nightbook,32767);
       assert.equal(out.book.reef,0);assert.equal(out.book.shoreAt,null);assert.equal(out.book.rituals,0);
       assert(out.book.crown>0&&out.book.crown<out.book.seconds);

@@ -1,65 +1,68 @@
-RÆVEØEN 0.9   ·   MENS KOHAKU SOVER
-Pauseskærm til Windows x64
+KOHAKU’S ISLAND 0.9   ·   WHILE KOHAKU SLEEPS
+Screensaver for Windows x64
 
 
-Prøv pauseskærmen
+Try the screensaver
 
-1. Pak hele ZIP-filen ud. Lad Raeveoen.scr, Raeveoen.html og begge
-   DLL-filer ligge i samme mappe.
-2. Dobbeltklik på Raeveoen.scr. Hver skærm viser Øliv uden lyd og
-   begynder med en tilfældig historie og sin egen lysfase.
-3. Flyt musen lidt, klik eller tryk på en tast for at stoppe.
+1. Extract the entire ZIP file. Keep Kohakus-Island.scr,
+   Kohakus-Island.html and both DLL files in the same folder.
+2. Double-click Kohakus-Island.scr. Each display plays Island Life
+   in silence, starting with a random story and its own time of day.
+3. Move the mouse, click or press any key to stop.
 
-Raeveoen.scr er et usigneret Windows-program. Du behøver ikke vælge
-»Installér«. En almindelig start ændrer hverken din faste pauseskærm,
-skærmlåsen eller indstillingerne for automatisk start.
+Kohakus-Island.scr is an unsigned Windows program. You can run it
+without choosing “Install”. Running it leaves your default screensaver,
+lock screen and startup settings alone.
 
-Du skal bruge Windows x64, .NET Framework 4.8 og Microsoft Edge
-WebView2 Runtime. Programmet installerer ingen af delene. Du kan også
-åbne Raeveoen.html direkte i Edge eller Chrome. Her kan du selv vælge
-historier, lys, lyd og figurstørrelse. Tryk N i browseren for at
-starte »Mens Kohaku sover« fra nr. 76. Med K åbner du Kanis bog.
-Med T ser du de fem små traditioner, én ad gangen. J går til de
-fem mellemspil ved revet. R åbner minderne fra revet, V minderne
-om venskabet. De genveje gælder kun i browseren.
+You’ll need Windows x64, .NET Framework 4.8 and the Microsoft Edge
+WebView2 Runtime. The screensaver won’t install them for you.
+
+You can also open Kohakus-Island.html in Edge or Chrome to choose
+stories, lighting, sound and character size. Press N to start While
+Kohaku Sleeps at story 76. Press K for Kani’s Scrapbook. T plays
+the five little traditions one at a time. J does the same for the
+five interludes at the reef. R opens The Reef and V opens Sumi’s
+scrapbook of friendship memories. These shortcuts work only in the
+browser.
 
 
-Hvor bliver minderne gemt?
+Where are my memories?
 
-Windows og browseren har hver sin ø. I fuld skærm gemmer programmet
-øens minder i denne fil i din brugerprofil.
+The screensaver and browser each have their own island. In full
+screen, the screensaver saves your memories in your Windows profile.
 
     %LOCALAPPDATA%\Raeveoen\oens-minder-09.txt
 
-Filen rummer 21 tal om øens alder, vejr, afspilningstid, afsluttede
-historier, fund, de tre bøger med minder og de fem små traditioner.
-Hvis der endnu ikke er en gyldig 0.9-fil, leder programmet efter
-en ø fra 0.8, derefter 0.7, 0.6 og til sidst 0.5. De gamle filer
-forbliver urørte.
+The file holds 21 numbers that track the island’s age, weather,
+playback time, stories you’ve finished, things you’ve found,
+three albums and five little traditions. The folder and file names
+are the same as in the Danish edition. If the screensaver can’t
+find a valid 0.9 file, it looks for an island from 0.8, then 0.7,
+0.6 and finally 0.5. It leaves the older files untouched.
 
-Alle skærme starter med de samme minder. Derefter lever øen sit eget
-liv på hver skærm. Programmet samler fundene og minderne fra
-alle skærme til næste besøg. Det bruger den længste afspilningstid,
-så tiden går lige hurtigt med én og med flere skærme. Når du stopper,
-kan de sidste sekunder mangle. Den lille forhåndsvisning i Windows
-hverken læser eller gemmer dine minder.
+All displays start with the same memories. Then each island goes
+its own way. The screensaver combines finds and memories from
+every display for your next visit. It keeps the longest playback
+time so the clock runs at the same speed however many displays
+you use. You may lose the last few seconds when you stop. The
+small Windows preview never reads or saves your memories.
 
-Når en af historierne 76–90 slutter, flytter Kani ind i sin
-kokosnød. Efter et døgn er stuen indrettet. Derefter kommer der
-gardiner, en postkasse og til sidst en lanterne. Det tager fem døgn.
+When you finish any story from 76 to 90, Kani moves into his
+coconut. A day later he has a furnished living room. Curtains,
+a mailbox and a lantern follow. It takes five days in all.
 
-Et døgn efter den første afsluttede historie fra revet er der en
-ekstra siddeplads ved Sumis hule. Efter tre døgn er der plads til alle
-tre. Tiden går også, mens pauseskærmen er lukket.
+A day after you finish your first story at the reef, there’s an
+extra seat by Sumi’s cave. After three days there’s room for all
+three friends. Time passes even when the screensaver is off.
 
-Hvis du har stillet uret tilbage, kan et minde være dateret mere end
-et døgn ude i fremtiden. Næste gang du åbner øen, bruger programmet
-det aktuelle tidspunkt for den berørte dato. Fund og afspilningstid
-bliver bevaret.
+If you set the clock back, a memory may be dated more than a day
+in the future. The next time you visit, the screensaver sets that
+date to the current time. You keep your finds and playback time.
 
-WebView2 bruger et privat vindue pr. skærm og kan efterlade lokale
-arbejdsfiler i %LOCALAPPDATA%\Raeveoen\WebView2.
+WebView2 uses a private window on each display. It may leave
+working files in %LOCALAPPDATA%\Raeveoen\WebView2.
 
-Begge DLL-filer kommer fra Microsoft. Se WebView2-LICENSE.txt og
-WebView2-NOTICE.txt for licens og tredjepartsoplysninger. I mappen
-kilde finder du Windows-koden og vejledningen BUILD.md.
+Both DLL files come from Microsoft. See WebView2-LICENSE.txt and
+WebView2-NOTICE.txt for the license and third-party notices.
+The source folder contains the Windows code and build instructions
+in BUILD.md.

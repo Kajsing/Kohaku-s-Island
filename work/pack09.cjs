@@ -3,38 +3,39 @@ const {execFileSync}=require('node:child_process'), JSZip=require('jszip');
 process.chdir(__dirname);
 const check=process.argv[2]==='--check';
 assert(process.argv.length===(check?3:2),'Usage: node pack09.cjs [--check]');
-const release='../outputs/Raeveoen-09/', dist='windows09/obj/dist/';
-const out=(check?'test/next09/native/':release)+'Raeveoen-Windows.zip';
+const release='../outputs/Kohakus-Island/', dist='windows09/obj/dist/';
+const out=(check?'test/next09/native/':release)+'Kohakus-Island-Windows.zip';
 const zip=new JSZip(), files=new Map();
 function add(dest,bytes){
-  const key='Raeveoen/'+dest;
+  const key='Kohakus-Island/'+dest;
   assert(!files.has(key),'Duplicate '+key);
   files.set(key,bytes);
   zip.file(key,bytes);
 }
 const read=path=>fs.readFileSync(path);
-const html=read(release+'Raeveoen.html');
-assert(read(dist+'Raeveoen.html').equals(html),'Build the Windows host with the current release HTML first.');
+const html=read(release+'Kohakus-Island.html');
+assert(read(dist+'Kohakus-Island.html').equals(html),'Build the Windows host with the current release HTML first.');
 execFileSync(process.execPath,['build.cjs','windows09/obj/rebuilt-09.html']);
 assert(read('windows09/obj/rebuilt-09.html').equals(html),'The supplied sources do not reproduce the release HTML.');
-add('Raeveoen.html',html);
-for(const name of ['Raeveoen.scr','Microsoft.Web.WebView2.Core.dll','WebView2Loader.dll','WebView2-LICENSE.txt','WebView2-NOTICE.txt']){
+add('Kohakus-Island.html',html);
+for(const name of ['Kohakus-Island.scr','Microsoft.Web.WebView2.Core.dll','WebView2Loader.dll','WebView2-LICENSE.txt','WebView2-NOTICE.txt']){
   add(name,read(dist+name));
 }
-for(const name of ['Windows.txt','Raeveoen.cs','app.manifest','Raeveoen.ico','build.ps1','BUILD.md','Smoke.cs']){
-  const dest=name==='Windows.txt'?name:'kilde/'+name;
+for(const name of ['Windows.txt','Kohakus-Island.cs','app.manifest','Kohakus-Island.ico','build.ps1','BUILD.md','Smoke.cs']){
+  const dest=name==='Windows.txt'?name:'source/'+name;
   const bytes=read('windows09/'+name);
   assert(read(dist+dest).equals(bytes),'Rebuild using -WithSource to include the latest '+name);
   add(dest,bytes);
 }
 const start=read('windows09/start.txt').toString('utf8').replace(/^\uFEFF/,'').replace(/\r?\n/g,'\r\n');
-add('START HER.txt',Buffer.from('\ufeff'+start));
+add('START HERE.txt',Buffer.from('\ufeff'+start));
 const sources=fs.readdirSync('src').sort().filter(f=>/^[a-z-]+\.(js|html)$/.test(f));
 assert.equal(sources.length,42);
-for(const name of sources)add('kilde/oe/src/'+name,read('src/'+name));
-for(const name of ['build.cjs','udpak.cjs'])add('kilde/oe/'+name,read(name));
-add('kilde/oe/Billedprompter.md',read('billedprompter.md'));
-add('kilde/oe/README.md',read('windows09/oe.md'));
+for(const name of sources)add('source/island/src/'+name,read('src/'+name));
+add('source/island/build.cjs',read('build.cjs'));
+add('source/island/extract.cjs',read('udpak.cjs'));
+add('source/island/Image-prompts.md',read('billedprompter.md'));
+add('source/island/README.md',read('windows09/island/README.md'));
 assert.equal(files.size,60);
 
 (async()=>{

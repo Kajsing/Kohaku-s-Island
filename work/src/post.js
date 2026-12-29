@@ -150,7 +150,7 @@ function flag(x,y,angle,strength){
 
 // 40 · The front runner celebrates early. Two lanes let the loaded runner
 // overtake him without either of the silhouettes changing size or depth.
-extra(40,'Huset, der løb om kap',23,()=>{
+extra(40,'The House That Raced',23,()=>{
   const close=nearCamera(),gx=islandX(774-123*close),gy=islandY(737-65*close);
   const start=islandX(1239-302*close),finish=islandX(656);
   const kY=islandY(822-33*close),sY=islandY(shellY+7*close)+24;
@@ -223,7 +223,7 @@ function coconut(x,y,angle,scale){
 }
 
 // 41 · Kani borrows a front door so his friend can knock back.
-extra(41,'Banke, banke på',24,()=>{
+extra(41,'Knock, Knock',24,()=>{
   const home=islandX(shellX),h=islandY(shellY),close=nearCamera();
   const hut=islandX(891+31*close),gx=islandX(1068-28*close),gy=islandY(775-63*close);
   const listen=arch(2.26,3.32)+arch(3.41,4.22)+arch(12.08,13.19)+arch(13.36,14.32);
@@ -381,7 +381,7 @@ function ripples(x,y,size,amount){
 
 // 42 · A portrait needs two signatures. Kani presses one claw onto the
 // paper, then takes the finished boat in both pincers and tests its keel.
-extra(42,'To på et frimærke',25,()=>{
+extra(42,'Two on One Stamp',25,()=>{
   const close=nearCamera(),gx=islandX(683),gy=islandY(818-72*close);
   const dock=islandX(boatX),sand=islandY(boatY);
   const sit=gate(.37,24.93,1.56),low=gate(4.09,9.23,1.34);
@@ -455,7 +455,7 @@ function waterClip(y,width,depth,draw){
 }
 
 // 43 · The reply has been stamped by someone with eight arms.
-extra(43,'Et svar fra dybet',26,()=>{
+extra(43,'A Reply from the Deep',26,()=>{
   const close=nearCamera(),dock=islandX(boatX),sand=islandY(boatY);
   const gx=islandX(922-249*close),gy=islandY(751-14*close);
   const water=islandY(env.panorama?987:957);
@@ -621,7 +621,7 @@ function pearl(x,y,s,shine){
 // 44 · The sea light skips three times, getting a little lower each time.
 // The fast, glowing prints are sampled from Kani's own path, not a second
 // animation. They still point the right way if a viewer seeks backwards.
-extra(44,'Små spor af morild',25,()=>{
+extra(44,'Trails of Sea Sparkle',25,()=>{
   const close=nearCamera(),base=737-26*close,ground=811-85*close;
   const handsX=base+247*actorSize,handsY=ground+14*actorSize;
   const startX=860+127*close;
@@ -799,7 +799,7 @@ function mailRoute(close){
 }
 // 45 · Three taps. A whole bay of little lights answers. Once the fleet
 // turns for home, leave enough quiet for the last wake to disappear.
-extra(45,'Fra alle os på havet',28,()=>{
+extra(45,'From All of Us at Sea',28,()=>{
   const close=nearCamera(),gx=islandX(811-101*close),gy=islandY(756-54*close);
   const sx=islandX(starX),sy=islandY(starY);
   const tap=arch(.79,1.41)+arch(1.67,2.29)+arch(2.82,3.48);

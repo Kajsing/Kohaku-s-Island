@@ -1,5 +1,5 @@
 // Morning, chapter three. The objects from the party reach the beach
-// before Kohaku wakes up. Each episode has its own punch line, even in Øliv.
+// before Kohaku wakes up. Each episode has its own punch line, even in Island Life.
 {
 const rose='#ff5962',indigo='#392046',teal='#24d6cf',butter='#fff7c0';
 const arc=(a,b)=>{const d=phase(a,b);return 4*d*(1-d)};
@@ -66,7 +66,7 @@ function whisk(x,y,a){
 
 // 86. A last swipe launches the sweeper with the confetti. His two
 // attempts to clamber out give Sumi time to notice the missing crab.
-extra(86,'Hvem har ryddet op?',26,()=>{
+extra(86,'Who Tidied Up?',26,()=>{
   const base=islandY(815),gx=islandX(620);
   const px=max(islandX(920),gx+715),sx=px-236;
   const start=max(islandX(1440),px+447),stop=px+320;
@@ -192,7 +192,7 @@ function foxFort(x,y,v,peek,raised,planted=1){
   }
   end()
 }
-extra(87,'Sand i halerne',25,()=>{
+extra(87,'Sand in Her Tails',25,()=>{
   const base=islandY(812),fx=castleX(),close=nearCamera();
   const gx=max(islandX(1074),fx+611+144*close);
   const shake=gate(.78,2.52,.62)*.53+gate(4.66,6.58,.44)*.81+gate(8.47,11.06,.65);
@@ -289,7 +289,7 @@ function flapjack(x,y,r,s,cap=false){
   end()
 }
 const breakfastX=()=>islandX(620)+773-79*nearCamera();
-extra(88,'Morgenmad på sengen',27,()=>{
+extra(88,'Breakfast in Bed',27,()=>{
   const base=islandY(815),gx=islandX(620),stop=breakfastX();
   const start=max(islandX(1352),stop+152-51*nearCamera());
   const first=sandStep(t,.38,4.27),second=sandStep(t,6.31,9.75);
@@ -443,7 +443,7 @@ function bigPicture(x,y,top,bottom,r,gaze,lid){
   end()
 }
 const pictureScale=()=>1.81-.44*nearCamera();
-extra(89,'Et meget mistænkeligt portræt',26,()=>{
+extra(89,'A Very Fishy Portrait',26,()=>{
   const base=islandY(819),center=printX(),size=pictureScale();
   const tx=max(islandX(1370),center+145),approach=sandStep(t,.13,3.67);
   const x=lerp(tx,center,approach)+33*arch(20.37,21.85);
@@ -556,7 +556,7 @@ function hamperLid(x,y,a,s=1){
   for(const d of [-1,1])line('M'+(d*116)+' -16l'+(-d*38)+' -11','#ffcf80',5);
   end()
 }
-extra(90,'Hun vidste det hele',29,()=>{
+extra(90,'She Knew All Along',29,()=>{
   const gx0=islandX(620),gy0=islandY(780),base=islandY(814);
   const bx=basketX(),by=base-3;
   const hide=sandStep(t,.15,2.52),drop=ease(2.53,3.98);

@@ -29,7 +29,7 @@ function ripples(x,y,q,s=1){
 }
 // 61. The mail boat heels over in the last inch of water. Kani's two
 // shoves go nowhere. Sumi lifts ONE end. A new captain takes the other.
-extra(61,'Hvor blev havet af?',25,()=>{
+extra(61,'Where Did the Sea Go?',25,()=>{
   const close=nearCamera(),quay=islandX(1064),dry=islandY(852);
   const pool=islandX(1110),water=islandY(953);
   const ebb=sandStep(t,0,5.87,.31),strand=ease(4.96,6.12);
@@ -135,7 +135,7 @@ function almostGranite(x,y,r,h,opacity){
   line('M67 -20L80 -15L78 -7M-73 -24L-62 -29L-63 -38','#71588b',3.3);
   end()
 }
-extra(62,'Trædesten',25,()=>{
+extra(62,'Stepping Stones',25,()=>{
   const close=nearCamera(),base=islandX(1036),sy=islandY(882),size=1.26;
   const hide=gate(.42,12.58,1.08),secret=gate(.65,12.11,.65);
   const press=leap(11.57,12.06)+leap(13.13,13.54);
@@ -262,7 +262,7 @@ function pearlTrail(x,y,X,Y,amount,age){
     }
   }
 }
-extra(63,'Velkommen hjem',26,()=>{
+extra(63,'Welcome Home',26,()=>{
   const close=nearCamera(),door=islandX(1520),floor=islandY(761),size=1.28;
   const letterX=islandX(1502),letterY=islandY(669);
   const walk=sandStep(t,.38,5.08),arrive=sandStep(t,.13,4.27),follow=sandStep(t,.67,5.42);
@@ -385,7 +385,7 @@ function flowerHat(x,y,a,s){
   dot(0,0,15,gold,berry,4);dot(-4,-6,5.5,pearl);end()
 }
 reefFlower=flowerHat;
-extra(64,'En anelse for stor',26,()=>{
+extra(64,'A Touch Too Big',26,()=>{
   const close=nearCamera(),threshold=islandX(1593),ledge=islandY(761);
   const squeeze=ease(4.69,7.27-.81*close)-ease(17.69,18.86);
   const peek=gate(2.97,7.12,1.56),tuck=gate(5.43,21.98,.97);
@@ -578,7 +578,7 @@ function carryArm(x,y,X,Y,j,q,fan){
       (5.6-h)*w,'#fff1c8','#ae4a79',1.8*w)
   }
 }
-extra(65,'Flyttedag',27,()=>{
+extra(65,'Moving Day',27,()=>{
   const close=nearCamera(),base=islandX(1155),ground=islandY(791);
   const first=leap(2.08,3.21),again=leap(4.01,5.34),shove=first+again;
   const slip=leap(3.21,3.83)+leap(5.34,6.11);

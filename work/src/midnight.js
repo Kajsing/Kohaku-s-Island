@@ -76,7 +76,7 @@ function littleRacer(x,y,size,dir,tick,lit,wound,stop,clap){
   line('M-9 12Q8 21 24 11',cream,4);
   end();end()
 }
-extra(81,'Det store krabberæs',26,()=>{
+extra(81,'The Great Crab Race',26,()=>{
   const z=nearCamera(),s=kc(),h=sc(),r=1-.31*z;
   const start=islandX(947+206*z),back=islandY(783)-19*z,front=back+max(130,70/actorSize);
   const cue=gate(3.43,6.21,.57),walk=gate(5.18,13.28,.45);
@@ -203,7 +203,7 @@ function starVeil(x,y,X,Y,w,a,col){
   glow(X,Y,1.48*w,col,.42);e(X,Y,w,18,col+'6b',col,3);
   end()
 }
-extra(82,'Diskotek i morild',25,()=>{
+extra(82,'Sea Sparkle Disco',25,()=>{
   const z=nearCamera(),s=kc(),h=sc(),foot=islandY(832);
   const wake=gate(4.08,17.93,1.51),dance=gate(5.07,17.97,.92),shush=gate(18,21.71,.42);
   const tip=gate(1.33,4.59,.77),light=gate(1.71,18.55,.61);
@@ -339,7 +339,7 @@ function seaKey(x,y,a,s,spark){
   star(-24,-31,17+11*spark,cream,.28);
   end()
 }
-extra(83,'Kanis hemmelige kongerige',26,()=>{
+extra(83,'Kani’s Secret Kingdom',26,()=>{
   const z=nearCamera(),s=kc(),h=sc(),r=1-.31*z;
   const peg=[islandX(1307),islandY(676)],lock=[islandX(1269),islandY(699)];
   const greet=gate(1.42,4.23,.57),proud=gate(5.32,12.36,.41);
@@ -492,7 +492,7 @@ function leafSwing(x,y,z,a,show,p){
   }
   end()
 }
-extra(84,'Den forbudte gynge',27,()=>{
+extra(84,'The Forbidden Swing',27,()=>{
   const z=nearCamera(),s=kc(),h=sc(),r=1.09-.44*z;
   const moon=skyMoon(),moony=moon.y+moon.r*.78;
   const wave=gate(.42,3.8,.74),ray=gate(1.11,4.27,.73);
@@ -645,7 +645,7 @@ function moonTide(x,y,r,a){
   }
   end()
 }
-extra(85,'Da månen faldt i vandet',28,()=>{
+extra(85,'When the Moon Fell In',28,()=>{
   const z=nearCamera(),s=kc(),h=sc(),r=1-.33*z;
   const m=skyMoon(),surf=islandY(env.panorama?951:928);
   const down=phase(2.42,5.51),returning=phase(19.72,23.64);

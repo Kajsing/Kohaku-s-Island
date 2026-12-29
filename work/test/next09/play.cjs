@@ -1,7 +1,7 @@
 'use strict';
 const {chromium}=require('playwright-core'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
-const url=require('node:url').pathToFileURL(path.resolve(process.argv[2]||process.env.ISLE09_DEV||'../outputs/Raeveoen-09/Raeveoen.html')).href;
+const url=require('node:url').pathToFileURL(path.resolve(process.argv[2]||process.env.ISLE09_DEV||'../outputs/Kohakus-Island/Kohakus-Island.html')).href;
 const numbers=(first,n=15)=>Array.from({length:n},(_,i)=>i+first);
 (async()=>{
  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,
@@ -19,9 +19,9 @@ const numbers=(first,n=15)=>Array.from({length:n},(_,i)=>i+first);
     await pg.waitForSelector('#journal[open] #friendPage');
     assert.deepEqual(await pg.locator('#spreads button').allTextContents(),numbers(first).map(String));
     assert.equal(await pg.locator('#spreads button.seen').count(),count);
-    assert.equal(await pg.textContent('#bondStage'),(first===76?'KANIS BOG':first===61?'REVET':'SUMIS BOG')+'　·　'+count+' AF 15 MINDER');
+    assert.equal(await pg.textContent('#bondStage'),(first===76?'KANI’S SCRAPBOOK':first===61?'THE REEF':'SUMI’S SCRAPBOOK')+'　·　'+count+' OF 15 MEMORIES');
     assert.equal(await pg.textContent('#bondTitle'),title);
-    assert.equal(await pg.textContent('#volumes'),first===76?'Venskabet ↗':first===61?'Kanis bog ↗':'Revet ↗');
+    assert.equal(await pg.textContent('#volumes'),first===76?'Friends ↗':first===61?'Kani’s Scrapbook ↗':'The Reef ↗');
     assert.equal(await pg.isVisible('#savePrint'),count!==0);
   };
   await pg.goto(url);await ready();
@@ -29,28 +29,28 @@ const numbers=(first,n=15)=>Array.from({length:n},(_,i)=>i+first);
   assert.deepEqual(stories.map(([n])=>n),numbers(1,90));
   assert.deepEqual(moments.map(([id])=>id),numbers(90,20));
   const names=stories.map(([,name])=>name),rests=moments.slice(10,15).map(([,name])=>name),rituals=moments.slice(15).map(([,name])=>name);
-  assert.deepEqual(rituals,['Stadionbølgen','De tre aftryk','Bare fem minutter','Jeg gør ligesom dig','Lys i vinduet']);
-  assert.deepEqual(rests,['En side mere','En lur i solen','Den sidste brise','Hvor dybt er her?','Med udsigt til havet']);
+  assert.deepEqual(rituals,['Doing the Wave','Three Prints in the Sand','Just Five Minutes','Just Like You','A Light in the Window']);
+  assert.deepEqual(rests,['One More Page','A Sunny Snooze','The Last Breeze','How Deep Is It?','A View of the Sea']);
   const chapter=async title=>assert.equal(await pg.textContent('#chapter'),title);
   await chapter(names[75]);
-  await key('v');await checkVolume(46,0,'Et vink fra vandet');await photo('visitor');
+  await key('v');await checkVolume(46,0,'A Wave from the Water');await photo('visitor');
   await pg.click('#spreads button:nth-child(3)');await pg.click('#revisit');await chapter(names[47]);
-  await key('r');await checkVolume(61,0,'Ved hulens indgang');await photo('reef-visitor');
+  await key('r');await checkVolume(61,0,'At the Cave Entrance');await photo('reef-visitor');
   await pg.click('#spreads button:nth-child(10)');await pg.click('#revisit');await chapter(names[69]);
   // Hit the cave itself from both camera layouts at the same island coordinate.
   await pg.mouse.click(1520*1280/1920,674*720/1080);
-  await checkVolume(61,0,'Ved hulens indgang');
+  await checkVolume(61,0,'At the Cave Entrance');
   await key('Escape');await pg.setViewportSize({width:1600,height:450});
   await pg.waitForSelector('#stage.pano');
   const scale=Math.max(1600/2172,450/611);
   await pg.mouse.click(800+(1520-960)*.565625*scale,225+(674*.565625+65-362)*scale);
-  await checkVolume(61,0,'Ved hulens indgang');
+  await checkVolume(61,0,'At the Cave Entrance');
   await pg.click('#stillReef');await chapter(rests[0]);
   for(let i=1;i<=5;i++){
     await key('j');await chapter(rests[i%5]);
     await pg.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
   }
-  await key('k');await checkVolume(76,0,'Mens Kohaku sover');await photo('kani-visitor');
+  await key('k');await checkVolume(76,0,'While Kohaku Sleeps');await photo('kani-visitor');
   await pg.click('#spreads button:nth-child(4)');await pg.click('#revisit');await chapter(names[78]);
   await key('k');await pg.click('#rituals');await chapter(rituals[0]);
   for(let i=1;i<=5;i++){
@@ -76,26 +76,26 @@ const numbers=(first,n=15)=>Array.from({length:n},(_,i)=>i+first);
     b.seconds=410;return IslandLife.adopt(localStorage,b)
   }));
   await pg.reload();await ready();await chapter(names[88]);
-  await key('r');await checkVolume(61,2,'Plads til to');
+  await key('r');await checkVolume(61,2,'Room for Two');
   assert.deepEqual(await pg.locator('#spreads button.seen').allTextContents(),['62','73']);
   await pg.locator('#spreads button').first().click();
   assert(await pg.isHidden('#savePrint'));
-  assert.equal(await pg.textContent('#revisit'),'Se nr. 61');
-  await pg.click('#volumes');await checkVolume(76,3,'Gardiner fra Kohaku');
+  assert.equal(await pg.textContent('#revisit'),'Watch 61');
+  await pg.click('#volumes');await checkVolume(76,3,'Curtains from Kohaku');
   assert.deepEqual(await pg.locator('#spreads button.seen').allTextContents(),['77','81','88']);
-  await pg.locator('#spreads button').first().click();assert.equal(await pg.textContent('#revisit'),'Se nr. 76');
-  await pg.click('#volumes');await checkVolume(46,4,'Tre på stranden');
+  await pg.locator('#spreads button').first().click();assert.equal(await pg.textContent('#revisit'),'Watch 76');
+  await pg.click('#volumes');await checkVolume(46,4,'Three on the Beach');
   assert.deepEqual(await pg.locator('#spreads button.seen').allTextContents(),['46','47','49','60']);
-  assert.equal(await pg.textContent('#revisit'),'Gense nr. 46');
-  await pg.click('#volumes');await checkVolume(61,2,'Plads til to');
+  assert.equal(await pg.textContent('#revisit'),'Replay 46');
+  await pg.click('#volumes');await checkVolume(61,2,'Room for Two');
   await key('Escape');
   await pg.setViewportSize({width:1280,height:720});await pg.waitForSelector('#stage:not(.pano)');
   await pg.mouse.click(1258*1280/1920,665*720/1080);
-  await checkVolume(76,3,'Gardiner fra Kohaku');
+  await checkVolume(76,3,'Curtains from Kohaku');
   await key('Escape');await pg.setViewportSize({width:1600,height:450});
   await pg.waitForSelector('#stage.pano');
   await pg.mouse.click(800+(1258-960)*.565625*scale,225+(665*.565625+65-362)*scale);
-  await checkVolume(76,3,'Gardiner fra Kohaku');await key('Escape');
+  await checkVolume(76,3,'Curtains from Kohaku');await key('Escape');
   await pg.setViewportSize({width:1366,height:850});
   console.log('PASS three separate volumes, locked downloads and house on both layouts');
   // Preload a five-day return visit. Playback and unlocks are tested separately in loop.cjs.
@@ -107,7 +107,7 @@ const numbers=(first,n=15)=>Array.from({length:n},(_,i)=>i+first);
   await pg.reload();await ready();
   const prints=new Set(),captions=new Set();
   await key('v');
-  for(const [first,title,photoName] of [[46,'Her hører jeg til','friends'],[61,'En plads til hver','reef'],[76,'Lys i vinduet','kani']]){
+  for(const [first,title,photoName] of [[46,'This Is Where I Belong','friends'],[61,'A Seat for Everyone','reef'],[76,'A Light in the Window','kani']]){
     if(first>46)await pg.click('#volumes');
     await checkVolume(first,15,title);
     await pg.locator('#spreads button').first().click();
@@ -116,13 +116,13 @@ const numbers=(first,n=15)=>Array.from({length:n},(_,i)=>i+first);
     for(const n of numbers(first)){
       await pg.locator('#spreads button').nth(n-first).click();
       assert.equal(await pg.textContent('#spreads button[aria-pressed=true]'),String(n));
-      assert.equal(await pg.textContent('#revisit'),'Gense nr. '+n);
+      assert.equal(await pg.textContent('#revisit'),'Replay '+n);
       const caption=await pg.textContent('#albumCaption');
       assert(caption.startsWith(names[n-1]+' · '));
       const note=caption.slice(names[n-1].length+3);
-      assert(note.length>15&&!note.includes('Se historien til ende'));captions.add(note);
+      assert(note.length>15&&!note.includes('Watch to the end'));captions.add(note);
       const [file]=await Promise.all([pg.waitForEvent('download'),pg.click('#savePrint')]);
-      assert.equal(file.suggestedFilename(),'Ræveøen - '+(first===76?'Kanis':'Sumis')+' minde '+n+'.png');
+      assert.equal(file.suggestedFilename(),"Kohaku's Island - "+(first===76?"Kani's":"Sumi's")+' Memory '+n+'.png');
       const buf=fs.readFileSync(await file.path());
       assert(buf.length>90000);assert.equal(buf.toString('hex',0,8),'89504e470d0a1a0a');
       assert.equal(buf.readUInt32BE(16),1600);assert.equal(buf.readUInt32BE(20),1060);
@@ -136,11 +136,11 @@ const numbers=(first,n=15)=>Array.from({length:n},(_,i)=>i+first);
     }
   }
   assert.equal(prints.size,45);assert.equal(captions.size,45);
-  await pg.click('#volumes');await checkVolume(46,15,'Her hører jeg til');
+  await pg.click('#volumes');await checkVolume(46,15,'This Is Where I Belong');
   for(const kind of ['cometFox','lanterns']){
     await pg.click('[data-guest="'+kind+'"]');assert.equal(await pg.getAttribute('#time','data-phase'),'3');await key('v');
   }
-  await key('Escape');await key('r');await checkVolume(61,15,'En plads til hver');
+  await key('Escape');await key('r');await checkVolume(61,15,'A Seat for Everyone');
   assert.deepEqual(errors,[]);console.log('PASS 45 distinct memories, exported PNG, invitations, gallery and mobile');
   // A separate, throwaway browser. Advance only the animation loop and
   // jump the test calendar on reload. No call to IslandLife.complete here.

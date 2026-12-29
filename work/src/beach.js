@@ -59,7 +59,7 @@ function littleCrown(x,y,s,tilt=0){
   path('M0 -54L15 -30L0 -13L-15 -30Z','#00c7cb',ink,3);dot(-3,-34,4,'#fff');end()
 }
 globalThis.wearKaniCrown=littleCrown;
-extra(16,'Muslingekongen',21,()=>{
+extra(16,'King of the Shells',21,()=>{
   const open=gate(2.17,6.18,.6)+gate(10.73,18.05,.86);
   const trapped=gate(5.87,11.38,.29);
   const rumble=sin(t*34)*gate(6.41,10.48,.61);
@@ -139,7 +139,7 @@ rollAway=q=>{
   const y=lerp(roamY(795)-105,islandY(1065),f)-37*sin(PI*f);
   if(r>.001){shade(x,y+104*r,87*r,.18);beachBall(x,y,103*r,1.12*15.61-1+8*f,0)}
 }
-extra(17,'En uventet serv',19,()=>{
+extra(17,'A Surprise Serve',19,()=>{
   const net=roamX(1030),gy=roamY(795),nY=roamY(823);
   const lx=a=>min(net-350,roamX(a)),rx=a=>max(net+302,roamX(a));
   const smashX=lx(646);
@@ -273,7 +273,7 @@ function palace(x,y,build,flag,angle){
   for(let i of [-1,1])for(let n=0;n<3;n++)e(i*(84+n*59),-23,14,9,'#d6783b');
   end();end()
 }
-extra(18,'Sandslottet stikker af',24,()=>{
+extra(18,'Runaway Sandcastle',24,()=>{
   const climb=ease(.03,4.43),away=gate(12.81,21.03,3.8);
   const mx=roamX(1324),ground=roamY(809);
   const run=gate(12.8,16.58,.44)+gate(16.74,21.12,.4);
@@ -403,7 +403,7 @@ function eggHat(x,y,s,a){
   path('M-66 16C-59 -97 55 -104 67 15L34 -4L14 17L-8 -3L-32 19L-44 1Z','#fff6cf','#763d36',4);
   dot(27,-28,11,'#cc8766');dot(-16,-42,7,'#cc8766');dot(-33,-22,5,'#cc8766');end()
 }
-extra(19,'Den fjerde skildpadde',24,()=>{
+extra(19,'The Fourth Turtle',24,()=>{
   const sea=seaLevel()+34*sin(.92*t)*.21;
   const shore=roamY(813),nest=roamX(608),board=roamX(1436);
   const approach=ease(.17,4.69),cross=ease(8.62,14.18),returning=ease(18.47,23.36);
@@ -524,7 +524,7 @@ function coralOctopus(x,y,s,adoring){
   e(-8,-98,27,19,'#ffbbb0',ink,4);e(-11,-98,14,9,'#ac224f');
   end()
 }
-extra(20,'Kys med flaskepost',23,()=>{
+extra(20,'A Kiss in a Bottle',23,()=>{
   const sea=seaLevel()+21,road=roamY(805);
   const enter=ease(.13,5.78),exit=ease(14.98,18.43);
   const x=lerp(lerp(roamX(495),roamX(1146),enter),roamX(522),exit);
@@ -651,7 +651,7 @@ function surfDeck(x,y,dir,rot,s,leaf=false,bank=0){
   }
   end()
 }
-extra(21,'To på én bølge',22,()=>{
+extra(21,'Two on One Wave',22,()=>{
   const sea=seaLevel()+21,shore=roamY(797);
   const mount=ease(2.98,4.42),land=ease(17.92,19.65),ride=mount-land;
   // Carve first. Let the leaf pass on a lower line after the turn.
@@ -796,7 +796,7 @@ function puffer(x,y,r,look){
   line('M-.09 0L.24 .05','#ffdf72',.029);end();
   e(-.39,-.781,.16,.046,'#fff7b4',null,0,-.52);end()
 }
-extra(22,'En oppustelig redningsmand',23,()=>{
+extra(22,'An Inflatable Hero',23,()=>{
   const sea=seaLevel()+21,beach=roamY(811);
   const tow=.16*ease(12.48,13.69)+.15*ease(14.41,15.19)+.69*ease(15.41,17.78);
   const strain=gate(13.21,14.63,.43)+.86*gate(14.99,16.09,.38);

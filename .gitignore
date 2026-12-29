@@ -27,6 +27,7 @@ Thumbs.db
 *.jpg
 *.jpeg
 /work/Raeveoen.html
+/work/Kohakus-Island.html
 /work/**/pilot/Raeveoen.html
 /work/night06/**/Raeveoen.html
 /work/night06/**/Dommerpanelet.html
@@ -74,6 +75,10 @@ Thumbs.db
 
 # Current portable builds and previews. Keep older builds locally.
 /outputs/*
+!/outputs/Kohakus-Island/
+/outputs/Kohakus-Island/*
+!/outputs/Kohakus-Island/Kohakus-Island.html
+!/outputs/Kohakus-Island/Kohakus-Island-Windows.zip
 !/outputs/Raeveoen-09/
 /outputs/Raeveoen-09/*
 !/outputs/Raeveoen-09/Raeveoen.html

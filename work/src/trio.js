@@ -75,7 +75,7 @@ function squall(start,span,power){
   }
   end()
 }
-extra(56,'En mølle for meget',24,()=>{
+extra(56,'Too Many Pinwheels',24,()=>{
   const front=roamX(619)-147*nearCamera(),ground=roamY(767);
   const wheel=gate(.14,22.64,.77),wind=gate(5.96,15.46,1.08);
   const puff1=bounce(2.51,3.48),puff2=bounce(4.06,5.17);
@@ -213,7 +213,7 @@ function lotusShelter(grow,angle,spill){
   }
   end()
 }
-extra(57,'Tre under ét blad',23,()=>{
+extra(57,'Three Under One Leaf',23,()=>{
   const x=roamX(1036),y=roamY(764);
   const grow=ease(4.34,6.11)-ease(17.39,19.41);
   const rain=gate(3,17,1.34),duck=gate(4.81,19.73,.98);
@@ -336,7 +336,7 @@ function soapMoon(x,y,r,light,squash){
   line('M-64 52Q-33 86 13 83','#ffacd3',6.4);star(72,-65,26,ivory,.26);
   end();end()
 }
-extra(58,'Månekaninen',24,()=>{
+extra(58,'The Moon Rabbit',24,()=>{
   const moonX=islandX(env.panorama?1536:1374),moonY=islandY(env.panorama?152:208);
   const gx=roamX(1074)-188*nearCamera(),y=roamY(744);
   const kx=gx+449,ky=y+12,sx=gx+738,sy=y-3;
@@ -468,7 +468,7 @@ function manta(x,y,size,tilt,bank,beat,blink,smile){
   if(smile>.03)e(0,110+10*smile,24*smile,10*smile,'#f888a1');
   end()
 }
-extra(59,'Med rokkeekspressen',27,()=>{
+extra(59,'The Manta Ray Express',27,()=>{
   const ground=roamY(761),left=roamX(767)-48*nearCamera();
   const far=roamX(1528)-103*nearCamera(),finish=roamX(959);
   const summon=gate(.42,3.98,.92);
@@ -714,7 +714,7 @@ function paperFestival(X,Y){
   }
   end()
 }
-extra(60,'Her bor vi tre',29,()=>{
+extra(60,'Our Island Home',29,()=>{
   const close=nearCamera(),gx=islandX(774-123*close),gy=islandY(792);
   const together=gate(12.23,28.59,2.14),cheer=gate(17.07,21.61,.91);
   const kx=gx+296-58*together,ky=gy+12;

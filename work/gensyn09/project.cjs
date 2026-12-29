@@ -4,8 +4,9 @@ process.chdir(path.join(__dirname,'..'));
 const master=process.env.ISLE09_DEV||'gensyn09/pilot/Raeveoen.html';
 const html=fs.readFileSync(master,'utf8');
 const sha=crypto.createHash('sha256').update(html).digest('hex');
-assert(html.includes('Ræveøen 0.9'));
-const src=f=>fs.readFileSync((process.env.ISLE09_DEV?'src/':'gensyn09/pilot/src/')+f+'.js','utf8');
+const sourceDir=process.env.ISLE09_DEV&&sha!==require('./program.json').sha?'src':'gensyn09/pilot/src';
+assert(html.includes(sourceDir==='src'?'Kohaku’s Island 0.9':'Ræveøen 0.9'));
+const src=f=>fs.readFileSync(sourceDir+'/'+f+'.js','utf8');
 const code=['head','kohaku','crab','props','fox','gull','sea','panosea','island','climate','keepsakes','stories','walk','beach','grove','evening','moments','daily','post','sumi','arrival','playmates','trio','visitors','ebb','pools','diving','interludes','sleep','midnight','dawn','rituals','secrets','end-stories','tidemarks','reef','coconut'].map(src).join('\n');
 const view=src('view');
 assert(html.includes(code)&&html.includes(view));
@@ -83,6 +84,6 @@ const create=async()=>{
 };
 module.exports={sha,fps,w,h,format,create,segments,groups,make,total,createCanvas};
 if(require.main===module){
- fs.writeFileSync('gensyn09/program.json',JSON.stringify(format,null,1));
+ if(!process.env.ISLE09_DEV)fs.writeFileSync('gensyn09/program.json',JSON.stringify(format,null,1));
  console.log(total,total/30,segments.length,groups.length,groups[0],groups.at(-1))
 }

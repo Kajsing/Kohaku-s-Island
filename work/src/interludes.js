@@ -148,7 +148,7 @@
    }
    shade(x+dx,y,93,.19);sumi(x+dx,y+dy,p,1.08);paint()
  }
- const pauses=['En side mere','En lur i solen','Den sidste brise','Hvor dybt er her?','Med udsigt til havet'];
+ const pauses=['One More Page','A Sunny Snooze','The Last Breeze','How Deep Is It?','A View of the Sea'];
  for(let id=0;id<5;id++)moment(pauses[id],17,()=>{
    const near=nearCamera(),w=env.world||{};
    const step=gate(1.52,16.75,1.31),rest=gate(1.1,16.53,1.9);

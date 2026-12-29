@@ -4,7 +4,7 @@ const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
-const html=path.resolve(process.env.ISLE09_DEV||path.join(__dirname,'../../live09/pilot/Raeveoen.html'));
+const html=path.resolve(process.env.ISLE09_DEV||path.join(__dirname,'../../../outputs/Kohakus-Island/Kohakus-Island.html'));
 
 async function observe(browser,{no,guest,at}){
   const page=await browser.newPage({offline:true,serviceWorkers:'block',viewport:{width:800,height:450}});

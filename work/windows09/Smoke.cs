@@ -117,6 +117,7 @@ namespace Raeveoen
                 {
                     Check(await web.ExecuteScriptAsync(
                         "(()=>{const m=window.islandSnapshot();return window.islandSeed===undefined&&"+
+                        "document.documentElement.lang==='en'&&document.title.includes('Kohaku')&&"+
                         "m.schema===9&&m.friends===0&&m.met===null&&m.reef===0&&m.shoreAt===null&&"+
                         "m.nightbook===0&&m.nestAt===null&&m.rituals===0&&m.waveAt===null&&m.imprintAt===null&&"+
                         "IslandLife.key==='raeveoen.island.09'&&reel.length===90&&moments.length===20&&"+
@@ -393,10 +394,13 @@ namespace Raeveoen
         static async Task TestExecutable(byte[] html)
         {
             // Exercise the actual release binary, always as a child of a never-shown window.
-            string exe = Path.Combine(Root, "Raeveoen.scr");
-            File.Copy(Path.Combine(Root, "..", "dist", "Raeveoen.scr"), exe, true);
-            Check(FileVersionInfo.GetVersionInfo(exe).FileVersion=="0.9.0.0", "Release executable version");
-            File.WriteAllBytes(Path.Combine(Root, "Raeveoen.html"), html);
+            string exe = Path.Combine(Root, "Kohakus-Island.scr");
+            File.Copy(Path.Combine(Root, "..", "dist", "Kohakus-Island.scr"), exe, true);
+            var info = FileVersionInfo.GetVersionInfo(exe);
+            Check(info.FileVersion=="0.9.0.0", "Release executable version");
+            Check(info.ProductName==Program.Title && info.FileDescription==Program.Title,
+                "Screensaver title and product name");
+            File.WriteAllBytes(Path.Combine(Root, "Kohakus-Island.html"), html);
             using (var owner = new Form())
             {
                 owner.ShowInTaskbar = false;
@@ -574,9 +578,9 @@ namespace Raeveoen
             Console.WriteLine("WebView2 Runtime " + env.BrowserVersionString);
             await TestPage(env, owner, Encoding.UTF8.GetBytes(Stub), "stub", true);
             await TestReadiness(env, owner);
-            string path = Path.Combine(Root,"..","dist","Raeveoen.html");
+            string path = Path.Combine(Root,"..","dist","Kohakus-Island.html");
             byte[] html = File.ReadAllBytes(path);
-            Console.WriteLine("Raeveoen.html, bytes " + html.Length);
+            Console.WriteLine("Kohakus-Island.html, bytes " + html.Length);
             await TestPage(env, owner, html, "saver", false);
             owner.ClientSize = new Size(224, 126);
             await TestPage(env, owner, html, "mini", false);

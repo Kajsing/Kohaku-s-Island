@@ -190,7 +190,7 @@ function capsule(x,y,r,squeeze){
 
 // 71. Sumi inflates their diving bell in three breaths. An inquisitive
 // fish taps on the glass. Kani returns the knock and calls a whole shoal.
-extra(71,'Bobleekspeditionen',28,()=>{
+extra(71,'The Bubble Expedition',28,()=>{
   const sea=ease(6.23,9.78)-ease(20.81,23.62);
   lagoon(env.world?ease(6.23,9.78):sea,!!env.world);
   const close=nearCamera(),on=ease(4.73,6.52)-ease(23.37,25.09);
@@ -319,7 +319,7 @@ diveMask=(p,r)=>roundAir(p.head[0],p.head[1]+13,195*r,.13*sin(2*u));
 
 // 72. Three beats and a curtsy. The impatient dancer goes a beat too
 // early, tumbles, then gets it right when Sumi counts them in.
-extra(72,'Søhestens vals',24,()=>{
+extra(72,'The Seahorse Waltz',24,()=>{
   const sea=ease(1.38,4.33)-ease(20.24,22.58);
   const paired=env.source===70&&!!env.world;
   lagoon(paired?1-ease(20.24,22.58):sea,true);
@@ -449,7 +449,7 @@ function aster(x,y,s,angle,fifth,wave,child,smile,touch){
 
 // 73. Two big sisters surface to wave. The little one cannot answer.
 // Kani's imitation works so well that the missing arm finally waves back.
-extra(73,'En arm for lidt',26,()=>{
+extra(73,'One Arm Short',26,()=>{
   const close=nearCamera(),boost=max(1,.39/actorSize);
   const x=islandX(1068-34*close),y=islandY(848-31*close),shore=islandY(950);
   const gx=x-max(555,251/actorSize),gy=islandY(806);
@@ -626,7 +626,7 @@ function breaker(x,y,w,rush,flow,collapse){
 
 // 74. They can beat the tide. Probably. Sumi discovers a faster way,
 // scoops up the one who tripped, and returns him to his own two feet.
-extra(74,'Kapløb med havet',25,()=>{
+extra(74,'Racing the Tide',25,()=>{
   const close=nearCamera(),a=actorSize;
   const start=1205-388*close,stop=461-81*close;
   const run=q=>.59*sandStep(q,4.06,8.33,.22)+.41*sandStep(q,8.64,13.19,.25);
@@ -757,7 +757,7 @@ function wish(from,to,q,arc,size,color){
 
 // 75. Sumi makes room for her friends, then steps aside as her house
 // disappears. The empty place has been meant for her all along.
-extra(75,'Den sidste sten',29,()=>{
+extra(75,'The Last Stone',29,()=>{
   const existing=max(1,min(3,env.world?.seats??1)),close=nearCamera();
   const a=actorSize,z=min(1,.594/a),seat=islandY(819);
   const ledges=[1120,1260,1400].map(islandX),rim=islandY(850);

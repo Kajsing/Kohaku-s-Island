@@ -5,7 +5,7 @@ const read=f=>fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'').trim(),exists=fs.e
 const program=JSON.parse(read('live09/program.json'));
 const candidate=process.env.ISLE09_DEV;
 delete process.env.ISLE09_DEV;
-const {sha,format}=require('./project.cjs');
+const {sha,format,sourcesFor}=require('./project.cjs');
 assert.deepEqual(program,format,'Stale program.json');
 const outline=program.segments.filter(s=>!s.route);
 assert.equal(outline.length,121);
@@ -127,7 +127,9 @@ const root='../outputs/Raeveoen-09/';
 const target=candidate||(test&&!exists(root+'Raeveoen.html')?archive:root)+'Raeveoen.html';
 const code=fs.readFileSync(target,'utf8');
 const layers=JSON.parse(code.split('const artwork=')[1].split('; const lagoon=')[0]).slice(0,3);
-const load=name=>fs.readFileSync('src/'+name+'.js','utf8');
+const targetSha=require('node:crypto').createHash('sha256').update(code).digest('hex');
+const sourceDir=sourcesFor(targetSha);
+const load=name=>fs.readFileSync(sourceDir+'/'+name+'.js','utf8');
 const sourceNames=['head','kohaku','crab','props','fox','gull','sea','panosea','island','climate','keepsakes','stories','walk','beach','grove','evening','moments','daily','post','sumi','arrival','playmates','trio','visitors','ebb','pools','diving','interludes','sleep','midnight','dawn','rituals','secrets','end-stories','tidemarks','reef','coconut'];
 const island=sourceNames.map(load).join('\n');
 const view=load('view');
@@ -203,7 +205,7 @@ for(const [i,s] of stories.entries()){
  s.again.arrival=latest.segments.find(r=>r.route&&r.n===s.n)?.frames??0
 }
 const tracks=captions('live09',program,notes),secondTracks=captions('gensyn09',latest,again.notes);
-const sameCut=require('node:crypto').createHash('sha256').update(code).digest('hex')===program.sha;
+const sameCut=targetSha===program.sha;
 const trail=makeTrail(program,fs.readFileSync(archive+'src/view.js','utf8')),secondTrail=makeTrail(latest,view);
 const data={preview:test,sameCut,stories,judges,second:again.judges,secondMentioned:again.mentioned,trail,secondTrail,mentioned,focus,lensScale,tracks,secondTracks,segments:latest.segments,total:program.total,secondTotal:latest.total,fps:program.fps};
 const projectionCode=(island,engine,paint)=>island+'\nfunction projection(ctx,layer,snapshot,stages){\nconst allScenes=reel.concat(moments),clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>(x=clamp(x),x*x*(3-2*x)),current=()=>id,touches={},visits=[],actorPercent=30,version=0,mode=0,previous=null,autoStart=true; let trip=null,entry=null,id=0,elapsed=0,clock=0,selected=-1000000;\n'+engine+'\n'+paint+'\nconst worldNow=()=>world;let world;return (seg,f,fade=true)=>{world=IslandLife.sample(seg.book,seg.book.seconds+f/30,seg.wall+f*1000/30,null,seg.sky);if(!f&&seg.first&&fade){snapshot.getContext("2d").drawImage(ctx.canvas,0,0)}selected=seg.first&&fade?seg.first*1000/30:-1e6;entry=seg.entry;trip=seg.route;id=seg.id;clock=(seg.first+f)/30;elapsed=trip?0:f/30;if(trip)trip.age=f/30;paint(clock*1000);return {tone:liveLight(clock*1000),world}};}';
@@ -259,7 +261,7 @@ if(!test){
  assert.equal(verified.sha,sha);
  assert.equal(verified.frames,program.total);assert.equal(second.frames,latest.total);
  assert.equal(second.sha,latest.sha);
- assert.equal(second.sha,require('node:crypto').createHash('sha256').update(code).digest('hex'),'Edited version differs from the second screening');
+ assert.equal(second.sha,targetSha,'Edited version differs from the second screening');
 
  for(const round of [verified,second]){
    assert.equal(round.reviews,847);

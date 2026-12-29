@@ -1,98 +1,107 @@
-# Ræveøen 0.9 · Mens Kohaku sover
+# Kohaku’s Island 0.9 · While Kohaku Sleeps
 
-`Raeveoen.cs` er et lille x64-program i C# og WinForms. Det viser den lokale `Raeveoen.html` med Microsoft Edge WebView2 Runtime. Programmet er usigneret, kører med brugerens egne rettigheder og ændrer ingen indstillinger for pauseskærm eller skærmlås.
+`Kohakus-Island.cs` is a small x64 screensaver written in C# with WinForms. It displays the local `Kohakus-Island.html` file using the Microsoft Edge WebView2 Runtime. The unsigned program runs with your own permissions and leaves your screensaver and lock screen settings alone.
 
-## Byg og kør den skjulte prøve
+## Build and run the off-screen tests
 
-Du skal bruge Windows x64, .NET Framework 4.8, PowerShell og WebView2 Runtime. Pak ZIP-filen ud og åbn PowerShell i `kilde`, hvor denne vejledning ligger.
-
-~~~powershell
-.\build.ps1 -Html ..\Raeveoen.html -Test
-~~~
-
-Hvis du selv har bygget animationen efter [vejledningen til øen](oe/README.md), kan du bruge `-Html .\oe\Raeveoen.html`. Stien til HTML-filen regnes fra den mappe, hvor du kører kommandoen.
-
-Første gang henter byggescriptet [Microsoft.Web.WebView2 1.0.4402.50 fra NuGet](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50) til `obj\cache`. Scriptet kontrollerer pakkens SHA-256 før udpakning. Når pakken ligger i mappen, kan du bygge igen offline. Har du allerede en lokal kopi, kan du angive stien direkte.
+You’ll need Windows x64, .NET Framework 4.8, PowerShell and the WebView2 Runtime. Extract the entire ZIP file and open PowerShell in the `source` folder containing this guide.
 
 ~~~powershell
-.\build.ps1 -Html ..\Raeveoen.html -SdkPackage .\Microsoft.Web.WebView2.1.0.4402.50.nupkg -Test
+.\build.ps1 -Html ..\Kohakus-Island.html -Test
 ~~~
 
-Det færdige program har ingen afhængighed af NuGet. Windows' .NET Framework-compiler bygger værten med advarsler som fejl. Filen `Smoke.cs` indgår kun i testprogrammet.
+If you’ve [rebuilt the animation](island/README.md), use `-Html .\island\Kohakus-Island.html` instead. The script resolves the HTML path relative to the folder where you run the command.
 
-| Mappe | Indhold |
+If you’re working from a repository checkout, build the HTML first, then run the Windows build from `work`.
+
+~~~powershell
+node build.cjs
+.\windows09\build.ps1 -Html .\Kohakus-Island.html -WithSource -Test
+~~~
+
+On the first build, the script downloads [Microsoft.Web.WebView2 1.0.4402.50 from NuGet](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50) to `obj\cache`. It checks the package’s SHA-256 hash before extracting any files. Once the package is cached, you can build offline. You can also supply your own local copy.
+
+~~~powershell
+.\build.ps1 -Html ..\Kohakus-Island.html -SdkPackage .\Microsoft.Web.WebView2.1.0.4402.50.nupkg -Test
+~~~
+
+The screensaver runs without NuGet. The Windows .NET Framework compiler treats warnings as errors. Only the test executable includes `Smoke.cs`.
+
+| Folder | Contents |
 |---|---|
-| `obj\dist` | `Raeveoen.scr`, HTML-filen, begge DLL-filer og Microsofts licenstekster |
-| `obj\dist\kilde` | Med `-WithSource` følger Windows-kode, test, ikon, manifest, byggescript og denne fil med. Windows.txt lægges ved programmet. |
-| `obj\test` | Med `-Test` får du testprogrammet, midlertidige profiler, prøvebilleder, testdata og logfilerne `smoke.log` og `smoke.err` |
+| `obj\dist` | `Kohakus-Island.scr`, the HTML file, both DLLs and Microsoft’s license and notice files |
+| `obj\dist\source` | With `-WithSource`, the Windows code, tests, icon, manifest, build script and this guide. The script places `Windows.txt` next to the executable. |
+| `obj\test` | With `-Test`, the test executable, temporary profiles, screenshots, test data, `smoke.log` and `smoke.err` |
 
-## Startmåder
+## Launch options
 
-| Argument | Hvad sker der? |
+| Argument | Behavior |
 |---|---|
-| Ingen argumenter eller `/s` | Hver skærm starter en lydløs visning af Øliv med en tilfældig historie og lysfase. |
-| `/p HWND` | Forhåndsvisningen følger størrelsen på det angivne Windows-vindue og lukker sammen med det. |
-| `/c` | Programmet viser en kort dansk vejledning. |
+| No arguments or `/s` | Each display plays Island Life in silence, starting with a random story and time of day. |
+| `/p HWND` | The preview follows the size of the specified Windows window and closes with it. |
+| `/c` | The program shows a short guide in English. |
 
-I fuld skærm slutter visningen ved tastetryk, museklik, rulning, berøring eller tab af fokus i hovedvinduet. En bevægelse på mere end seks pixel vandret eller lodret fra musens startpunkt lukker også visningen. Værten bruger sin egen beskedkø og aflæser markørens position.
+In full screen, a keypress, click, scroll, touch or loss of focus in the main window ends the session. Moving the pointer more than six pixels horizontally or vertically from its starting point also ends the session. The host checks its own message queue and reads the pointer position.
 
-## Sådan indlæser værten øen
+## How the host loads the island
 
-Værten læser `Raeveoen.html` fra programmets mappe. Den besvarer selv forespørgslen på `https://raeveoen.invalid/Raeveoen.html#saver` med filens indhold fra hukommelsen. Der starter ingen lokal server, og værten deler ingen mapper. WebView2 blokerer andre navigationer, eksterne ressourcer, nye vinduer og downloads. Værtsobjekter, webbeskeder og udviklerværktøjer er slået fra.
+The host reads `Kohakus-Island.html` from the executable’s folder. It serves the file from memory at the original virtual address `https://raeveoen.invalid/Raeveoen.html#saver`. It starts no local server and shares no folders. WebView2 blocks other navigation, external resources, new windows and downloads. Host objects, web messages and developer tools are disabled.
 
-Hver skærm har sit eget InPrivate-vindue i samme WebView2-miljø. Ved opstart får hvert vindue en kopi af øens gemte tilstand via `window.islandSeed`. Siden læser og fjerner startværdien. Derefter opdaterer hvert vindue sin egen kopi i hukommelsen. Windows-udgaven bruger ikke `localStorage`. Browseren gemmer sin ø for sig.
+Each display has its own InPrivate window in a shared WebView2 environment. At startup, each window receives a copy of the saved island through `window.islandSeed`. The page reads and removes the seed, then updates its own copy in memory. The Windows edition skips `localStorage`. The browser keeps a separate island.
 
-Når et vindue har tegnet det første billede, sætter siden `window.islandReady` til `true`. Hvis et eller flere vinduer stadig mangler at melde klar efter 20 sekunder, lukker værten visningen med fejlkode 5.
+Each page sets `window.islandReady` to `true` after drawing its first frame. If any window hasn’t reported that it’s ready within 20 seconds, the host closes the session with exit code 5.
 
-## De 21 tal i gemmefilen
+## The 21 numbers in the save file
 
-I fuld skærm bruger værten `%LOCALAPPDATA%\Raeveoen\oens-minder-09.txt`. Hvis den ikke finder en gyldig 0.9-fil, prøver den i rækkefølge `oens-minder-08.txt` med seksten felter, `oens-minder-07.txt` med fjorten felter, `oens-minder-06.txt` med tolv og `oens-minder-05.txt` med otte. De ældre filer forbliver urørte. En ø fra 0.8 beholder Sumis to album. Kanis bog er tom, og huset kommer til, når en af historierne 76–90 slutter. Når ingen af filerne kan bruges, starter en ny ø. Forhåndsvisningen har altid sin egen midlertidige ø.
+In full screen, the host uses `%LOCALAPPDATA%\Raeveoen\oens-minder-09.txt`. This path is shared with the Danish edition. If the file is missing or invalid, the host tries `oens-minder-08.txt` with 16 fields, `oens-minder-07.txt` with 14, `oens-minder-06.txt` with 12 and `oens-minder-05.txt` with eight, in that order. The older files stay intact. An island from 0.8 keeps both of Sumi’s albums. Kani’s scrapbook starts empty and his house appears when a story from 76 to 90 ends. If none of the files are usable, the host starts a new island. The preview always uses a temporary island.
 
-| Plads i filen | Betydning | Enhed |
+All timestamps below are in milliseconds since January 1, 1970 UTC. Playback time counts only the time the animation has been running.
+
+| Position | Meaning | Unit or range |
 |---|---|---|
-| 1 | Øens starttidspunkt | Millisekunder siden 1. januar 1970 UTC |
-| 2 | Forskydning af vejrets rytme | 0–28 sekunder |
-| 3 | Samlet aktiv afspilning | Millisekunder |
-| 4 | Afsluttede historier | Antal |
-| 5–7 | Første støvle, første krone og seneste sandslot | Millisekunder af aktiv afspilning |
-| 8 | Byggede sandslotte | Antal |
-| 9–11 | Første fund af skal, båd og søstjerne | Millisekunder af aktiv afspilning |
-| 12 | Første postkort | Millisekunder siden 1. januar 1970 UTC |
-| 13 | Sumis minder fra nr. 46–60 | Femten bit i et heltal fra 0 til 32767 |
-| 14 | Første afsluttede historie med Sumi | Millisekunder siden 1. januar 1970 UTC |
-| 15 | Minder fra revet i nr. 61–75 | Femten bit i et heltal fra 0 til 32767 |
-| 16 | Første afsluttede historie fra revet | Millisekunder siden 1. januar 1970 UTC |
-| 17 | Kanis minder fra nr. 76–90 | Femten bit i et heltal fra 0 til 32767 |
-| 18 | Første afsluttede historie fra nr. 76–90 | Millisekunder siden 1. januar 1970 UTC |
-| 19 | De fem små traditioner i rækkefølge fra mellemspil 16 til 20 | Fem bit i et heltal fra 0 til 31 |
-| 20 | Første afsluttede stadionbølge | Millisekunder siden 1. januar 1970 UTC |
-| 21 | Første afsluttede visning af *De tre aftryk* | Millisekunder siden 1. januar 1970 UTC |
+| 1 | Island creation | Timestamp |
+| 2 | Weather cycle offset | 0–28 seconds |
+| 3 | Total active playback time | Milliseconds |
+| 4 | Completed stories | Count |
+| 5–7 | First boot, first crown and most recent sandcastle | Milliseconds of playback |
+| 8 | Sandcastles built | Count |
+| 9–11 | First discovery of the shell, boat and starfish | Milliseconds of playback |
+| 12 | First postcard | Timestamp |
+| 13 | Sumi’s memories from stories 46–60 | 15 bits, 0–32767 |
+| 14 | First completed story with Sumi | Timestamp |
+| 15 | Reef memories from stories 61–75 | 15 bits, 0–32767 |
+| 16 | First completed reef story | Timestamp |
+| 17 | Kani’s memories from stories 76–90 | 15 bits, 0–32767 |
+| 18 | First completed story in the range 76–90 | Timestamp |
+| 19 | The five little traditions, in order from interlude 16 to 20 | 5 bits, 0–31 |
+| 20 | First time *Doing the Wave* finished | Timestamp |
+| 21 | First time *Three Prints in the Sand* finished | Timestamp |
 
-`-1` markerer et manglende fund eller tidspunkt. Båden og det første postkort skal enten begge være registreret eller begge mangle. Hvert album har sit eget tidspunkt. Hvert af felterne 13, 15 og 17 kræver en gyldig dato i det næste felt, når der er mindst ét minde, og `-1` ved et tomt album. I felt 19 afgør bit 0 og 1, om henholdsvis felt 20 og 21 skal rumme en dato. De tre øvrige traditioner bruger ingen særskilt dato. Et mellemspil kan godt være vist, før den første historie slutter.
+`-1` marks a missing find or time. The boat and first postcard must both be present or both be absent. Each album has its own timestamp. For fields 13, 15 and 17, the next field must hold a valid timestamp if the album has any memories and `-1` if it’s empty. Bits 0 and 1 of field 19 determine whether fields 20 and 21 need timestamps, respectively. The other three traditions have no separate timestamps. An interlude can finish before the first story does.
 
-Ved genåbning retter værten de datoer, der efter en ændring af systemuret ligger mere end 24 timer fremme. Den bruger det aktuelle tidspunkt for det berørte felt og bevarer fund og aktiv tid.
+If the system clock has moved back, the host resets any timestamp more than 24 hours in the future to the current time on the next visit. Finds and playback time stay intact.
 
-Med cirka 700 millisekunders mellemrum henter værten 21 tal fra hvert indlæst vindue via `window.islandSnapshot()`. Den validerer tallene og bruger den længste afspilningstid, de højeste tællere, den tidligste registrering af hvert fund og det seneste sandslot. Den kombinerer felterne for minder og traditioner med bitvis OR og beholder den tidligste dato for hver begivenhed. Viser to skærme henholdsvis nr. 76 og 90 til ende, husker øen begge historier ved næste start. Parallelle visninger tæller kun tiden én gang.
+About every 700 milliseconds the host reads 21 numbers from each loaded window through `window.islandSnapshot()`. It validates the numbers and keeps the longest playback time, the highest counters, the earliest occurrence of each find and the latest sandcastle. It combines memories and traditions with a bitwise OR and keeps the earliest timestamp for each event. If stories 76 and 90 finish on different displays, the island remembers both at the next launch. Time on simultaneous displays counts only once.
 
-Når kun afspilningstiden ændrer sig, skriver værten normalt med cirka 12 sekunders mellemrum. Nye fund og ændrede tællere udløser en tidligere skrivning. Ved stop gemmer værten de senest kontrollerede værdier uden at vente på et nyt svar fra WebView2. De sidste sekunder kan derfor mangle. Animationen kan fortsætte, selv om filen ikke kan gemmes.
+When only playback time changes, the host normally writes to disk every 12 seconds. New finds and counter changes trigger an earlier write. At shutdown the host saves the most recent validated values without waiting for another response from WebView2. This can leave out the last few seconds. The animation can continue even if the host can’t save the file.
 
-## Hvad tester Smoke.cs?
+## What does Smoke.cs test?
 
-Testen bruger skjulte vinduer og separate filer. Den kontrollerer argumenter, inputgrænser, lydløs privat visning, et indlejret billede og blokering af andre adresser. Den prøver også at sende ugyldige minder fra en testside til værtens læsefunktion. To testsider skal hver for sig melde klar med den booleske værdi `true`.
+The tests use hidden windows and separate files. They check arguments, input thresholds, muted private playback, an embedded image and blocked navigation. A test page supplies invalid snapshots to the host’s reader. Two test pages must each report that they’re ready with the Boolean value `true`.
 
-Den faktiske HTML-fil indgår i prøven.
+The tests also use the actual release HTML and executable.
 
-- Ved 960 × 540 og 224 × 126 kontrollerer testen `islandReady`, billedstørrelsen og synlige billedpunkter.
-- Testen tegner et billede fra hver af historierne 46–90 og hvert af mellemspillene 11–20 i WebView2. Den kontrollerer alle tre album, det højeste venskabstrin og antallet af siddepladser lige før og ved grænserne på 24 og 72 timer. Den sammenligner også billedpunkter ved hulen og de to ekstra siddepladser. Den bruger beregnede tidspunkter og lader computerens ur være i fred.
-- Testen sammenligner billedpunkter ved Kanis hus i de fem trin og med Kani i vinduet. Den tegner hver af de fem traditioner to gange, kontrollerer grænsen på to døgn for de to gensyn og sikrer, at datoerne bevares.
-- To samtidige vinduer på 640 × 360 og 310 × 420 får forskellige startværdier. Billede og tid skal ændre sig i begge. Datoer for post, venskab, revet, huset og traditionerne langt ude i fremtiden skal rettes, mens fund og minder bevares.
-- Testen afviser ugyldige poster, prøver indlæsning fra 0.5, 0.6, 0.7 og 0.8, samler fund fra to visninger, læser 0.9-filen tilbage og åbner øen to gange i nye private vinduer.
-- Selve `Raeveoen.scr` starter med `/p` i et skjult værtsvindue. Testen ændrer størrelsen fra 224 × 126 til 352 × 198 og kontrollerer, at processen lukker med værtsvinduet.
+- At 960 × 540 and 224 × 126, the tests check the English page language, title, `islandReady`, image dimensions and visible pixels.
+- WebView2 draws a frame from each of stories 46–90 and interludes 11–20. Tests check all three albums, the highest friendship stage and the number of seats just before and at the 24- and 72-hour marks. They compare pixels at the cave and both extra seats. Calculated timestamps leave the computer’s clock untouched.
+- Tests compare pixels at Kani’s house at five stages and with Kani in the window. They draw each of the five traditions twice, check both variations at the two-day mark and verify that the original dates survive.
+- Two simultaneous windows at 640 × 360 and 310 × 420 receive different seeds. Both images and clocks must advance. Dates far in the future for mail, friendship, the reef, the house and traditions must be corrected while finds and memories stay intact.
+- Tests reject invalid records, load saves from 0.5 through 0.8, combine finds from two displays, read back the 0.9 file and reopen the island twice in fresh private windows.
+- The tests check the executable’s version, title and product name, then launch `Kohakus-Island.scr` with `/p` in a hidden parent window. They resize the parent from 224 × 126 to 352 × 198 and verify that the process exits when the parent closes.
 
-Prøven dækker ingen fysisk fuldskærmsvisning. Forskellig skalering på flere fysiske skærme, faktisk billedhastighed på skærmene, stop med mus og tastatur samt informationsboksen kræver en synlig prøve.
+The tests run off screen. You’ll need a visible session to check full-screen playback, different scaling settings across physical monitors, the actual frame rate on each display, stopping with a mouse or keyboard and the information dialog.
 
-## Microsoft-filer
+## Microsoft files
 
-`Microsoft.Web.WebView2.Core.dll` og `WebView2Loader.dll` er uændrede Microsoft-filer fra NuGet-pakken. `WebView2-LICENSE.txt` og `WebView2-NOTICE.txt` ligger sammen med programmet. Microsoft leverer [WebView2 Runtime](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution) separat. Programmet installerer den ikke.
+`Microsoft.Web.WebView2.Core.dll` and `WebView2Loader.dll` are unmodified Microsoft files from the NuGet package. `WebView2-LICENSE.txt` and `WebView2-NOTICE.txt` sit alongside the executable. Microsoft distributes the [WebView2 Runtime](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution) separately. The screensaver leaves runtime installation to you.
 
-Microsoft beskriver også [lokalt indhold i WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/working-with-local-content) og [sikkerhedsindstillingerne](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security).
+Microsoft also documents [local content in WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/working-with-local-content) and [WebView2 security settings](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/security).

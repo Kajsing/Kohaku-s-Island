@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Ræveøen 0.9 · Mens Kohaku sover  ·  Kohaku, Kani &amp; Sumi</title>
+<title>Kohaku’s Island 0.9 · While Kohaku Sleeps</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23fa5e38' d='M3 3L22 14Q32 10 42 14L61 3L56 30Q64 51 32 61Q1 52 8 30Z'/%3E%3Cpath fill='%23fff7e2' d='M6 38Q21 37 32 50Q41 38 58 38Q58 54 32 61Q5 53 6 38Z'/%3E%3Cpath d='M14 30L26 34M50 30L38 34M30 50H34' stroke='%23421c3b' stroke-linecap='round' stroke-width='5'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -138,9 +138,13 @@ button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;botto
 #cardIndex{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .postal button:disabled{opacity:.28;cursor:default!important}
 #saveCard{margin-left:auto}
-#transfer summary{display:inline-block;color:#a8e0df;cursor:pointer;margin-top:8px}
-#transfer summary:before{content:'＋ ';font-weight:bold}
-#transfer[open] summary:before{content:'− '}
+#journal summary{display:inline-block;color:#a8e0df;cursor:pointer;margin-top:8px;font-size:13px}
+#journal summary:before{content:'＋ ';font-weight:bold}
+#journal details[open] summary:before{content:'− '}
+#guide p{margin:8px 0}
+#guide dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:10px 0}
+#guide dt{color:#ffdc9f;font-weight:600}
+#guide dd{margin:0}
 #copyText{margin:5px 0 3px}
 #memory.hasLetter:before{content:"";position:absolute;top:6px;right:5px;border:1.8px solid #382641;background:#ffc476;border-radius:50%;width:7px;height:7px}
 @media(max-width:580px){
@@ -160,6 +164,9 @@ button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;botto
  body.lift #note{top:auto;bottom:6%;pointer-events:none}
 }
 #journal #friendPage h3{font:24px/1.15 Georgia,serif;color:#fff4da;margin:4px 0}
+#friendPage{line-height:1.45}
+#ageLine,#bondStage{text-wrap:balance}
+@media(max-width:380px){#ageLine span{display:none}}
 #friendPage .figures{display:flex;align-items:center;gap:14px;margin:0 0 15px}
 #sumiBadge{width:91px;flex-shrink:0;transform:rotate(-7deg);filter:drop-shadow(0 3px 4px #0f122870)}
 #bondHelp,#albumCaption{color:#dce1f4;font-size:13px;line-height:1.45;margin:4px 0 0}
@@ -186,93 +193,119 @@ button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;botto
  #letterCount{display:none!important}
  #journal #bookTabs{display:grid;grid-template-columns:1fr 1fr;border-radius:18px}
  #journal #bookTabs button{font-size:13px}
+ #journal #ageLine,#journal #bondStage{letter-spacing:.8px}
+ #friendPage .figures{display:grid;grid-template-columns:52px 1fr;gap:4px 10px}
+ #friendPage .figures>div{display:contents}
+ #sumiBadge{grid-row:1/3;width:52px}
+ #bondHelp{grid-column:1/-1}
+ #bondStage .sep{display:none}
+ #volumeCount{display:block}
+ #volumes{grid-column:1/-1;grid-row:4;justify-self:center;margin:5px 0}
+ #journal #friendPage h3{margin:0}
 }
 </style></head>
 <body>
 <div id="mist"></div>
-<canvas id="stage" width="1920" height="1080" role="img" aria-label="Ræveånden Kohaku, krabben Kani og blæksprutten Sumi på en lille ø med et blomstrende kirsebærtræ."></canvas>
+<canvas id="stage" width="1920" height="1080" role="img" aria-label="Kohaku the fox spirit, Kani the crab and Sumi the octopus share a tiny island with a cherry tree in bloom."></canvas>
 <dialog id="journal" class="glass" aria-labelledby="bookTitle">
-<header><div><small id="ageLine">RÆVEØEN</small><h2 id="bookTitle">Øens minder</h2></div>
-<button id="closeBook" class="b" aria-label="Luk bogen"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button></header>
-<nav id="bookTabs" aria-label="Sider i mindebogen">
-<button data-tab="0" aria-pressed="true" aria-controls="beachPage">Stranden</button>
-<button data-tab="1" aria-pressed="false" aria-controls="postPage">Strandpost</button>
-<button data-tab="2" aria-pressed="false" aria-controls="letterPage">Postkort <i id="letterCount"></i></button>
-<button data-tab="3" aria-pressed="false" aria-controls="friendPage">Venner</button>
+<header><div><small id="ageLine"><span>KOHAKU’S ISLAND · </span><bdi id="islandStats"></bdi></small><h2 id="bookTitle">Island Memories</h2></div>
+<button id="closeBook" class="b" aria-label="Close the book"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button></header>
+<nav id="bookTabs" aria-label="Memory book pages">
+<button data-tab="0" aria-pressed="true" aria-controls="beachPage">Beach</button>
+<button data-tab="1" aria-pressed="false" aria-controls="postPage">Beach Mail</button>
+<button data-tab="2" aria-pressed="false" aria-controls="letterPage">Postcards <i id="letterCount"></i></button>
+<button data-tab="3" aria-pressed="false" aria-controls="friendPage">Friends</button>
 </nav>
 <section id="beachPage">
 <div id="memories">
-<button data-scene="36"><svg viewBox="0 0 60 60"><path fill="#edb66c" d="M5 47L7 25h5v5h5v-5h5V15h5v5h6v-5h5v10h5v5h5v-5h5l2 22z"/><path fill="#a14c44" d="M25 47V37a5 5 0 0 1 10 0v10"/><path d="M30 15V2l14 5-14 3" fill="#ff776a"/><path d="M2 50q6-5 14 0t14 0t14 0t14 0" fill="none" stroke="#81e6e8" stroke-width="3"/></svg><span><b>Kanis sandslot</b><span id="fortText"></span><em>36 · Besøg stranden ›</em></span></button>
-<button data-scene="2"><svg viewBox="0 0 60 60"><path fill="#4367a3" d="M12 27H30L32 39Q54 34 50 51H13Z"/><path fill="#f3a965" d="M10 26h22v5H10zM11 49H51V54H11Z"/><path d="M21 25Q23 15 31 12M23 20Q9 21 9 10Q19 11 23 20" fill="#8ece70" stroke="#97cf77"/><g fill="#fa9a9a"><circle cx="32" cy="8" r="6"/><circle cx="39" cy="14" r="6"/><circle cx="28" cy="14" r="6"/></g><circle cx="33" cy="13" r="5" fill="#ffdf73"/></svg><span><b>Støvlen i sandet</b><span id="bootText"></span><em>02 · Tag på fisketur ›</em></span></button>
-<button data-scene="16"><svg viewBox="0 0 60 60"><path d="M6 17L20 27L30 8L40 27L54 17L48 47Q30 54 12 47Z" fill="#ffbf3e"/><path d="M12 42Q30 48 48 42" stroke="#fff499" fill="none" stroke-width="4"/><path d="M30 24L36 33L30 39L24 33Z" fill="#62dfd9"/><g fill="#fff3c1"><circle cx="6" cy="17" r="3.5"/><circle cx="30" cy="8" r="3.5"/><circle cx="54" cy="17" r="3.5"/></g></svg><span><b>Den lille krone</b><span id="royalText"></span><em>16 · Kig i muslingen ›</em></span></button>
-<div><svg viewBox="0 0 60 60"><path fill="#bc673b" d="M8 45Q6 29 28 32C59 25 58 54 35 55Q13 59 8 45"/><path fill="#87cf77" d="M25 34Q-3 30 7 11Q28 11 25 34M26 32Q24 6 50 4Q51 26 26 32"/><path d="M16 20L25 32L42 12" fill="none" stroke="#d8e995"/><circle cx="40" cy="40" r="2"/><circle cx="33" cy="44" r="2"/></svg><span><b>En lille palme</b><span id="palmText"></span><em id="palmAge"></em></span></div>
+<button data-scene="36"><svg viewBox="0 0 60 60"><path fill="#edb66c" d="M5 47L7 25h5v5h5v-5h5V15h5v5h6v-5h5v10h5v5h5v-5h5l2 22z"/><path fill="#a14c44" d="M25 47V37a5 5 0 0 1 10 0v10"/><path d="M30 15V2l14 5-14 3" fill="#ff776a"/><path d="M2 50q6-5 14 0t14 0t14 0t14 0" fill="none" stroke="#81e6e8" stroke-width="3"/></svg><span><b>Kani’s Sandcastle</b><span id="fortText"></span><em>36 · Visit the beach ›</em></span></button>
+<button data-scene="2"><svg viewBox="0 0 60 60"><path fill="#4367a3" d="M12 27H30L32 39Q54 34 50 51H13Z"/><path fill="#f3a965" d="M10 26h22v5H10zM11 49H51V54H11Z"/><path d="M21 25Q23 15 31 12M23 20Q9 21 9 10Q19 11 23 20" fill="#8ece70" stroke="#97cf77"/><g fill="#fa9a9a"><circle cx="32" cy="8" r="6"/><circle cx="39" cy="14" r="6"/><circle cx="28" cy="14" r="6"/></g><circle cx="33" cy="13" r="5" fill="#ffdf73"/></svg><span><b>A Boot in the Sand</b><span id="bootText"></span><em>02 · Go fishing ›</em></span></button>
+<button data-scene="16"><svg viewBox="0 0 60 60"><path d="M6 17L20 27L30 8L40 27L54 17L48 47Q30 54 12 47Z" fill="#ffbf3e"/><path d="M12 42Q30 48 48 42" stroke="#fff499" fill="none" stroke-width="4"/><path d="M30 24L36 33L30 39L24 33Z" fill="#62dfd9"/><g fill="#fff3c1"><circle cx="6" cy="17" r="3.5"/><circle cx="30" cy="8" r="3.5"/><circle cx="54" cy="17" r="3.5"/></g></svg><span><b>The Little Crown</b><span id="royalText"></span><em>16 · Peek inside the shell ›</em></span></button>
+<div><svg viewBox="0 0 60 60"><path fill="#bc673b" d="M8 45Q6 29 28 32C59 25 58 54 35 55Q13 59 8 45"/><path fill="#87cf77" d="M25 34Q-3 30 7 11Q28 11 25 34M26 32Q24 6 50 4Q51 26 26 32"/><path d="M16 20L25 32L42 12" fill="none" stroke="#d8e995"/><circle cx="40" cy="40" r="2"/><circle cx="33" cy="44" r="2"/></svg><span><b>A Tiny Palm Tree</b><span id="palmText"></span><em id="palmAge"></em></span></div>
 </div><div class="tide"><span id="tidetext"></span><i><i id="tidelevel"></i></i></div>
-<h3>Et glimt af øen</h3>
-<div id="glimpse"><button data-guest="whale">Hvalbesøg</button><button data-guest="aurora">Nordlys</button><button data-guest="meteor">Stjerneskud</button><button data-guest="rain">Sommerregn</button></div>
+<h3>Island sightings</h3>
+<div id="glimpse"><button data-guest="whale">A visiting whale</button><button data-guest="aurora">Northern lights</button><button data-guest="meteor">Shooting stars</button><button data-guest="rain">Summer rain</button></div>
 </section>
 <section id="postPage" hidden>
-<p class="intro">Tre ting kan blive liggende ved vandkanten. Klik på dem ude på stranden og se, hvad der sker.</p>
+<p class="intro">Three little treasures can wash up on the beach. Tap one by the water’s edge and see what happens.</p>
 <div id="postThings">
-<article><canvas id="shellStamp" width="216" height="180" aria-hidden="true"></canvas><div><b>Eremitkrebsen</b><p id="shellText"></p><div><button data-scene="40">40 · Kapløbet</button><button data-scene="41">41 · Gemmeleg</button></div></div></article>
-<article><canvas id="boatStamp" width="216" height="180" aria-hidden="true"></canvas><div><b>Den foldede båd</b><p id="boatText"></p><div><button data-scene="42">42 · Send et brev</button><button data-scene="43">43 · Se svaret</button></div></div></article>
-<article><canvas id="glowStamp" width="216" height="180" aria-hidden="true"></canvas><div><b>Søstjernen</b><p id="glowText"></p><div><button data-scene="44">44 · Morild</button><button data-scene="45">45 · Lysfest</button></div></div></article>
+<article><canvas id="shellStamp" width="216" height="180" aria-hidden="true"></canvas><div><b>The Hermit Crab</b><p id="shellText"></p><div><button data-scene="40">40 · The race</button><button data-scene="41">41 · Hide-and-seek</button></div></div></article>
+<article><canvas id="boatStamp" width="216" height="180" aria-hidden="true"></canvas><div><b>The Paper Boat</b><p id="boatText"></p><div><button data-scene="42">42 · Send a letter</button><button data-scene="43">43 · Read the reply</button></div></div></article>
+<article><canvas id="glowStamp" width="216" height="180" aria-hidden="true"></canvas><div><b>The Starfish</b><p id="glowText"></p><div><button data-scene="44">44 · Sea sparkle</button><button data-scene="45">45 · Festival of lights</button></div></div></article>
 </div>
 </section>
 <section id="letterPage" hidden>
 <div id="noLetters">
 <canvas width="360" height="222" id="envelope" aria-hidden="true"></canvas>
-<h3>Post fra den anden side af revet</h3>
-<p>Se papirbåden sejle af sted. Når historien slutter, har Kani lagt det første kort her til dig.</p>
-<button data-scene="42" class="sunbutton">42 · Fold en båd med Kani</button></div>
+<h3>Mail from beyond the reef</h3>
+<p>Watch the paper boat sail away. By the end of the story, Kani will have left your first postcard here.</p>
+<button data-scene="42" class="sunbutton">42 · Fold a boat with Kani</button></div>
 <div id="letters" hidden>
 <canvas id="postcard" width="1600" height="1050" role="img"></canvas>
-<p id="inscription" aria-hidden="true"></p><div class="postal"><button class="b" id="older" aria-label="Forrige postkort"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><span id="cardIndex" aria-live="polite"></span><button class="b" id="newer" aria-label="Næste postkort"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button><button id="saveCard" class="sunbutton">Gem postkort</button></div>
+<p id="inscription" aria-hidden="true"></p><div class="postal"><button class="b" id="older" aria-label="Previous postcard"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><span id="cardIndex" aria-live="polite"></span><button class="b" id="newer" aria-label="Next postcard"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button><button id="saveCard" class="sunbutton">Save postcard</button></div>
 <p class="intro" id="letterHelp"></p></div>
 </section>
-<footer><span id="whereSaved"></span>
 <section id="friendPage" hidden>
 <div class="figures"><canvas id="sumiBadge" width="216" height="184" aria-hidden="true"></canvas>
-<div><button id="volumes" type="button" style="float:right;padding:4px 10px;color:#ffdf9a;background:#304059;border-radius:20px;font-size:13px;font-weight:600">Revet ↗</button><small id="bondStage"></small><h3 id="bondTitle"></h3><p id="bondHelp"></p></div></div>
+<div><button id="volumes" type="button" style="float:right;padding:4px 10px;color:#ffdf9a;background:#304059;border-radius:20px;font-size:13px;font-weight:600">The Reef ↗</button><small id="bondStage"><span id="volumeTitle"></span><span class="sep">　·　</span><span id="volumeCount"></span></small><h3 id="bondTitle"></h3><p id="bondHelp"></p></div></div>
 <div class="souvenir">
 <canvas id="souvenirImage" width="1600" height="1060" role="img"></canvas>
 </div>
 <p id="albumCaption" aria-live="polite"></p>
-<div id="spreads" aria-label="Femten minder med Sumi"></div>
+<div id="spreads" aria-label="Fifteen memories"></div>
 <div class="friendActions"><button class="sunbutton" data-scene="46" id="revisit"></button>
-<button id="savePrint">Gem billede</button><button id="previousPrint" aria-label="Forrige minde">‹　Forrige</button><button id="nextPrint" aria-label="Næste minde">Næste　›</button></div>
-<div class="moonwalk"><button id="rituals" title="T · Fem nye mellemspil">Små traditioner</button><button id="stillReef" title="J · Fem små mellemspil">Ved revet</button><span>Kun om natten</span><button data-guest="lanterns">Lysgopler</button><button data-guest="cometFox">Stjerneræven</button></div>
+<button id="savePrint">Save picture</button><button id="previousPrint" aria-label="Previous memory">‹　Previous</button><button id="nextPrint" aria-label="Next memory">Next　›</button></div>
+<div class="moonwalk"><button id="rituals" title="T · Five little traditions">Little traditions</button><button id="stillReef" title="J · Five quiet moments">At the reef</button><span>After dark</span><button data-guest="lanterns">Glowing jellyfish</button><button data-guest="cometFox">The star fox</button></div>
 </section>
-<details id="transfer"><summary>Tag øen med til en anden browser</summary>
-<div class="moveRow"><button id="saveIsland">Gem en kopi</button><button id="readIsland">Åbn en kopi</button><input id="islandFile" type="file" accept=".json,application/json" hidden></div>
-<p id="copyText" role="status">Kopien er en lille lokal fil med dine minder. Den indeholder ingen billeder eller personlige oplysninger.</p>
-<div id="importChoice" class="moveRow" hidden><button id="confirmIsland">Brug den valgte ø</button><button id="cancelIsland">Annuller</button></div>
+<footer><span id="whereSaved"></span>
+<details id="transfer"><summary>Take your island with you</summary>
+<div class="moveRow"><button id="saveIsland">Save a copy</button><button id="readIsland">Open a copy</button><input id="islandFile" type="file" accept=".json,application/json" hidden></div>
+<p id="copyText" role="status">Save your memories in a small file on this device. It contains no pictures or personal details.</p>
+<div id="importChoice" class="moveRow" hidden><button id="confirmIsland">Use this island</button><button id="cancelIsland">Cancel</button></div>
+</details>
+<details id="guide"><summary>How to explore the island</summary>
+<p>Tap the water or the cherry tree while a story plays. Pick the fox in the toolbar to choose a story. Try number 42, then come back to Postcards for a note from Kani.</p>
+<p>Close the book to use these shortcuts.</p>
+<dl>
+<dt>Space</dt><dd>Pause or play</dd>
+<dt>← / →</dt><dd>Previous or next story</dd>
+<dt>G</dt><dd>Open the gallery</dd>
+<dt>N</dt><dd>Start While Kohaku Sleeps at story 76</dd>
+<dt>L</dt><dd>Switch between story order and Island Life</dd>
+<dt>H</dt><dd>Open Island Memories</dd>
+<dt>V / R / K</dt><dd>Open Sumi’s Scrapbook, The Reef or Kani’s Scrapbook</dd>
+<dt>J / T</dt><dd>Watch a quiet moment at the reef or a little tradition</dd>
+<dt>D / M</dt><dd>Change the lighting or toggle sound</dd>
+<dt>− / + / 0</dt><dd>Change character size or reset it to 30%</dd>
+<dt>F / P</dt><dd>Toggle full screen or save a photo</dd>
+</dl>
 </details></footer>
 </dialog>
-<section id="gallery" class="glass" hidden aria-label="Vælg en scene">
-<header><h1>Ræveøen <span class="sub">Kohaku, Kani &amp; Sumi</span></h1><div id="groups"><button id="showNew" aria-pressed="false">Nye · 76–90</button><button id="showAll" aria-pressed="false">Alle</button></div><button id="close" class="b" aria-label="Luk"></button></header>
+<section id="gallery" class="glass" hidden aria-label="Choose a scene">
+<header><h1>Kohaku’s Island <span class="sub">Kohaku, Kani &amp; Sumi</span></h1><div id="groups"><button id="showNew" aria-pressed="false">New · 76–90</button><button id="showAll" aria-pressed="false">All</button></div><button id="close" class="b" aria-label="Close"></button></header>
 <div id="tiles"></div></section>
-<nav id="ui" class="glass" aria-label="Afspilning">
-<button id="choose" aria-controls="gallery" aria-expanded="false" aria-label="Vælg scene">
+<nav id="ui" class="glass" aria-label="Playback">
+<button id="choose" aria-controls="gallery" aria-expanded="false" aria-label="Choose a scene (G)">
 <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#633448"/><path d="M5 6Q13 8 17 13Q22 11 27 13Q34 7 39 6L36 22Q40 30 22 38Q4 30 8 22Z" fill="#ff774c"/><path d="M8 11L14 15L10 19ZM36 11L30 15L34 19Z" fill="#701e43"/><path d="M7 25Q15 23 22 30Q29 23 37 25Q34 34 22 38Q9 33 7 25" fill="#fff3d4"/><path d="M12 21L18 23M32 21L26 23M21 31H23" stroke="#432036" stroke-width="2.4"/></svg>
-<div><small>RÆVEØEN</small><span id="chapter">Kohaku, Kani &amp; Sumi</span></div>
+<div><small>KOHAKU’S ISLAND</small><span id="chapter">Kohaku, Kani &amp; Sumi</span></div>
 <svg viewBox="0 0 20 20"><path d="M5 12l5-5 5 5"/></svg>
 </button>
 <span class="bar"></span>
-<button class="b" id="prev" aria-label="Forrige scene (←)"></button>
-<button class="b" id="pause" aria-label="Pause (mellemrum)"></button>
-<button class="b" id="next" aria-label="Næste scene (→)"></button>
+<button class="b" id="prev" aria-label="Previous scene (←)"></button>
+<button class="b" id="pause" aria-label="Pause (Space)"></button>
+<button class="b" id="next" aria-label="Next scene (→)"></button>
 <span class="bar"></span>
-<button class="b" id="shuffle" aria-label="Øliv (L)"></button>
-<button class="b" id="time" aria-label="Skift lys (D)"></button>
-<button class="b" id="memory" aria-label="Øens minder (H)" aria-controls="journal" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9h2m-2 4h2M16 9l2-1m-2 5h2"/></svg></button>
-<button class="b" id="sizeButton" aria-label="Figurstørrelse (− / +)" aria-expanded="false" aria-controls="sizePanel">
+<button class="b" id="shuffle" aria-label="Island Life (L)"></button>
+<button class="b" id="time" aria-label="Change lighting (D)"></button>
+<button class="b" id="memory" aria-label="Island Memories (H)" aria-controls="journal" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9h2m-2 4h2M16 9l2-1m-2 5h2"/></svg></button>
+<button class="b" id="sizeButton" aria-label="Character size (− / +)" aria-expanded="false" aria-controls="sizePanel">
 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5" r="2.4"/><path d="M2 12.5v-1A3 3 0 0 1 5 8.5h4a3 3 0 0 1 3 3v1M4.6 12.5v8M9.4 12.5v8M7 16v4.5M18 3v18m-3-15 3-3 3 3m-6 12 3 3 3-3"/></svg></button>
-<section id="sizePanel" class="glass" hidden aria-label="Figurstørrelse">
-<header><label for="actorRange">Figurstørrelse</label><output id="sizeValue" for="actorRange">30 %</output><button type="button" id="resetSize" aria-label="Nulstil figurstørrelse (0)">Nulstil</button></header>
-<span><button id="smaller" type="button" aria-label="Mindre">−</button><input id="actorRange" type="range" min="20" max="100" step="5" value="30"><button id="larger" type="button" aria-label="Større">+</button></span>
+<section id="sizePanel" class="glass" hidden aria-label="Character size">
+<header><label for="actorRange">Character size</label><output id="sizeValue" for="actorRange">30%</output><button type="button" id="resetSize" aria-label="Reset character size (0)">Reset</button></header>
+<span><button id="smaller" type="button" aria-label="Smaller">−</button><input id="actorRange" type="range" min="20" max="100" step="5" value="30"><button id="larger" type="button" aria-label="Larger">+</button></span>
 </section>
-<button class="b" id="mute" aria-label="Slå lyd til (M)"></button>
-<button class="b" id="full" aria-label="Fuld skærm (F)"></button>
+<button class="b" id="mute" aria-label="Unmute (M)"></button>
+<button class="b" id="full" aria-label="Full screen (F)"></button>
 </nav>
 <div id="note" role="status"></div>
 <script>
