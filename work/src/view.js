@@ -12,14 +12,21 @@ let trip=null,entry=null;
 const canvas=$('stage'),ctx=canvas.getContext('2d',{alpha:false});
 const active=document.createElement('canvas'),layer=active.getContext('2d');
 const snapshot=document.createElement('canvas'),thumbLayer=document.createElement('canvas');
-const firstNew=Math.min(N-1,75);
+const firstNew=Math.min(N-1,90);
 // Several private WebView2 windows may share a storage area. The native
 // saver gives each one its own starting point. Only the host merges them.
 const nativeView=saver&&location.origin==='https://raeveoen.invalid'&&typeof window.islandSeed==='string';
 let storage=null;try{if(!studio&&!nativeView)storage=window.localStorage}catch{}
 const logbook=nativeView?(IslandLife.decode(window.islandSeed)??IslandLife.empty()):IslandLife.read(storage);
+let settings=IslandYear.settings(nativeView?window.islandSettings:null);
+if(!nativeView&&!studio)try{settings=IslandYear.settings(JSON.parse(storage?.getItem('raeveoen.settings.10')))}catch{}
+const saveSettings=()=>{try{storage?.setItem('raeveoen.settings.10',JSON.stringify(settings))}catch{}};
+let arrival=IslandLife.welcome(logbook);
+const markVisit=()=>{if(!studio)logbook.lastVisit=Date.now()};
+markVisit();
 if(nativeView){
   delete window.islandSeed;
+  delete window.islandSettings;
   window.islandSnapshot=()=>({...logbook})
 }
 let local=studio||nativeView?false:IslandLife.persist(storage,logbook);
@@ -33,20 +40,30 @@ if(!studio&&!saver)window.addEventListener('storage',e=>{
   if(!document.hidden)message(changedMessage)
 });
 const changedMessage='A different island is open in another tab. Reload this page to visit it.';
-function remember(){if(!studio){savingAt=logbook.seconds;local=!nativeView&&!changedElsewhere&&IslandLife.persist(storage,logbook)}}
+function remember(){if(!studio){markVisit();savingAt=logbook.seconds;local=!nativeView&&!changedElsewhere&&IslandLife.persist(storage,logbook)}}
 let sky=null, touches={}, volume=2;
-function worldNow(){return IslandLife.sample(logbook,logbook.seconds,Date.now(),guest,sky)}
+function worldNow(){
+  const wall=Date.now(),w=IslandLife.sample(logbook,logbook.seconds,wall,guest,sky);
+  return {...w,awayDays:arrival.awayDays,...IslandYear.at(w,wall,settings.season)}
+}
 function planSky(){
   sky=IslandLife.forecast(sky,logbook,current(),allScenes[current()].seconds,light(clock,mode).night>.54)
 }
 if(!studio)window.addEventListener('pagehide',remember);
-let mode=0,scene=saver?Math.floor(Math.random()*(logbook.nightbook?N:logbook.reef?76:logbook.friends?61:46)):studio?0:(logbook.next??firstNew),elapsed=0,clock=saver?Math.random()*180:0;
+let mode=settings.light,scene=saver?Math.floor(Math.random()*(logbook.nightbook?N:logbook.reef?76:logbook.friends?61:46)):studio?0:(logbook.next??firstNew),elapsed=0,clock=saver?Math.random()*180:0;
 let version=saver?Math.floor(Math.random()*50):0,paused=false,selected=performance.now()-10000,autoStart=false;
 let lastChange=-5000,previous=null,hideTimer,noteTimer;
 let lastTick=0,forced=false,muted=true,manual=false;
 const startSize=30;
-let actorPercent=startSize;
+let actorPercent=settings.size;
+if(nativeView&&window.islandPreview===true)window.islandPreview=s=>{
+ settings=IslandYear.settings(s);
+ mode=settings.light;actorPercent=settings.size;resize();forced=true
+};
 let wild=saver,pauseId=null,deck=[],breaks=[],untilPause=1;
+// A returning visitor gets one greeting, then the previously saved story resumes.
+let greeting=!studio&&(arrival.awayDays>=3||arrival.milestone);
+if(greeting)pauseId=moments[20].id;
 function current(){return pauseId??scene}
 function shuffle(a){
   for(let i=a.length-1;i>0;i--){
@@ -62,7 +79,7 @@ resetDeck();planSky();
 let recent=[scene],lastBreak=-1;
 const theme=i=>[
   [11,14,23],[28,29,30,31,32,34,43,44],[1,7,18,19,20,21,41,42],
-  [0,6,8,33],[15,17,35,36,37,39,40],[45,46,47,48,49],[50,51,52,53,54,55,56],[57,58,59],[60,61,62,63,64],[65,66,67,68,69],[70,71,72,73,74],[75,76,77,78,79],[80,81,82,83,84],[85,86,87,88,89]
+  [0,6,8,33],[15,17,35,36,37,39,40],[45,46,47,48,49],[50,51,52,53,54,55,56],[57,58,59],[60,61,62,63,64],[65,66,67,68,69],[70,71,72,73,74],[75,76,77,78,79],[80,81,82,83,84],[85,86,87,88,89],[90,91,92,93,94],[95,96,97,98,99]
 ].findIndex(x=>x.includes(i));
 // Buckets, shells and hats make related visual jokes, even across themes.
 const headwear=new Set([15,17,18,23,42,46,51,55]);
@@ -88,12 +105,20 @@ function nextStory(){
     if(no>=45&&no<50&&no>45&&!(logbook.friends&(1<<(no-46))))s-=21;
     if(no>=45&&no<60&&!(logbook.friends&(1<<(no-45))))s+=4;
     // At low water prefer a short outing, then give the reef a rest.
-    if(no>=75){
+    if(no>=90){
+      // Keep preparations in order while leaving breathing room between visits.
+      const first=Math.min(...deck.filter(x=>x>=90));
+      if(no!==first)s-=230;
+      else if(scene>=90&&recent[1]<90)s+=42;
+      else if(scene>=90)s-=18;
+      else s+=logbook.friends?9:0
+    }
+    if(no>=75&&no<90){
       // A late visit can lead to a short nocturnal adventure, in order.
-      const first=Math.min(...deck.filter(x=>x>=75)),chain=recent.findIndex(x=>x<75);
+      const first=Math.min(...deck.filter(x=>x>=75&&x<90)),chain=recent.findIndex(x=>x<75||x>=90);
       if(no!==first)s-=104;
-      else if(scene>=75&&chain!==-1&&chain<3)s+=76;
-      else if(scene>=75)s-=28;
+      else if(scene>=75&&scene<90&&chain!==-1&&chain<3)s+=76;
+      else if(scene>=75&&scene<90)s-=28;
       else s+=night>.45||no>=85&&night<.22?17:-6;
       if(!logbook.friends)s-=74;
       if(!logbook.nightbook&&no>75)s-=122
@@ -119,10 +144,11 @@ function nextStory(){
 }
 function autoCut(now){
   const before=current(),oldVersion=version;
-  if(before<N||before>=105){IslandLife.complete(logbook,before,oldVersion);remember();if(!saver)refreshMail()}
-  if(wild){
+  if(before<N||before>=115){IslandLife.complete(logbook,before,oldVersion);remember();if(!saver)refreshMail()}
+  if(greeting){select(scene,true,now)}
+  else if(wild){
     if(pauseId===null&&--untilPause<=0){
-      untilPause=2+Math.floor(Math.random()*2);
+      untilPause=settings.pace==='quiet'?1:settings.pace==='lively'?5:2+Math.floor(Math.random()*2);
       if(!breaks.length)breaks=shuffle(moments.map(a=>a.id));
       if(breaks.at(-1)===lastBreak)breaks.unshift(breaks.pop());
       pauseId=lastBreak=breaks.pop();capture(now,true);sfx.stop();elapsed=0;identify();
@@ -172,17 +198,17 @@ function light(time,num=0){
   return {day:num?+(num===1):1-dusk,sunset:num?+(num===2):dusk-moon,night:num?+(num===3):moon};
 }
 function liveLight(now){
-  const tone=id=>allScenes[id]?.tone===3||[4,12,13,48,90,105,106,109].includes(id)?3:id===14||id===38||id===41||id===42||id===74?2:id===55||id===56?1:id>=60&&id<90?allScenes[id].tone||1:0;
+  const tone=id=>allScenes[id]?.tone===3||[4,12,13,48,100,115,116,119].includes(id)?3:id===14||id===38||id===41||id===42||id===74?2:id===55||id===56?1:id>=60&&id<100?allScenes[id].tone||1:0;
   // Hold a chosen palette through the last pose. The walk provides real
   // transition time. Two successive night scenes share the same night.
-  const palette=(no,at)=>no===95&&!mode&&(entry?.from===28||entry?.from===95&&tone(current())===3)?light(clock,3):no===102&&!mode?{day:0,sunset:1-.73*ease((at-12)/5),night:.73*ease((at-12)/5)}:no===100&&!mode?{day:0,sunset:1-ease(at/14),night:ease(at/14)}:no===74&&!mode ? {day:0,sunset:1-ease((at-16)/9),night:ease((at-16)/9)}:
+  const palette=(no,at)=>no===102&&!mode&&entry?.from===34?light(clock,3):no===105&&!mode&&(entry?.from===28||entry?.from===105&&tone(current())===3)?light(clock,3):no===112&&!mode?{day:0,sunset:1-.73*ease((at-12)/5),night:.73*ease((at-12)/5)}:no===110&&!mode?{day:0,sunset:1-ease(at/14),night:ease(at/14)}:no===74&&!mode ? {day:0,sunset:1-ease((at-16)/9),night:ease((at-16)/9)}:
     light(clock,mode||tone(no));
   const next=palette(current(),trip?0:elapsed);
   if(!mode&&entry){
     const at=trip?trip.age:entry.length+elapsed;
     const breakfast=entry.from===33&&current()===34;
-    const delay=breakfast?.7*entry.length:entry.from===95?.82*entry.length:entry.from===74?.65*entry.length:0;
-    const blend=breakfast?entry.length+3.68:entry.from===95?entry.length+5.4:entry.from===74?entry.length+4.18:entry.from===102?entry.length+5.6:entry.from===90?entry.length+3.4:Math.max(4.8,entry.length);
+    const delay=breakfast?.7*entry.length:entry.from===105?.82*entry.length:entry.from===74?.65*entry.length:0;
+    const blend=breakfast?entry.length+3.68:entry.from===25?entry.length+5.42:entry.from===105?entry.length+5.4:entry.from===74?entry.length+4.18:entry.from===112?entry.length+5.6:entry.from===100?entry.length+3.4:Math.max(4.8,entry.length);
     if(at<blend){
       const old=palette(entry.from,allScenes[entry.from]?.seconds||0),f=ease((at-delay)/(blend-delay));
       for(const name of ['day','sunset','night'])next[name]=old[name]*(1-f)+next[name]*f
@@ -208,13 +234,18 @@ function render(g,fg,no,age,seconds,palette,edition=0,actorScale=.3){
   const rain=o.squall=Math.max(world?.rain||0,o.trip?0:no===56?ease((age-3)/1.8)*(1-ease((age-17.2)/2.86)):allScenes[no].rain?ease((age-2)/2.45)*(1-ease((age-11)/3.2)):0);
   if(world){
     if(no===7&&!o.trip)o.captain=true;
-    if(no===21&&!o.trip&&world.event==='whale')o.finishCheer=age;
-    if(no===39&&!o.trip&&world.event==='whale')o.finishCheer=age-3.23;
-    if(no===99&&!o.trip&&world.event==='meteor')o.petalsFirst=ease((age-9.62)/1.62);
-    if(no===101&&!o.trip&&world.event==='meteor')o.petalsFirst=1-ease((age-5.73)/2.17);
-    if(no===92&&!o.trip&&world.event==='secret')o.waitForWings=ease((age-13.36)/3.31);
+    if(no===99&&!o.trip&&world.wonder==='fireworks')o.teaTime=age;
+    // Let Kani start the festival only when its window opens with this story.
+    // Joining an ongoing display should never extinguish it.
+    if(no===90&&!o.trip&&world.wonder==='hearts'&&world.progress*24-age<=1.2)o.firstHeart=ease((age-18.7)/1.5);
+    if(world.afterRescue)o.finishCheer=.5+22*world.phase;
+    else if(no===39&&!o.trip&&world.event==='whale')o.finishCheer=age-3.23;
+    if(no===1&&!o.trip&&world.event==='meteor')o.petalsFirst=1-ease((age-6.64)/1.82)+ease((age-12.89)/1.77);
+    if(no===109&&!o.trip&&world.event==='meteor')o.petalsFirst=ease((age-9.62)/1.62);
+    if(no===111&&!o.trip&&world.event==='meteor')o.petalsFirst=1-ease((age-5.73)/2.17);
+    if(no===102&&!o.trip&&world.event==='secret')o.waitForWings=ease((age-13.36)/3.31);
     if(no===23&&!o.trip)o.hatGust=age-9.75;
-    if(no===107&&!o.trip&&(world.rituals&4)&&(Math.floor((world.sec-age+.1)/19)+Math.max(0,world.nestDays||0)+1)%10===2)o.starTime=age-1.42;
+    if(no===117&&!o.trip&&(world.rituals&4)&&(Math.floor((world.sec-age+.1)/19)+Math.max(0,world.nestDays||0)+1)%10===2)o.starTime=age-1.42;
     o.wind=.07+.65*world.breeze+.076*Math.sin(seconds*1.63);
     const moonlight=world.afterglow?(o.trip?1-ease(o.trip.age/o.trip.seconds):1):world.night;
     if(moonlight&&!o.fixedLight){o.day*=1-moonlight;o.sunset*=1-moonlight;o.night+=(1-o.night)*moonlight}
@@ -226,22 +257,22 @@ function render(g,fg,no,age,seconds,palette,edition=0,actorScale=.3){
       const at=world.crown-(o.trip?o.trip.age:age);
       // A crown that was already on his head stays there across the cut.
       // Keep the crown on the same peg or head until he reaches for it.
-      const wears=(id,sec)=>sec>=0&&(id===36||id===38||id>=reel.length&&id<105)&&sec%172<98;
+      const wears=(id,sec)=>sec>=0&&(id===36||id===38||id>=reel.length&&id<115)&&sec%172<98;
       const fromBucket=(o.source===17&&!world.home||o.source===20||o.source===26)&&at>=0&&Math.floor(at/29)%4===2;
       if(no===26&&!o.trip)o.bellCrown=Math.floor((at+23)/29)%4===2;
       if(no===20&&!o.trip)o.crownOnSand=Math.floor((at+22)/29)%4===2;
-      const hung=world.home&&(o.source===91||o.source===95);
+      const hung=world.home&&(o.source===101||o.source===105);
       const litCrown=world.home&&Math.floor((world.shoreDays||0)/4)%5===0;
       const withCastle=world.home&&Math.floor(at/29)%4===2;
       if(no===35&&!o.trip&&world.home&&Math.floor((at+24)/29)%4===2){o.castleCrown=true;o.starOffPeg=age>=20.04}
-      const before=o.source===35&&withCastle||o.source===15||fromBucket||o.source===101&&litCrown||wears(o.source,at-(allScenes[o.source]?.seconds||0))&&!hung;
+      const before=o.source===35&&withCastle||o.source===15||fromBucket||o.source===111&&litCrown||wears(o.source,at-(allScenes[o.source]?.seconds||0))&&!hung;
       let size=wears(no,at)?1:0;
-      if(no===101&&!o.trip&&!size&&litCrown){o.glowingCrown=true;o.starOffPeg=age>=14.86}
+      if(no===111&&!o.trip&&!size&&litCrown){o.glowingCrown=true;o.starOffPeg=age>=14.86}
       if(no===17&&!world.home&&!o.trip&&Math.floor((at+24)/29)%4===2)size=ease((age-22.47)/.41);
       if(o.trip){
         const left=o.trip.seconds-o.trip.age,after=wears(no,at+o.trip.seconds);
         const byDoor=!world.home||Math.abs(o.trip.a.crab.x-1307)<285;
-        const wearIt=byDoor&&!hung&&![83,26,34,52,53,18,30,50].includes(o.trip.story)&&(at<10||Math.floor(at/29)%4===2);
+        const wearIt=byDoor&&!hung&&![83,26,34,52,53,18,30,50,96].includes(o.trip.story)&&(at<10||Math.floor(at/29)%4===2);
         const road=+(before||wearIt||after&&byDoor&&!hung);
         const time=Math.min(1.12,o.trip.seconds*.46);
         o.crownRise=road&&!before;
@@ -251,11 +282,15 @@ function render(g,fg,no,age,seconds,palette,edition=0,actorScale=.3){
           o.crownRise=road?o.trip.age<time:true
         }
       }
-      if(size>.001){o.crowned=true;o.crownSize=size;if((no===91||no===95)&&!o.trip&&world.home){o.hangCrown=no===91?13.46:10.35;if(age>=o.hangCrown+1.28)o.crowned=false}}
+      if(size>.001){o.crowned=true;o.crownSize=size;if((no===101||no===105)&&!o.trip&&world.home){o.hangCrown=no===101?13.46:10.35;if(age>=o.hangCrown+1.28)o.crowned=false}}
     }
   }
   if(rain>0)o.wind+=rain*.34;
   const wide=o.panorama,base=wide?3:0;
+  o.season??=world?.season??IslandYear.season(settings.season);
+  if(world?.wonder==='eclipse')IslandYear.eclipseLight(o);
+  const plates=globalThis.IslandSeasons?.plates(stages,o)??stages;
+  const previousPlates=o.previousSeason&&IslandSeasons.plates(stages,{...o,season:o.previousSeason},true);
   // The wide painting is laid out in 2172 × 724 artwork pixels. Registration
   // is independent of the actor space. Only the sky/reef margins are cropped.
   const W=wide?2172:1920,H=wide?724:1080;
@@ -263,18 +298,31 @@ function render(g,fg,no,age,seconds,palette,edition=0,actorScale=.3){
   const left=wide?(w-W*scale)*.5:0,top=wide?(h-H*scale)*.5:0;
   const background=()=>g.setTransform(scale,0,0,wide?scale:h/H,left,top);
   background();g.globalAlpha=1;
-  if(o.day>.00001)g.drawImage(stages[base],0,0,W,H);
+  // Composite two opaque paintings without disturbing the current lighting.
+  // The cast and the water keep moving through the change of season.
+  const layerAt=(index,alpha,clean=false)=>{
+    const source=img=>clean?IslandSeasons.dusk(img):img;
+    if(previousPlates){
+      const blend=o.seasonMix;
+      g.globalAlpha=alpha*(1-blend)/(1-alpha*blend);
+      g.drawImage(source(previousPlates[index]),0,0,W,H);
+      alpha*=blend
+    }
+    g.globalAlpha=alpha;
+    g.drawImage(source(plates[index]),0,0,W,H)
+  };
+  if(o.day>.00001)layerAt(base,1);
+  const moving=wide?0:ease((1-o.sunset)/.065);
   if(o.sunset>.00001){
-    g.globalAlpha=o.sunset/(o.day+o.sunset);g.drawImage(stages[base+1],0,0,W,H)
+    const dusk=o.sunset/(o.day+o.sunset);
+    if(moving>0)layerAt(base+1,dusk*moving/(1-dusk*(1-moving)),true);
+    if(moving<1)layerAt(base+1,dusk*(1-moving))
   }
-  if(!wide&&o.sunset>0&&o.night>0){
+  if(moving>0&&o.sunset>.00001){
     // Put the setting disc behind the ridge as the night layer arrives.
     const sink=ease(o.night/.37);
     g.save();
-    const patch=g.createRadialGradient(1153,451,25,1153,451,52);
-    patch.addColorStop(0,'#ffb942');patch.addColorStop(.4,'#ffb946b5');patch.addColorStop(1,'#ffbb5200');
-    g.fillStyle=patch;g.globalAlpha=ease(o.night/.073);g.fillRect(1099,397,108,108);
-    g.globalAlpha=1;
+    g.globalAlpha=moving*ease(o.sunset/.49);
     g.clip(new Path2D('M1110 399H1201V495L1186 494L1171 498L1157 501L1137 504L1110 509Z'));
     const y=451+82*sink;
     const halo=g.createRadialGradient(1153,y,18,1153,y,54);
@@ -283,7 +331,7 @@ function render(g,fg,no,age,seconds,palette,edition=0,actorScale=.3){
     g.beginPath();g.arc(1153,y,24.3,0,Math.PI*2);g.fillStyle='#fffecc';g.fill();
     g.restore()
   }
-  if(o.night>.00001){g.globalAlpha=o.night;g.drawImage(stages[base+2],0,0,W,H)}
+  if(o.night>.00001)layerAt(base+2,o.night);
   g.globalAlpha=1;
   if(rain>0){g.fillStyle='rgba(29,43,82,'+(.34*rain)+')';g.fillRect(0,0,W,H)}
   if(!o.trip&&allScenes[no].rain&&age>12)(wide?globalThis.drawPanoRainbow:drawRainbow)?.(g,seconds,o,ease((age-12.5)/2.4)*(1-ease((age-18)/3)));
@@ -292,17 +340,20 @@ function render(g,fg,no,age,seconds,palette,edition=0,actorScale=.3){
       ease((age-16)/2.3)*(1-.28*ease((age-20)/3));
     (wide?globalThis.drawPanoRainbow:drawRainbow)?.(g,seconds,o,rainbow)
   }
-  if(no===105&&!o.trip)o.starTime=age;
+  if(no===115&&!o.trip)o.starTime=age;
   if(no===12&&!o.trip)o.starTime=age-10.61;
   if(no===53&&!o.trip&&age>12)o.starTime=0;
   if(o.trip?.story===54)o.starTime=13.72+o.trip.age-.22;
   (wide?globalThis.drawPanoSea:drawSea)?.(g,seconds,o);
+  globalThis.IslandSeasons?.garden(g,seconds,o);
+  if(world?.wonder)IslandYear.sky(g,seconds,o);
   if(world){
-    const sky=no===96&&!o.trip&&world.event==='meteor'?{...o,world:{...world,phase:Math.min(1,world.phase*1.35)}}:o;
+    const sky=no===106&&!o.trip&&world.event==='meteor'?{...o,world:{...world,phase:Math.min(1,world.phase*1.35)}}:o;
     g.save();globalThis.islandClimate(g,seconds,sky,false);g.restore()
   }
   const a=wide?scale*.565625:scale,b=wide?a:h/1080,tx=wide?w/2-960*a:0,ty=wide?top+65*scale:0;
-  const grade=o.sunset+o.night+rain>.001;
+  const eclipse=world?.wonder==='eclipse'?ease((world.progress-.18)/.28)*ease((.82-world.progress)/.28):0;
+  const grade=o.sunset+o.night+rain+eclipse>.001;
   if(grade){fg.setTransform(1,0,0,1,0,0);fg.clearRect(0,0,w,h)}
   const ac=grade?fg:g;ac.setTransform(a,0,0,b,tx,ty);
   const reveal=globalThis.SumiReef.extent(no,age,o);
@@ -315,10 +366,18 @@ function render(g,fg,no,age,seconds,palette,edition=0,actorScale=.3){
   }
   o.keepCrown=o.trip?.story===52?o.trip.age<(o.trip.jumpOff?1.02:0)*.17+.83*o.trip.seconds:!o.trip&&(o.starOffPeg||o.crownOnSand||o.bellCrown||[15,51].includes(no)||no===17&&!world?.home);
   if(world)globalThis.KaniHome(ac,seconds,o,no,age);
+  if(world&&reveal<1)IslandYear.shore(ac,seconds,o,no,age,1-reveal);
   if(reveal>0)globalThis.SumiReef.draw(ac,seconds,o,no,age,reveal);
+  if(eclipse>.001){
+    ac.save();ac.globalCompositeOperation='source-atop';
+    ac.fillStyle='rgba(12,21,65,'+.63*eclipse+')';ac.fillRect(-1200,-130,4400,1360);ac.restore()
+  }
   playAct(ac,no,age,seconds,o,edition);
   if(grade){
     fg.save();fg.globalCompositeOperation='source-atop';
+    // The five little lamps throw light back onto their bearers.
+    if(no===24&&!o.trip)fg.globalAlpha=1-.67*ease(age/2.5)*ease((22.3-age)/1.7);
+    if(no===96&&!o.trip)fg.globalAlpha=1-(.56*ease((age-.64)/4.99)+.22*ease((age-6.64)/5.18))*ease((32.41-age)/7.15);
     if(o.sunset){fg.fillStyle='rgba(255,98,33,'+o.sunset*.114+')';fg.fillRect(-1200,-100,4320,1280)}
     if(o.night+rain>0){
       const gr=fg.createLinearGradient(0,180,0,900);
@@ -334,6 +393,7 @@ function render(g,fg,no,age,seconds,palette,edition=0,actorScale=.3){
     const submerged=o.trip?o.diveMask: no===70?ease((age-6.23)/3.55):no===71?(o.source===70?1:ease((age-1.38)/2.95))*(1-ease((age-20.24)/2.34)):0;
     if(!(submerged>.4)){g.save();globalThis.islandClimate(g,seconds,o,true);g.restore()}
   }
+  globalThis.IslandSeasons?.air(g,seconds,o,no,age);
   if(rain>0)(wide?globalThis.drawPanoShower:drawShower)?.(g,seconds,o,rain);
   (wide?globalThis.drawPanoBreeze:drawBreeze)?.(g,seconds,o)
 }
@@ -343,7 +403,7 @@ function resize(){
   const ratio=innerWidth/Math.max(1,innerHeight),wide=ratio>2.05;
   canvas.classList.toggle('pano',wide);
   const target=wide?Math.min(ratio,3.69):16/9;
-  const limit=wide?(saver?3840:5120):2560;
+  const limit=settings.eco?(wide?2304:1280):wide?(saver?3840:5120):2560;
   const width=studio&&!wide?1920:Math.min(limit,Math.max(400,Math.ceil(Math.min(canvas.clientWidth,canvas.clientHeight*target)*density/16)*16));
   for(const el of [canvas,active,snapshot])setSize(el,width,Math.round(width/target));
   // Determine the lowest reachable part of the beach after letterboxing
@@ -391,26 +451,40 @@ function photograph(){
   },'image/png')
 }
 function paint(now){
-  render(ctx,layer,current(),elapsed,clock,{...liveLight(now),trip,source:autoStart?entry?.from:null,carry:autoStart&&!trip&&entry?.length===0?entry.from+1:0,world:worldNow(),fixedLight:mode!==0,touch:Object.fromEntries(Object.entries(touches).map(([k,v])=>[k,clock-v]))},version,actorPercent/100);
+  const world=worldNow();
+  // Paused controls and still exports give an immediate preview. A live
+  // calendar change (or a new choice during playback) gets a short dissolve.
+  if(typeof paused!=='undefined'){
+    if(paused)paint.from=null;
+    if(paint.season!==world.season){
+      paint.from=paused?null:paint.season;
+      paint.season=world.season;paint.since=clock
+    }
+  }
+  const outgoing=entry?.seasonFrom??paint.from;
+  const mix=ease((entry?.seasonFrom?elapsed:clock-paint.since)/2.58);
+  const transition=outgoing&&mix<1?{previousSeason:outgoing,seasonMix:mix}:{};
+  render(ctx,layer,current(),elapsed,clock,{...liveLight(now),...transition,trip,source:autoStart?entry?.from:null,carry:autoStart&&!trip&&entry?.length===0?entry.from+1:0,world,fixedLight:mode!==0,touch:Object.fromEntries(Object.entries(touches).map(([k,v])=>[k,clock-v]))},version,actorPercent/100);
   if(visits.length){
     visits=visits.filter(v=>clock-v.stamp<=5.74&&v.wide===(canvas.width/canvas.height>2.04));
-    for(const v of visits)touchIsland(ctx,v.kind,v.x,v.y,clock-v.stamp,clock,v.wide,v.id,actorPercent/100);
+    for(const v of visits)touchIsland(ctx,v.kind,v.x,v.y,clock-v.stamp,clock,v.wide,v.id,actorPercent/100,IslandYear.season(settings.season));
   }
   const k=1-ease((now-selected)/(autoStart?270:425));
   if(k>0){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=k;ctx.drawImage(snapshot,0,0);ctx.globalAlpha=1}
 }
 function select(i,auto=false,now=performance.now()){
   if(!auto)entry={from:current(),length:0};
-  trip=null;capture(now,auto);sfx.stop();
+  greeting=false;trip=null;capture(now,auto);sfx.stop();
   if(i>=N||i<0)version++;
   if((i+N)%N===1&&logbook.boot===null&&version%3===1)version++;
   scene=(i+N)%N;pauseId=null;elapsed=0;identify();
   if(!auto){recent=[scene];resetDeck();sky=null;planSky();gallery(false);if(paused)pause();forced=true}
 }
-let restLeaf=0,ritualLeaf=0;
+let restLeaf=0,ritualLeaf=0,togetherLeaf=0;
 function watchReef(ritual=false){
-  trip=null;entry=null;capture(performance.now(),false);sfx.stop();
-  if(ritual){pauseId=moments[15+ritualLeaf].id;ritualLeaf=(ritualLeaf+1)%5}
+  greeting=false;trip=null;entry=null;capture(performance.now(),false);sfx.stop();
+  if(ritual==='together'){pauseId=moments[20+togetherLeaf].id;togetherLeaf=(togetherLeaf+1)%5}
+  else if(ritual){pauseId=moments[15+ritualLeaf].id;ritualLeaf=(ritualLeaf+1)%5}
   else {pauseId=moments[10+restLeaf].id;restLeaf=(restLeaf+1)%5}
   elapsed=0;sky=null;planSky();identify();gallery(false);if(paused)pause();forced=true
 }
@@ -419,7 +493,7 @@ function tick(now){
   requestAnimationFrame(tick);
   if(document.hidden)return;
   const dt=lastTick?Math.min(.15,(now-lastTick)*.001):0;
-  if(lastTick&&!forced&&dt<(saver||canvas.width>3100?1/30:1/60)-.001)return;
+  if(lastTick&&!forced&&dt<(settings.eco?1/20:saver||canvas.width>3100?1/30:1/60)-.001)return;
   lastTick=now;
   if(!paused&&$('gallery').hidden&&!$('journal').open){
     clock+=dt;logbook.seconds+=dt;
@@ -449,6 +523,7 @@ function reveal(){
   },2400)
 }
 function sizePanel(open){
+  if(!open&&$('sizePanel').contains(document.activeElement))document.activeElement.blur();
   if(open)$('note').classList.remove('lit');
   if(open&&!$('gallery').hidden)gallery(false);
   $('sizePanel').hidden=!open;$('sizeButton').setAttribute('aria-expanded',String(open));reveal()
@@ -456,6 +531,7 @@ function sizePanel(open){
 function adjustSize(value){
   if(trip){entry.length=trip.age;trip=null;planSky();identify()}
   actorPercent=Math.max(20,Math.min(100,Math.round(value/5)*5));
+  settings.size=actorPercent;saveSettings();
   const label=actorPercent+'%';
   $('sizeValue').textContent=label;$('actorRange').value=actorPercent;
   $('actorRange').setAttribute('aria-valuetext',label);
@@ -472,11 +548,15 @@ function filterGallery(onlyNew){
 function gallery(show){
   if(show&&!$('sizePanel').hidden)sizePanel(false);
   if(show&&$('tiles').childElementCount===0){
-    setSize(thumbLayer,384,216);
+    const detail=document.createElement('canvas');
+    setSize(detail,528,297);
     reel.forEach(({name,id,still})=>{
+      const close=id>=90;
+      setSize(thumbLayer,close?528:384,close?297:216);
       const b=document.createElement('button'),v=document.createElement('canvas'),l=document.createElement('span');
       setSize(v,384,216);const when=[1,1,2,2,3,1,2,1,1,1,2,1,3,3,2][id];
-      render(v.getContext('2d',{alpha:false}),thumbLayer.getContext('2d'),id,still,still+id*13,light(0,reel[id].tone||when||1),0,id<15?.83:id>=45?.36:.44);
+      render((close?detail:v).getContext('2d',{alpha:false}),thumbLayer.getContext('2d'),id,still,still+id*13,light(0,reel[id].tone||when||1),0,id<15?.83:id>=45?.36:.44);
+      if(close)v.getContext('2d',{alpha:false}).drawImage(detail,-72,-66);
       l.innerHTML='<em>'+String(id+1).padStart(2,'0')+'</em>'+name;
       b.append(v,l);b.title=name;b.onclick=()=>select(id);$('tiles').append(b)
     });
@@ -497,7 +577,7 @@ function sound(){
   }icons()
 }
 function pause(){paused=!paused;sound();reveal()}
-function lights(){const now=performance.now();previous=liveLight(now);lastChange=now;mode=(mode+1)%4;message(modes[mode]);icons();forced=true}
+function lights(){const now=performance.now();previous=liveLight(now);lastChange=now;mode=(mode+1)%4;settings.light=mode;saveSettings();message(modes[mode]);icons();forced=true}
 async function full(){
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
   catch{message('Press F11 for full screen')}
@@ -525,7 +605,7 @@ function turnPage(){
   $('letterHelp').textContent=available===7?'All seven postcards have arrived. Pick a favorite to save at full size.':
     'A new postcard arrives each day for a week, even while you’re away.';
   readThrough=Math.max(readThrough,postal+1);
-  try{if(!changedElsewhere)storage?.setItem('raeveoen.opened.09',JSON.stringify([logbook.birth,readThrough,logbook.revision]))}catch{}
+  try{if(!changedElsewhere)storage?.setItem('raeveoen.opened.10',JSON.stringify([logbook.birth,readThrough,logbook.revision]))}catch{}
   refreshMail()
 }
 function openLeaf(i){
@@ -546,7 +626,7 @@ function saveAs(blob,name){
 function restored(){
   readThrough=0;
   try{
-    const seen=JSON.parse(storage?.getItem('raeveoen.opened.09')??storage?.getItem('raeveoen.opened.08')??storage?.getItem('raeveoen.opened.07')??storage?.getItem('raeveoen.opened.06'));
+    const seen=JSON.parse(storage?.getItem('raeveoen.opened.10')??storage?.getItem('raeveoen.opened.09')??storage?.getItem('raeveoen.opened.08')??storage?.getItem('raeveoen.opened.07')??storage?.getItem('raeveoen.opened.06'));
     if(seen?.[0]===logbook.birth&&(seen[2]??0)===logbook.revision&&Number.isInteger(seen[1]))readThrough=seen[1]
   }catch{}
   refreshMail()
@@ -568,6 +648,7 @@ function wireBook(){
       else if(tab===2&&available){postal+=d;turnPage();e.preventDefault()}
     }
   });
+  $('together').onclick=()=>{$('journal').close();watchReef('together')};
   const welcome=$('copyText').textContent;
   function cancel(txt=welcome){
     incoming=null;$('islandFile').value='';$('importChoice').hidden=true;$('copyText').textContent=txt
@@ -589,7 +670,7 @@ function wireBook(){
     // The transfer always requires an explicit confirmation, even for an empty island.
     const book=incoming;cancel();
     changedElsewhere=false;local=IslandLife.adopt(storage,book);
-    Object.assign(logbook,book);guest=null;touches={};sky=null;version=0;clock=0;
+    Object.assign(logbook,book);arrival=IslandLife.welcome(logbook);guest=null;touches={};sky=null;version=0;clock=0;
     remember();restored();$('journal').close();
     if(wild)changeReel();select(book.next??firstNew);message(local?'Welcome back to your island':'Your island is open in this window')
   };
@@ -613,6 +694,9 @@ function openBook(leaf){
   $('palmAge').textContent=w.growth>.98?'Grew in three days':'Grows while you’re away';
   $('tidetext').textContent=w.tide>.9?'High tide':w.tide<.1?'Low tide':IslandLife.sample(logbook,logbook.seconds+1).tide>w.tide?'Tide coming in':'Tide going out';
   $('tidelevel').style.width=(5+95*w.tide)+'%';
+  const gifts=['Kohaku is working up the courage to wave.','Kani has a wave just for you.','Sumi left a shell for you on the shore.','They’ve saved you a cushion by the water.','A hundred days together. Look for the golden garland!'];
+  $('welcomeText').textContent=arrival.awayDays>=3?'They missed you! '+gifts[w.guestLevel]:gifts[w.guestLevel];
+  $('teaCount').textContent=logbook.picnic.toString(2).split('1').length-1+' / 10';
   $('whereSaved').textContent=changedElsewhere?changedMessage:local?'Memories are saved on this device. Watch a story to the end to leave a little trace on the island.':'Your browser blocks local storage here. Save a copy before closing this window to keep your memories.';
   openLeaf(typeof leaf==='number'?leaf:available>readThrough?2:logbook.friends&&tab===0?3:tab);$('journal').showModal();sound();reveal()
 }
@@ -635,6 +719,18 @@ function wire(){
   $('showAll').textContent='All · '+N;
   $('showNew').onclick=()=>filterGallery(true);
   $('showAll').onclick=()=>filterGallery(false);
+  $('actorRange').value=actorPercent;$('sizeValue').textContent=actorPercent+'%';
+  $('actorRange').setAttribute('aria-valuetext',actorPercent+'%');
+  for(const key of ['season','pace','eco']){
+    const el=$(key);
+    if(key==='eco')el.checked=settings.eco;else el.value=settings[key];
+    el.onchange=()=>{
+      settings[key]=key==='eco'?el.checked:el.value;
+      if(key==='season')$('tiles').replaceChildren();
+      if(key==='eco')resize();
+      saveSettings();forced=true;reveal()
+    }
+  }
   $('sizeButton').onclick=()=>sizePanel($('sizePanel').hidden);
   $('actorRange').oninput=e=>adjustSize(e.target.valueAsNumber);
   $('smaller').onclick=()=>adjustSize(actorPercent-5);
@@ -666,17 +762,20 @@ function wire(){
     if(k==='tab'){reveal();return}
     if(k===' '&&document.activeElement?.matches('button:focus-visible'))return;
     if(e.target===$('actorRange')&&k.startsWith('arrow'))return;
+    if(e.target.matches('select,input[type="checkbox"]')&&k!=='escape')return;
     if(k==='-'||k==='_')adjustSize(actorPercent-5);
     else if(k==='+'||k==='=')adjustSize(actorPercent+5);
     else if(k==='0')adjustSize(startSize);
     else if(k==='arrowleft')select(scene-1);
     else if(k==='arrowright')select(scene+1);
     else if(k===' ')pause();
-    else if(k==='n'){if(wild)changeReel();select(firstNew);message('While Kohaku Sleeps · 76–90')}
+    else if(k==='n'){if(wild)changeReel();select(firstNew);message('The Fourth Cup · 91–100')}
     else if(k==='l')changeReel();
     else if(k==='h')openBook();
     else if(k==='j')watchReef();
     else if(k==='t')watchReef(true);
+    else if(k==='y')watchReef('together');
+    else if(k==='s')sizePanel($('sizePanel').hidden);
     else if(k==='v'||k==='r'||k==='k'){volume=k==='k'?2:k==='r'?1:0;openBook(3)}
     else if(k==='m')$('mute').click();
     else if(k==='d')lights();

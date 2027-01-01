@@ -1,0 +1,154 @@
+KOHAKU’S ISLAND 1.0   ·   THE FOURTH CUP
+Kohaku, Kani and Sumi
+
+Extract the entire ZIP file. Open Kohakus-Island.html in Edge or Chrome.
+A new island starts with story 91, “Someone’s Watching”.
+There are three friends on the beach. Who’s the fourth cup for?
+
+Move the mouse to see the controls. They’ll fade away on their own.
+Press M to hear the waves and the little sounds along the shore.
+
+
+A place at the picnic
+
+Press N for all ten new stories, from the first curious glance to
+the moment the last cup finds a place. They run for 5 minutes and
+10 seconds, plus the walks between stories. After story 100, the
+island goes back to story 1. Press H to check your picnic memories.
+
+Press Y for one of five quiet moments with the friends. Try it again
+to see the next one. Watch how the welcome changes when your island
+is 3, 7, 30 and 100 days old. They’ll also notice when you’ve been
+away for three days.
+
+Press S to set the season, character size, pace of Island Life
+and energy saver. Try winter and look for the three scarves.
+Press D to choose a different time of day.
+
+
+How long does a fox sleep?
+
+Press G and choose story 76 for the start of While Kohaku Sleeps.
+Watch for the red bow in story 77. In story 80, the two smallest
+friends try to climb a mountain that might roll over in its sleep.
+
+Watch any story from 76 to 90 to the end. Kani moves into his coconut
+and saves a picture in his scrapbook. Press K or click the house while
+a story is playing. Choose “Save picture” to keep a copy. Pick an empty
+space to find the story that goes there.
+
+Come back a day later and peek through the window. After two days,
+there are curtains. After three, Kani has his own mailbox. On day five
+he lights the lantern. You can close the island while you wait.
+
+
+Little traditions
+
+Press T while you’re on the island. First comes “Doing the Wave”,
+then “Three Prints in the Sand” the next time you press T. Let each
+one play to the end. Come back two days later and see who starts
+the wave this time.
+
+The next three presses of T play “Just Five Minutes”, “Just Like You”
+and “A Light in the Window”. Watch for the little shadow in the window.
+Then the sequence starts again.
+
+
+Visiting Sumi
+
+Watch any story from 61 to 75 to the end and press R. Sumi has saved
+a picture from the trip. Choose “Save picture” to download it as a PNG.
+An empty space leads you to a story you haven’t finished yet. At low
+tide you can also click the cave on the right.
+
+Look for Sumi’s collection in the cave when you return. A day after
+your first memory from the reef, there’s room for two on the rocks
+outside. After three days, everyone has a seat. You can close the
+island in the meantime.
+
+Press J on the island for a quiet moment at the reef. Each press
+plays the next of five interludes. They last 17 seconds each.
+
+
+How did they meet?
+
+Watch story 46, “The Bubbles Answer”, then press V for Sumi’s memories
+of stories 46–60. She starts to feel at ease with the others once
+you’ve collected four different pictures in this album and a day has
+passed since the first one. After nine pictures and two days, she
+knows she belongs.
+
+At the bottom of the “Friends” page, you can call the glowing
+jellyfish or the star fox. Both come out after dark. Press D when
+you want to change the lighting again.
+
+
+Browser shortcuts
+
+    N             Start “The Fourth Cup” at story 91
+    Y             Play the next of five quiet moments with the friends
+    S             Open or close settings
+    K             Open Kani’s Scrapbook, stories 76–90
+    T             Play the next of five little traditions
+    J             Play the next of five interludes at the reef
+    R             Open The Reef, stories 61–75
+    V             Open Sumi’s friendship memories, stories 46–60
+    H             Open Island Memories
+    G             Show or hide the gallery of 100 stories
+    1–9           Go straight to one of the first nine stories
+    ←  →          Choose the previous or next story
+    Space         Pause or resume
+    L             Switch between story order and Island Life
+    D             Cycle through changing light, day, sunset and night
+    M             Turn waves and sound effects on or off
+    F             Enter or leave full screen
+    −  +          Make the characters smaller or larger (20–100%)
+    0             Reset character size to 30%
+    P             Save a photo of the island without the controls
+    Esc           Close the book, gallery or settings
+
+All 100 stories run for 41 minutes and 45 seconds, plus the walks.
+Island Life shuffles the stories and picks from 25 short interludes
+along the way. Press G and choose “New · 91–100” to see just the new
+stories in the gallery. Choose “All · 100” to bring back the rest.
+
+
+What else can you find?
+
+Try clicking the water or the cherry tree while a story is playing.
+Finish stories 2, 16 and 36 and look under “Beach” in Island Memories.
+You can also follow the tide there and call up a visiting whale, the
+northern lights, shooting stars and summer rain. The palm tree takes
+three days to grow. Every five hours of playback brings a rare visitor.
+
+In stories 40–45, the friends leave behind a purple shell, a folded
+paper boat and a glowing starfish. Click them when they wash up on
+the shore. Finish story 42 or 43 and open “Postcards” in Island
+Memories. Kani sends a new card every day until you have all seven.
+
+
+Keep your island
+
+If your browser allows local storage, your next visit starts with
+the story after the last one you finished. Use the same file and
+browser profile. Version 1.0 can read memories from 0.9, 0.8, 0.7,
+0.6 and 0.5 if they’re in the same browser storage.
+
+Before moving the file, switching browsers or changing editions,
+press H in your current copy. Open “Take your island with you”
+at the bottom of the book and choose “Save a copy”. Open the book
+in the new location, choose “Open a copy” and select the JSON file.
+Your current island stays in place until you choose “Use this island”.
+
+
+Windows screensaver
+
+Keep the files together. Double-click Kohakus-Island.scr to play
+Island Life silently on all displays. Move the mouse, click or press
+any key to stop. Right-click the .scr file and choose “Configure” to
+try different settings. The screensaver and browser keep separate
+islands and settings on this computer.
+
+The Windows program is unsigned. It installs nothing. See Windows.txt
+for system requirements. For the source code guides, see
+source\island\README.md and source\BUILD.md.

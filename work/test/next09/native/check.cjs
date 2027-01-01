@@ -31,8 +31,8 @@ process.chdir(__dirname);
  assert(read(src+'Image-prompts.md').equals(read('../../../billedprompter.md')));
  const sources=fs.readdirSync(src+'src/');
  assert.equal(sources.length,42);
- for(const name of sources)assert(read(src+'src/'+name).equals(read('../../../src/'+name)),name);
- for(const [tool,source] of [['extract.cjs','udpak.cjs'],['build.cjs','build.cjs']]){
+ for(const name of sources)assert(read(src+'src/'+name).equals(read('../../../archive-09/src/'+name)),name);
+ for(const [tool,source] of [['extract.cjs','udpak.cjs'],['build.cjs','archive-09/portable.cjs']]){
    assert(read(src+tool).equals(read('../../../'+source)),tool);
    execFileSync(process.execPath,[src+tool],{stdio:'inherit'});
  }

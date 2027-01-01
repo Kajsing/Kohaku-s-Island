@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18395a">
+  <title>Kohaku’s Island · The Fourth Cup</title>
+  <meta name="description" content="An animated island that remembers your visits. Meet Kohaku, Kani and Sumi in 100 little stories. Visit in your browser or take the Windows screensaver home.">
+  <meta property="og:title" content="Kohaku’s Island · The Fourth Cup">
+  <meta property="og:description" content="A fox spirit, a crab and an octopus are getting ready for a picnic. The fourth cup is yours.">
+  <meta property="og:image" content="https://kajsing.github.io/Kohaku-s-Island/images/morning.jpg">
+  <meta property="og:image:alt" content="Three friends wave from a picnic rug on a tiny island.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="fox.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="island.css">
+  <script defer src="island.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v4q0 1 1 1h14q1 0 1-1v-4"/></symbol>
+    <symbol id="day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+    <symbol id="dusk" viewBox="0 0 24 24"><path d="M6 16a6 6 0 0 1 12 0M12 3v3M4 7l2 2m12 0 2-2M2 16h20M6 20h12"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 16A9.5 9.5 0 1 1 10 3a9 9 0 0 0 10 13ZM18 3v6m-3-3h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0Z"/></symbol>
+  </svg>
+  <main>
+    <section class="view" aria-labelledby="title" id="top">
+      <picture>
+        <source media="(min-width:1181px) and (min-aspect-ratio:2/1)" srcset="images/morning-wide.jpg" width="2880" height="960">
+        <img class="island" width="1920" height="1080" fetchpriority="high" src="images/morning.jpg" alt="Kohaku, Kani the crab and Sumi the octopus wave from the beach. A fourth cup of tea waits on a cushion.">
+      </picture>
+      <header>
+        <a class="edition" href="#story"><img src="fox.svg" alt="" width="50" height="47"><span>1.0 <i>·</i> The Fourth Cup</span></a>
+        <nav aria-label="Island links">
+          <a class="source" href="https://github.com/Kajsing/Kohaku-s-Island">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="save" href="#download"><svg aria-hidden="true"><use href="#save"/></svg> Download</a>
+        </nav>
+      </header>
+      <div class="welcome">
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> A living screensaver <svg aria-hidden="true"><use href="#star"/></svg></p>
+        <h1 id="title">Kohaku’s Island</h1>
+        <div class="actions">
+          <a class="button primary" href="play.html">Visit in browser <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button" href="trailer.mp4" id="watch"><svg class="play" viewBox="0 0 16 18" aria-hidden="true"><path d="m2 2 12 7-12 7Z"/></svg> Watch trailer</a>
+        </div>
+      </div>
+      <div class="times" role="group" aria-label="Choose a view of the island" hidden>
+        <button data-image="morning" aria-label="Spring morning" title="Spring morning" aria-pressed="true"><svg aria-hidden="true"><use href="#day"/></svg></button>
+        <button data-image="sunset" aria-label="Summer sunset" title="Summer sunset" aria-pressed="false"><svg aria-hidden="true"><use href="#dusk"/></svg></button>
+        <button data-image="night" aria-label="Winter night" title="Winter night" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q223 42 463 23T970 26Q1242 50 1440 1V44H0Z"/></svg>
+    </section>
+    <section id="story" class="story" aria-labelledby="invite">
+      <p class="label">The Fourth Cup</p>
+      <h2 id="invite">They saved you a seat.</h2>
+      <p class="intro">Kohaku, a fox spirit, is planning a picnic. Kani the crab has put himself in charge of the cake. Sumi the octopus is fishing stars out of the sea. That fourth cup of tea? It’s yours.</p>
+      <div class="photos">
+        <a href="images/flowers.jpg" class="photo">
+          <img width="1920" height="1080" loading="lazy" src="images/flowers.jpg" alt="Pink blossoms burst from Kohaku’s painted invitation.">
+          <span><b>Spring</b> A Very Special Invitation</span>
+        </a>
+        <a href="images/parasol.jpg" class="photo">
+          <img width="1920" height="1080" loading="lazy" src="images/parasol.jpg" alt="Kani and Sumi take flight under a red parasol.">
+          <span><b>Summer</b> The Perfect Spot</span>
+        </a>
+        <a href="images/cake.jpg" class="photo">
+          <img width="1920" height="1080" loading="lazy" src="images/cake.jpg" alt="Kani perches on top of a very tall cake at sunset.">
+          <span><b>Autumn</b> The Great Cake Disaster</span>
+        </a>
+        <a href="images/stars.jpg" class="photo">
+          <img width="1920" height="1080" loading="lazy" src="images/stars.jpg" alt="The three friends light up the wintry beach with a string of stars.">
+          <span><b>Winter</b> Borrowing the Stars</span>
+        </a>
+      </div>
+      <p class="intro">Watch <strong>100 little stories</strong> in order, or switch to Island Life to mix in <strong>25 quiet interludes</strong>. Come back another day to see what’s washed ashore and who remembers you.</p>
+      <a class="textlink" href="play.html">Open the island <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+    <section class="downloads" id="download" aria-labelledby="take">
+      <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q223 42 463 23T970 26Q1242 50 1440 1V44H0Z"/></svg>
+      <p class="label">Kohaku’s Island 1.0</p>
+      <h2 id="take">Take the island home.</h2>
+      <p class="intro">Both downloads run offline and keep your memories on your device. No account needed.</p>
+      <div class="options">
+        <div>
+          <a class="button" href="https://github.com/Kajsing/Kohaku-s-Island/releases/download/v1.0.0/Kohakus-Island.html"><svg aria-hidden="true"><use href="#save"/></svg> Standalone HTML</a>
+          <p>Open the file in Chrome or Edge. Tap the island or move your pointer to see the controls. Press <kbd>H</kbd> for Island Memories.</p>
+        </div>
+        <div>
+          <a class="button" href="https://github.com/Kajsing/Kohaku-s-Island/releases/download/v1.0.0/Kohakus-Island-Windows.zip"><svg aria-hidden="true"><use href="#save"/></svg> Windows x64 ZIP</a>
+          <p>Extract the whole folder and open <strong>Kohakus-Island.scr</strong>. The silent screensaver is unsigned and needs WebView2 and .NET Framework 4.8.</p>
+        </div>
+      </div>
+      <details>
+        <summary>How do I keep my memories?</summary>
+        <p>The website, downloaded file and screensaver each keep their own island. Before moving between browsers or files, press <kbd>H</kbd>, expand <strong>Take your island with you</strong> and select <strong>Save a copy</strong>. Use <strong>Open a copy</strong> in the new browser or file. The Windows screensaver saves separately.</p>
+      </details>
+      <details>
+        <summary>What should I try first?</summary>
+        <p>In the browser, press <kbd>N</kbd> to start the picnic, <kbd>G</kbd> to browse the stories or <kbd>L</kbd> to switch to Island Life and see the quiet moments. Use <kbd>S</kbd> to choose the season, character size, pace or energy saver.</p>
+      </details>
+      <footer>
+        <a href="#top"><img src="fox.svg" width="30" height="28" alt="">Kohaku’s Island</a>
+        <a href="https://github.com/Kajsing/Kohaku-s-Island">Source on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </footer>
+    </section>
+  </main>
+  <dialog aria-label="Island preview">
+    <button class="close" aria-label="Close preview" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <video muted controls playsinline preload="none" poster="images/parasol.jpg" aria-label="Thirty-second silent trailer showing six scenes from The Fourth Cup" hidden></video>
+    <img alt="" hidden>
+    <p></p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,11 @@
+'use strict';
+const {base,cut}=require('./config.cjs');
+const fs=require('node:fs'),{execFileSync:run}=require('node:child_process');
+const pilot=base+'pilot/';
+if(cut!=='sandbox'&&fs.existsSync(pilot))throw Error('This edition has already been frozen.');
+fs.mkdirSync(pilot,{recursive:true});
+fs.cpSync('src',pilot+'src',{recursive:true});
+const builder=fs.readFileSync('build.cjs','utf8').replace("readFileSync('assets/","readFileSync('../../../assets/");
+fs.writeFileSync(pilot+'build.cjs',builder);
+run(process.execPath,[pilot+'build.cjs','Kohakus-Island.html'],{windowsHide:true,stdio:'inherit'});
+run(process.execPath,['screen10/project.cjs'],{windowsHide:true,stdio:'inherit'});

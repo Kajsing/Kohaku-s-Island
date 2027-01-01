@@ -92,6 +92,7 @@ extra(61,'Where Did the Sea Go?',25,()=>{
       line('M-108 0Q-7 -26 22 -6Q49 21 7 11',pearl,4);end()
     }
   }
+  seaLace(lerp(sail,islandX(1380),ease(20.76,23.88)),water-4,161,gate(19.86,24.83,1.5),109);
   ripples(bx,by,1-strand+afloat,1.25);
   shade(bx,lerp(dry,water,afloat),113,.23*strand*(1-afloat)*(1-.66*raise));
   const boat=()=>{save(bx,by,heel,size);globalThis.strandpost.boat(c,0,0,1,u);end()};
@@ -400,7 +401,7 @@ extra(64,'A Touch Too Big',26,()=>{
   const gx2=threshold-52;
   const gain=34*ease(12.37,13.43)+43*ease(14.02,15.28);
   const lock=12*push+5*shake-37*tug-53*haul+8*recoil-gain;
-  const landing=islandX(1232+51*close);
+  const landing=islandX(1108+149*close);
   const gx=lerp(lerp(lerp(gx0,gx1,walk),gx2,crawl)+lock,landing,free)-27*sit;
   const gy=lerp(lerp(islandY(793),ledge+12,walk),islandY(831),free);
   const turn=arch(20.24,21.41),face=t<20.82?1:-1;
@@ -437,13 +438,15 @@ extra(64,'A Touch Too Big',26,()=>{
       [10.07,'sad'],[17.71,'surprised'],[19.38,'sleep'],[20.21,'curious'],[21.39,'surprised'],
       [22.68,'wink'],[23.18,'laugh'],[24.32,'happy'])},gx,gy,hips);
   end();
-  const rim=gate(4.49,19.36,1.08);
+  const rim=gate(.42,19.36,1.08);
   if(rim>.001){
     worldSpace();save(1593,760);c.globalAlpha*=rim;
-    path('M-28 -123Q-11 -144 4 -124Q30 -91 16 -61Q29 -38 17 2Q7 7 -4 1Q-11 -8 -9 -28Q-8 -52 -20 -84Z',
+    path('M-28 -123Q-11 -144 4 -124Q30 -91 16 -61Q29 -38 17 2Q7 7 -4 1Q-11 -8 -9 -28Q-17 -47 -32 -51Q-55 -62 -45 -86L-28 -123Z',
       glaze(-124,2,'#dfb399','#8a6e84','#4a4665','#2a3353'),'#50304a',2.5);
     path('M-15 -97Q3 -103 8 -76L-5 -54ZM-3 -32L9 -46L12 -14L-5 -3Z','#434065');
-    line('M-21 -114Q-17 -98 -16 -77M-9 -52Q-4 -28 -6 -16','#ffca78',3);
+    path('M-35 -91L-22 -107L-26 -80L-36 -69Z','#f1b18d69');
+    line('M-38 -61L-23 -72L-19 -82M-38 -61L-24 -60','#493857',1.8);
+    line('M-25 -117Q-37 -99 -43 -79M-28 -51Q-9 -38 -6 -16','#ffca78',3);
     for(let i=0;i<5;i++){
       save(10,4,-.54+.34*i);
       path('M0 0Q-13 -21 -3 -48Q9 -37 0 0',glaze(-46,0,'#a5e883','#1a807c'),'#234361',1.8);

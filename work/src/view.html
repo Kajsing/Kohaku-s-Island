@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Kohaku’s Island 0.9 · While Kohaku Sleeps</title>
+<title>Kohaku’s Island 1.0 · The Fourth Cup</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23fa5e38' d='M3 3L22 14Q32 10 42 14L61 3L56 30Q64 51 32 61Q1 52 8 30Z'/%3E%3Cpath fill='%23fff7e2' d='M6 38Q21 37 32 50Q41 38 58 38Q58 54 32 61Q5 53 6 38Z'/%3E%3Cpath d='M14 30L26 34M50 30L38 34M30 50H34' stroke='%23421c3b' stroke-linecap='round' stroke-width='5'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -15,7 +15,7 @@ body{display:grid;place-items:center;isolation:isolate;cursor:none}
 #mist{position:absolute;inset:-8%;z-index:-1;filter:blur(40px) brightness(.53);background-position:50%;background-size:cover}
 body.saver #ui,body.saver #gallery{display:none!important}
 body.show,body.show *{cursor:auto}
-#ui{position:fixed;bottom:max(4vh,18px,env(safe-area-inset-bottom));left:50%;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 22px);padding:7px 10px 7px 8px;opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .4s,transform .4s,visibility 0s .4s}
+#ui{position:fixed;bottom:max(4vh,18px,env(safe-area-inset-bottom));left:50%;width:max-content;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 22px);padding:7px 10px 7px 8px;opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .4s,transform .4s,visibility 0s .4s}
 .glass{border:1px solid #fff4d940;border-radius:26px;background:linear-gradient(125deg,#152039ea,#242136ed);box-shadow:0 10px 36px #10173345,inset 0 1px 0 #fff1;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 body.show #ui,#ui:focus-within{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .23s,transform .23s}
 #ui>*{flex-shrink:0}
@@ -30,6 +30,13 @@ button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7
 .b[data-active=true],#time[data-phase="2"]{color:#ffd58b}
 #pause{background:#ffdeaa;color:#49223b}
 #pause:hover{background:#fff1cf}
+#sizeButton span{display:none}
+#sizeButton b{font-weight:inherit}
+@media(max-width:999px){#sizeButton b{display:none}#sizeButton span::first-letter{text-transform:uppercase}}
+@media(min-width:900px){
+ #sizeButton{width:auto;padding:0 12px;gap:7px;border-radius:20px}
+ #sizeButton span{display:block;white-space:nowrap;font-weight:600;font-size:13px}
+}
 #sizeButton[aria-expanded=true]{background:#ffffff19;color:#ffda9d}
 #sizeButton[aria-expanded=true]:after{display:none}
 #sizePanel{position:absolute;bottom:calc(100% + 13px);right:0;width:min(258px,94vw);padding:14px 17px 12px;border-radius:20px;box-sizing:border-box}
@@ -49,16 +56,21 @@ button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7
 .bar{margin:0 6px;width:1px;height:24px;background:#ffe8df30}
 button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;bottom:calc(100% + 17px);left:50%;transform:translate(-50%,4px);border-radius:8px;white-space:nowrap;background:#141c32ef;color:white;font-size:12px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 @media(hover:hover){button.b:hover:after{opacity:1;transform:translate(-50%,0);transition-delay:.38s}}
-#gallery{padding:21px 22px 23px;position:fixed;bottom:max(calc(4vh + 77px),94px);left:50%;transform:translateX(-50%);width:min(1160px,94vw);max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+#gallery{display:flex;flex-direction:column;padding:21px 22px 23px;position:fixed;bottom:max(calc(4vh + 77px),94px);left:50%;transform:translateX(-50%);width:min(1160px,94vw);max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
 #gallery[hidden]{display:none}
-#gallery header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+#gallery header{flex:none;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
 #gallery h1{font-size:23px;margin:0;font-weight:640;letter-spacing:-.6px}
-#gallery .sub{font-size:13px;font-weight:450;color:#e5dfefba;margin-left:10px}
+#gallery .sub{display:block;font-size:13px;font-weight:450;color:#fff4e8d1;letter-spacing:0;margin:3px 0 0}
+#gallery .welcome{display:none}
+@media(max-width:690px) and (min-height:500px){
+ #gallery .welcome{display:block;margin:0 0 10px 3px;color:#fff4e8d1;font-size:12px}
+ #gallery #tiles{max-height:calc(100dvh - 270px)}
+}
 #groups{margin-left:auto;display:flex;align-items:center;padding:3px;gap:2px;background:#0b152a6e;border-radius:22px}
 #groups button{padding:7px 15px;border-radius:20px;white-space:nowrap;color:#e2e5f2;font-size:13px;font-weight:600}
 #groups button[aria-pressed=true]{color:#52253b;background:#ffdea6}
 #tiles button[hidden]{display:none}
-#tiles{display:grid;position:relative;max-height:calc(100vh - 232px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;padding:3px 8px 4px 3px;overscroll-behavior:contain;grid-template-columns:repeat(5,1fr);gap:14px 12px}
+#tiles{min-height:0;display:grid;position:relative;max-height:calc(100vh - 232px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;padding:3px 8px 4px 3px;overscroll-behavior:contain;grid-template-columns:repeat(5,1fr);gap:14px 12px}
 #tiles button{display:flex;align-items:flex-start;flex-direction:column;gap:6px;border-radius:12px;text-align:left;color:#fff;font-size:13px;font-weight:540}
 #tiles canvas{display:block;width:100%;border-radius:10px;box-shadow:0 0 0 1px #fff3;transition:box-shadow .16s}
 #tiles button:hover canvas,#tiles button[aria-current=true] canvas{box-shadow:0 0 0 2px #ffd596}
@@ -203,10 +215,24 @@ button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;botto
  #volumes{grid-column:1/-1;grid-row:4;justify-self:center;margin:5px 0}
  #journal #friendPage h3{margin:0}
 }
+#sizePanel{width:min(293px,calc(100vw - 28px));max-height:calc(100dvh - 106px);overflow-y:auto;scrollbar-width:thin}
+#sizePanel[hidden]{display:none}
+#sizePanel .preferences{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px 10px;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff24;font-size:13px;font-weight:600}
+#sizePanel .preferences select{color:#fff3dc;background:#34405c;border:1px solid #ffffff26;border-radius:10px;font:inherit;padding:5px 8px;cursor:pointer;min-width:0}
+#sizePanel .preferences input{justify-self:end;width:18px;height:18px}
+#pauseHint,#ecoText{grid-column:1/-1;color:#cad5eb;font:12px/1.35 'Segoe UI',sans-serif}
+#picnic{border-top:1px solid #ffffff22;margin-top:15px;padding-top:13px}
+#picnic p{margin:4px 0;color:#e3e5f4;font-size:13px}
+#picnic>div:last-child{display:flex;gap:0 18px;flex-wrap:wrap}
+#picnic button{color:#ffdc9f;font-size:13px;font-weight:600;padding:6px 0}
+#picnic button:hover{color:white;text-decoration:underline}
+@media(max-height:810px) and (orientation:landscape){body:not(.lift) #sizePanel{bottom:calc(100% + 10px)}}
+@media(max-width:370px){#sizePanel{right:50%;transform:translateX(50%)}#gallery h1{font-size:15px}}
+@media(max-height:350px) and (orientation:landscape){body.lift #sizePanel{max-height:calc(100dvh - 74px)}}
 </style></head>
 <body>
 <div id="mist"></div>
-<canvas id="stage" width="1920" height="1080" role="img" aria-label="Kohaku the fox spirit, Kani the crab and Sumi the octopus share a tiny island with a cherry tree in bloom."></canvas>
+<canvas id="stage" width="1920" height="1080" role="img" aria-label="Kohaku the fox spirit, Kani the crab and Sumi the octopus share a tiny island with a cherry tree that changes with the seasons."></canvas>
 <dialog id="journal" class="glass" aria-labelledby="bookTitle">
 <header><div><small id="ageLine"><span>KOHAKU’S ISLAND · </span><bdi id="islandStats"></bdi></small><h2 id="bookTitle">Island Memories</h2></div>
 <button id="closeBook" class="b" aria-label="Close the book"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button></header>
@@ -257,6 +283,10 @@ button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;botto
 <button id="savePrint">Save picture</button><button id="previousPrint" aria-label="Previous memory">‹　Previous</button><button id="nextPrint" aria-label="Next memory">Next　›</button></div>
 <div class="moonwalk"><button id="rituals" title="T · Five little traditions">Little traditions</button><button id="stillReef" title="J · Five quiet moments">At the reef</button><span>After dark</span><button data-guest="lanterns">Glowing jellyfish</button><button data-guest="cometFox">The star fox</button></div>
 </section>
+<aside id="picnic">
+<div><small>THE FOURTH CUP　·　<span id="teaCount"></span></small><p id="welcomeText"></p></div>
+<div><button data-scene="91">91 · The invitation</button><button id="together" title="Y · Five moments together">Time together</button><button data-scene="100">100 · Tea for four</button></div>
+</aside>
 <footer><span id="whereSaved"></span>
 <details id="transfer"><summary>Take your island with you</summary>
 <div class="moveRow"><button id="saveIsland">Save a copy</button><button id="readIsland">Open a copy</button><input id="islandFile" type="file" accept=".json,application/json" hidden></div>
@@ -270,10 +300,12 @@ button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;botto
 <dt>Space</dt><dd>Pause or play</dd>
 <dt>← / →</dt><dd>Previous or next story</dd>
 <dt>G</dt><dd>Open the gallery</dd>
-<dt>N</dt><dd>Start While Kohaku Sleeps at story 76</dd>
+<dt>N</dt><dd>Start The Fourth Cup at story 91</dd>
 <dt>L</dt><dd>Switch between story order and Island Life</dd>
 <dt>H</dt><dd>Open Island Memories</dd>
 <dt>V / R / K</dt><dd>Open Sumi’s Scrapbook, The Reef or Kani’s Scrapbook</dd>
+<dt>Y</dt><dd>Spend a quiet moment with the three friends</dd>
+<dt>S</dt><dd>Choose a season, pace, size or energy saver</dd>
 <dt>J / T</dt><dd>Watch a quiet moment at the reef or a little tradition</dd>
 <dt>D / M</dt><dd>Change the lighting or toggle sound</dd>
 <dt>− / + / 0</dt><dd>Change character size or reset it to 30%</dd>
@@ -282,7 +314,8 @@ button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;botto
 </details></footer>
 </dialog>
 <section id="gallery" class="glass" hidden aria-label="Choose a scene">
-<header><h1>Kohaku’s Island <span class="sub">Kohaku, Kani &amp; Sumi</span></h1><div id="groups"><button id="showNew" aria-pressed="false">New · 76–90</button><button id="showAll" aria-pressed="false">All</button></div><button id="close" class="b" aria-label="Close"></button></header>
+<header><h1>Kohaku’s Island <span class="sub">The picnic starts at 91. Watch a story to the end to leave a trace on the island.</span></h1><div id="groups"><button id="showNew" aria-pressed="false">New · 91–100</button><button id="showAll" aria-pressed="false">All</button></div><button id="close" class="b" aria-label="Close"></button></header>
+<p class="welcome">The picnic starts at 91. Finish a story to leave a trace on the island.</p>
 <div id="tiles"></div></section>
 <nav id="ui" class="glass" aria-label="Playback">
 <button id="choose" aria-controls="gallery" aria-expanded="false" aria-label="Choose a scene (G)">
@@ -298,11 +331,18 @@ button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;botto
 <button class="b" id="shuffle" aria-label="Island Life (L)"></button>
 <button class="b" id="time" aria-label="Change lighting (D)"></button>
 <button class="b" id="memory" aria-label="Island Memories (H)" aria-controls="journal" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9h2m-2 4h2M16 9l2-1m-2 5h2"/></svg></button>
-<button class="b" id="sizeButton" aria-label="Character size (− / +)" aria-expanded="false" aria-controls="sizePanel">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="5" r="2.4"/><path d="M2 12.5v-1A3 3 0 0 1 5 8.5h4a3 3 0 0 1 3 3v1M4.6 12.5v8M9.4 12.5v8M7 16v4.5M18 3v18m-3-15 3-3 3 3m-6 12 3 3 3-3"/></svg></button>
-<section id="sizePanel" class="glass" hidden aria-label="Character size">
+<button class="b" id="sizeButton" aria-label="Size and island settings (S)" aria-expanded="false" aria-controls="sizePanel">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h4m5 0h11M2 12h11m5 0h4M2 19h6m5 0h9"/><circle cx="8.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="10.5" cy="19" r="2.5"/></svg><span><b>Size &amp; </b>settings</span></button>
+<section id="sizePanel" class="glass" hidden aria-label="Island settings">
 <header><label for="actorRange">Character size</label><output id="sizeValue" for="actorRange">30%</output><button type="button" id="resetSize" aria-label="Reset character size (0)">Reset</button></header>
 <span><button id="smaller" type="button" aria-label="Smaller">−</button><input id="actorRange" type="range" min="20" max="100" step="5" value="30"><button id="larger" type="button" aria-label="Larger">+</button></span>
+<div class="preferences">
+<label for="season">Season</label><select id="season"><option value="auto">Local calendar</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select>
+<label for="pace" title="How often the friends take a break in Island Life">Island Life pace</label><select id="pace" aria-describedby="pauseHint"><option value="quiet">More pauses</option><option value="normal">Balanced</option><option value="lively">More stories</option></select>
+<small id="pauseHint">Choose how often the friends pause between stories in Island Life.</small>
+<label for="eco">Energy saver</label><input id="eco" type="checkbox" aria-describedby="ecoText">
+<small id="ecoText">Energy saver uses a smaller canvas at 20 frames per second.</small>
+</div>
 </section>
 <button class="b" id="mute" aria-label="Unmute (M)"></button>
 <button class="b" id="full" aria-label="Full screen (F)"></button>

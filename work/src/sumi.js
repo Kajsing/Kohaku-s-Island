@@ -63,7 +63,7 @@ function sumi(x,y,o={},s=1){
     }
   }
 
-  function mantle(mood,lx,ly,blink,clock){
+  function mantle(mood,lx,ly,blink,clock,starEyes=0){
     const shy=mood==='shy',joy=mood==='happy',laugh=mood==='laugh';
     const sleep=mood==='sleep',sad=mood==='sad',gasp=mood==='surprised';
     const skin='M-67 4C-73 -43 -42 -69 1 -69C46 -69 70 -42 67 5C73 37 50 54 1 54C-49 54 -74 40 -67 4Z';
@@ -94,6 +94,7 @@ function sumi(x,y,o={},s=1){
         e(px,py+r*.62,r*.7,r*.47,sad?'#3ccced':'#a54bad');
         e(px,py+r*.5,r*.41,r*.33,plum);
         dot(px-r*.34,py-.49*r,r*.43,'#fff');dot(px+r*.41,py+r*.17,r*.18,'#fffbd1');
+        if(starEyes)star(px+r*.29,py-r*.17,starEyes*r*.82,'#fff29a',.23*sin(clock*2.7));
         if(sad)e(0,17,12,4,'#a9f5ff');
         end()
       }else{
@@ -188,7 +189,8 @@ function sumi(x,y,o={},s=1){
       }
       const blink=q=>smooth(1-abs(q)/.132);
       save(hx,hy,tilt,fat,high);
-      mantle(mood,lx,ly,max(blink(clock%4.79-2.37),blink(clock%14.37-7.5)),clock);
+      mantle(mood,lx,ly,max(blink(clock%4.79-2.37),blink(clock%14.37-7.5)),clock,o.starEyes);
+      globalThis.IslandSeasons?.scarf(c,'sumi',clock);
       end();
       for(let limb of arms)tentacle(...limb,o.moonRim)
     }finally{

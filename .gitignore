@@ -28,6 +28,13 @@ Thumbs.db
 *.jpeg
 /work/Raeveoen.html
 /work/Kohakus-Island.html
+/work/Kohakus-Island-1.0.html
+/work/screen10/raw/
+/work/screen10/**/frames/
+/work/screen10/**/runs/
+/work/screen10/**/pilot/*.html
+/work/screen10/**/temp/
+/work/test/next10/roundtrip*/
 /work/**/pilot/Raeveoen.html
 /work/night06/**/Raeveoen.html
 /work/night06/**/Dommerpanelet.html
@@ -72,9 +79,15 @@ Thumbs.db
 /work/test/**/EBWebView/
 /work/test/**/node_modules/
 !/work/test/next06/filmklub/index.html
+/work/test/next10/**/generated/
 
 # Current portable builds and previews. Keep older builds locally.
 /outputs/*
+!/outputs/Kohakus-Island-1.0/
+/outputs/Kohakus-Island-1.0/*
+!/outputs/Kohakus-Island-1.0/Kohakus-Island.html
+!/outputs/Kohakus-Island-1.0/Kohakus-Island-Windows.zip
+!/outputs/Kohakus-Island-1.0/Screenings.html
 !/outputs/Kohakus-Island/
 /outputs/Kohakus-Island/*
 !/outputs/Kohakus-Island/Kohakus-Island.html
@@ -87,3 +100,9 @@ Thumbs.db
 !/outputs/Raeveoen-09/Raeveoen-panorama.png
 !/outputs/Raeveoen-09/Raeveoen-Windows.zip
 !/docs/preview.jpg
+!/docs/trailer.mp4
+!/docs/*.jpg
+!/docs/images/*.jpg
+/work/screen10/sandbox/
+
+/work/screen10/**/repair/

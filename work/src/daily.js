@@ -96,7 +96,7 @@ extra(36,'Storybook Sandcastle',24,()=>{
   const sit=gate(.37,23.76,1.36),read=gate(1.11,env.castleCrown?19.81:22.09,.77);
   const compare=gate(16.33,18.95,.58),lower=gate(15.7,21.6,1)-.84*compare,nod=arch(18.87,19.65);
   const turn=phase(4.63,5.63)+phase(10.47,11.38)+phase(14.03,14.87);
-  const x=islandX(1320),y=islandY(825);
+  const x=islandX(1348),y=islandY(793);
   const gx=x-max(549,331/actorSize),gy=islandY(802);
   const p=girl({rest:sit,tilt:.29*read-.31*lower+.26*nod,
     lookY:.91-.61*lower,lookX:lerp(.24+.44*sin(3*t),.96,lower)-.65*arch(16.7,17.64)+.77*arch(17.67,18.88),
@@ -106,7 +106,15 @@ extra(36,'Storybook Sandcastle',24,()=>{
     lean:.06*read+.13*nod,listen:arch(15.52,16.3),rustle:.64*nod},gx,gy);
   pictureBook(p,read,fract(turn),lower);
   const progress=key([0,0],[1.56,0],[5.3,.29],[8.7,.48],[9.9,.48],[12.9,.66],[14.04,.66],[16.4,.88],[17,.88],[17.78,1]);
-  save(x,y);sandFort(progress,u);end();
+  save(x,y);sandFort(progress,u);
+  const swash=gate(18.14,20.97,.94);
+  if(swash>0){
+    save(0,39-43*swash,0,1,.82);c.globalAlpha*=swash;
+    path('M-236 13Q-121 -17 -63 -2T63 -7Q156 -19 244 9Q93 51 -171 37Z','#56cdd780');
+    line('M-238 13Q-121 -17 -63 -2T63 -7Q156 -19 244 9','#fffbee',7);
+    for(let i=0;i<13;i++)e(-199+33*i+9*sin(4*t+i),14+9*sin(6*i),8+4*cos(i),3,'#e0ffff');end()
+  }
+  end();
   const climb=gate(12.88,18.86,.99),jump=arch(12.88,13.87)+arch(17.87,18.86);
   const kx=x+key([0,-351],[1.55,-98],[4.3,25],[5.5,-35],[8.68,-47],[10.12,45],[12.96,50],[13.88,97],[17.87,97],[18.86,218],[20.75,186],[22,213]);
   const ky=y+16-(16+155)*climb-105*jump;

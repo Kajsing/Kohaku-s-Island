@@ -287,7 +287,7 @@
     glow(k.x,k.y-66-151*leap,199,'#99fcff',.6*light);
     kani(k,{direction:win(3.43,8.4)||win(10.73,14)?1:-1,rim:light,lift:gate(14.34,17.62),dance:gate(19.72,21.88),
       wave:gate(17.62,19.14,.28),glance:-.76*gate(18.31,20.56,.3),
-      mood:pick([0,'happy'],[7.02,'surprised'],[11,'normal'],[14.3,'sly'],[17.35,'happy'],[18.71,'surprised'],[19.8,'happy'])},leap*151);
+      mood:pick([0,'happy'],[7.02,'surprised'],[11,'normal'],[14.3,'sly'],[17.35,'happy'],[18.71,'surprised'],[19.8,'happy'])},leap*151+195*arch(18.75,19.92));
     const a=p.lead[0],b=p.lead[1]-102+38*gate(.32,5.17,.82);
     if(fold<1){
       save(a,b,-.22+.16*sin(t*4)+2.5*fold,1-fold);
@@ -307,6 +307,7 @@
       const x=lerp(a,dx,smooth(fly)),y=lerp(b,dy,smooth(fly))-sin(PI*fly)*(282+i*53)*size-187*hop*size;
       const s=size*min(1,fly*7);
       const turn=ease(flip+.22,flip+.42);
+      if(env.night&&s>.04)glow(x,y-38*s,146*s,'#ffb698',.38*env.night);
       save(x,y,0,.04+.96*abs(cos(PI*turn)),1);
       if(turn<.5)paperCrane(0,0,-.26*sin(TAU*fly),s,.18+.78*sin(10*t-i)*(.35+.65*(1-land)));
       else paperCrab(0,0,.12*sin(12*t+i)*gate(17.4,21.8),s,sin(11*t+i),gate(18.32+i*.24,20.52+i*.14,.25));
@@ -316,7 +317,7 @@
     }
     shock(p.head[0]+83,p.head[1]-50,15.69,1,1.17);
     if(win(14.51,15.5))magic(k.x-73,k.y-199-leap*151,gate(14.51,15.5)*1.12)
-  },16.42,2,[[5.8,'magic'],[7.12,'bell'],[14.79,'hop'],[15.38,'pop'],[15.85,'pop'],[16.32,'pop'],[16.79,'pop'],[17.26,'pop'],[19,'bell']]);
+  },16.42,3,[[5.8,'magic'],[7.12,'bell'],[14.79,'hop'],[15.38,'pop'],[15.85,'pop'],[16.32,'pop'],[16.79,'pop'],[17.26,'pop'],[19,'bell']]);
 
   function wateringCan(x,y,a,s){
     save(x,y,a,s);
@@ -939,7 +940,7 @@
     const k=route([0,843,815],[5.68,1038,817],[7.54,1038,817],[10.84,872,802],[12.82,872,802],[15.42,978,828],[20.61,978,828],[22.69,919,814],[23,919,814]);
     g.x-=153*nearCamera();
     const lit=gate(6.39,20.78,.74),set=gate(5.48,21.9,.76),open=gate(4.81,21.43,1.14);
-    const jump=arch(10.47,11.43),sorry=ease(14.55,16.86),love=gate(16.6,20.67,.55);
+    const jump=arch(10.47,11.43),sorry=ease(14.55,16.86),love=ease(16.6,17.15);
     const bounce=arch(9.66,10.57)+arch(11.29,12.25),catchKiss=gate(15.91,17.26,.39);
     const arms=gate(8.73,12.85,.51),stand=gate(5.52,21.21,.86);
     const visitor=env.sumiVisit||0,reply=visitor*gate(7.86,8.74,.22)*(.76+.24*cos(12*t));

@@ -1,48 +1,64 @@
-# Kohaku’s Island · English edition 0.9
+# Kohaku’s Island · The Fourth Cup
 
-The English [browser player and Windows screensaver](../outputs/Kohakus-Island) use the same animations, artwork, audio, story order and save format as the [Danish edition](../outputs/Raeveoen-09). The English text lives in the [current source](src). For a tour of the scripts and how the island remembers, see the [animation guide](windows09/island/README.md).
+The [plan](PLAN.md) and [drawing guide](windows10/island/README.md) describe the 1.0 browser player and the Windows screensaver. Both use the same [source](src) and [eight media files](assets). Everything needed for playback travels in one HTML file.
 
 ## Build and test
 
-Run these commands from `work` with Node.js 22 or 24. No package installation is needed for the HTML build or the calendar test.
+Run the following commands from `work` with Node.js 22 or 24. The HTML build has no dependencies outside Node. The builder resolves paths relative to this folder. With no argument it writes `Kohakus-Island-1.0.html` here.
 
 ~~~sh
-node build.cjs ../outputs/Kohakus-Island/Kohakus-Island.html
-node test/next09/calendar.cjs
+node build.cjs ../outputs/Kohakus-Island-1.0/Kohakus-Island.html
 ~~~
 
-With no argument, the builder writes `Kohakus-Island.html` here in `work`. It reads the eight media files from `assets`. The screensaver ZIP supplies these files inside the HTML and includes `extract.cjs` to recover them.
-
-For the additional tests on Windows, use a local installation of Chrome and Edge. The following commands show the versions used for the English edition. Run the package installation in a fresh checkout.
+For the additional tests use a local installation of Chrome. The commands below show the development dependencies used for this release. In a fresh checkout on Windows, run
 
 ~~~powershell
 npm install --no-save --no-package-lock playwright-core@1.62.1 @napi-rs/canvas@0.1.100 jszip@3.10.1
-$env:ISLE09_DEV = '../outputs/Kohakus-Island/Kohakus-Island.html'
-node test/next09/english.cjs
-node test/next09/play.cjs
-node test/next09/transfer.cjs
-node test/next09/souvenirs.cjs
-node test/next09/rhythm.cjs
-node test/next09/quick.cjs
-node test/next09/visits.cjs
-node test/next09/loop.cjs
-node test/next09/autoplay.cjs
-Remove-Item Env:ISLE09_DEV
+$html = '../outputs/Kohakus-Island-1.0/Kohakus-Island.html'
+node test/next10/quality/check.cjs $html
+node test/next10/invitation/check.cjs
+node test/next10/fourthcup/check.cjs
+node test/next10/fourthcup/visits.cjs
+node test/next10/seasons/check.cjs
+node test/next10/seasons/browser.cjs $html
 ~~~
 
-- `english.cjs` creates an island in a temporary Danish browser profile, exports it through the old player and opens the file in a separate English profile. It also checks all seven downloadable postcards and four widths of the memory book.
-- `play.cjs`, `transfer.cjs` and `souvenirs.cjs` cover browser controls, all 45 pictures, older saves, invalid files, stale tabs and small screens.
-- `rhythm.cjs`, `quick.cjs` and `visits.cjs` check shuffled story selection, rendering and special visits. `loop.cjs` advances the animation clock through all 90 stories. `autoplay.cjs` watches stories 76–90 in real time.
+The [functional suite](test/next10/quality/README.md) includes migration, exported islands, device settings, downloads and transitions. Some migration checks use the older downloads in the repository. The scene tests inspect props, movement and scale. The full browser loops advance a controlled animation clock. Real-time AI judging is a separate process.
 
-For the Windows ZIP, follow the [Windows build guide](windows09/BUILD.md) and build with the same HTML as above.
+### Windows and the public site
+
+Follow the [Windows build guide](windows10/BUILD.md) and build with the same HTML as above.
 
 ~~~powershell
-.\windows09\build.ps1 -Html ..\outputs\Kohakus-Island\Kohakus-Island.html -WithSource -Test
-node pack09.cjs
-node test/next09/native/check.cjs --release
+.\windows10\build.ps1 -Html $html -WithSource -Test
+node pack10.cjs --check
+node test/next10/native/check.cjs
+node pack10.cjs
+node test/next10/native/check.cjs --release
 ~~~
 
-The last check extracts the ZIP, recovers the media, rebuilds the HTML and compares the bytes with the standalone edition. The Windows preview tests run in hidden windows.
+The last check extracts the ZIP, recovers the media, rebuilds the HTML and compares the bytes with the standalone edition. Windows tests use hidden windows. The ZIP includes the Windows sources and the JavaScript builder.
+
+The static website is served from [docs](../docs). Its `play.html` is an exact copy of the release. The silent trailer and pictures are generated from the same file with Chrome, FFmpeg and FFprobe.
+
+~~~powershell
+Copy-Item -LiteralPath $html -Destination ../docs/play.html
+node screen10/trailer.cjs ../docs/play.html
+node screen10/site/check.cjs ../docs/play.html
+~~~
+
+### Comparing the two cuts
+
+The [screening log](screen10/STATUS.md) explains the film, the separate viewing sessions and the review method. The offline archive uses the pinned drawing scripts and itineraries to play the same scenes. The separate MP4s and raw timing records are only needed for production audits.
+
+~~~powershell
+node screen10/compile.cjs
+node test/next10/screenings.cjs ../outputs/Kohakus-Island-1.0/Screenings.html
+~~~
+
+### English 0.9 archive
+
+The original English UI and drawing sources are kept in [archive-09/src](archive-09/src). `node archive-09/build.cjs ../test/next10/old.html` produces an isolated copy using the common artwork. The original ZIP builder is preserved as `archive-09/portable.cjs`. Its working directory is the unpacked source folder with its own local assets. Use `node test/next09/calendar.cjs` to test the old memory format.
 
 ## Danish production archive
 

@@ -86,7 +86,7 @@ function mailBoat(x,y,a=0,s=1,open=1,light=0,withHalo=true,sent=false){
 }
 // A blue sea star in the last thread of foam. A shallow cast shadow keeps
 // the points grounded even in the middle of a pulse.
-function seaStar(x,y,clock,intensity=1,spin=0){
+function seaStar(x,y,clock,intensity=1,spin=0,foam=0){
   const pulse=.5+.5*cos(clock*2.46);
   save(x,y);
   shade(0,0,54,.24);
@@ -96,6 +96,7 @@ function seaStar(x,y,clock,intensity=1,spin=0){
   save(0,-29,spin-.11,1,.68);
   const form='M-17 -22Q-12 -66 1 -70Q13 -67 18 -22Q50 -28 67 -21C78 -13 45 -1 28 8C32 19 54 48 43 54Q31 59 0 29Q-34 60 -43 54Q-54 50 -28 8Q-76 -10 -67 -20Q-60 -27 -17 -22Z';
   path(form,colourWash(0,-60,0,54,'#bcfffa','#50e7ee','#0379e1'),lagoon,6.5);
+  if(foam>0){save();c.globalAlpha*=foam;line(form,'#11245c',18);line(form,'#fff',8);end()}
   line(form,ice,intensity>1.1?6.6:3.4);
   for(let j=0;j<5;j++){
     save(0,0,j*TAU/5);
@@ -419,14 +420,22 @@ extra(42,'Two on One Stamp',25,()=>{
     93*arch(19.24,20.56)+6*bob*sin(u*5.24);
   if(t>18)ripples(bx,by,1,bob);
   const stamp=ease(6.92,7.19)+.2*arch(6.94,7.33);
+  const unfold=1+1.24*gate(7.29,14.06,.86)*smooth((.82-actorSize)/.57);
+  const brace=gate(9.49,13.44,.81),guide=gate(9.97,13.26,.59);
+  const cornerX=bx+102*(unfold-1)+99*unfold;
+  const cornerY=by+21*(unfold-1)+unfold*(-108+91*smooth((fold-.18)/.5));
+  const helpX=lerp(kX,cornerX+82,brace),helpY=lerp(kY,cornerY+98,brace);
   function paper(){
     // Hold the lower corner fixed in her hand as she shows the drawing.
-    const show=1+1.24*gate(7.29,14.06,.86)*smooth((.82-actorSize)/.57);
+    const show=unfold;
     if(t<14.16)letter(bx+102*(show-1),by+21*(show-1),appear*show,fold,stamp);
     else mailBoat(bx,by,.04*stride*sin(15*u)-.24*arch(19.23,20.51)+(.022+.12*bob)*sin(2.8*u),1,1,0,true,true);
-    const curl=gate(7.84,10.64,.51);
+    const curl=ease(7.63,8.18)*(1-ease(24.13,24.83));
     if(curl>0){
-      save(bx+102*(show-1)+show*79,by+21*(show-1)-show*111,0,show*curl);
+      // The spiral follows the paper corner over the crease and onto the hull.
+      const k=smooth((fold-.18)/.5);
+      const px=lerp(bx+102*(show-1),bx,ease(13.2,14.16));
+      save(px+show*lerp(79,-46,k),by+21*(show-1)-show*lerp(111,29,k),-.14+k*TAU,show*curl*(1.15-.37*k));
       e(0,0,18,16,'#e7b6f2',ink,2.8);
       line('M-16 7Q-21 -10 -4 -13Q12 -14 12 1C11 9 -5 12 -6 1Q-6 -5 2 -3','#73357c',3.7);end()
     }
@@ -434,10 +443,11 @@ extra(42,'Two on One Stamp',25,()=>{
     if(crease>0)thumb(p.near[0]+7,p.near[1]-4,crease)
   }
   if(t<13.2)paper();
-  crab({direction:win(15.08,22.64)?1:-1,walk,lift:ready+gate(6.18,7.77,.68),rim:.29+.37*press,
+  if(brace>0)shade(helpX,kY,69,.19*brace);
+  crab({direction:win(15.08,22.64)?1:-1,shadow:brace<.02,pat:{x:(helpX-cornerX)/B,y:(cornerY-helpY)/B,amount:guide},walk,lift:ready+gate(6.18,7.77,.68),rim:.29+.37*press,
     wave:gate(2.13,3.36)+gate(8.33,10.05)+gate(21.33,22.6),
     mood:pick([0,'normal'],[2.26,'surprised'],[4.64,'happy'],[5.87,'sly'],[7.1,'surprised'],[7.74,'happy'],
-      [11.24,'normal'],[13.72,'surprised'],[15.33,'happy'],[19.63,'surprised'],[21.37,'happy'])},kX,kY,B);
+      [11.24,'normal'],[13.72,'surprised'],[15.33,'happy'],[19.63,'surprised'],[21.37,'happy'])},helpX,helpY,B);
   if(t>=13.2)paper();
   if(t<10)burst(bx+51,by-61,t-6.95,61);
   if(t>12&&t<15.2)halo(bx,by-43,129,gate(13.23,15.2,.62));
@@ -685,11 +695,13 @@ extra(44,'Trails of Sea Sparkle',25,()=>{
   }
   const lift=gate(2.99,7.59,.77)+.71*gate(16.85,19.53,.61);
   const active=gate(2.69,8.52,.88)+gate(10.02,19.49,.88);
-  glow(kx,ky-21,116,'#11f9ff',.54*active);
+  const greeting=gate(18.53,21.13,.77),leapUp=arch(18.48,19.29)+arch(20.37,21.18);
+  const skid=54*greeting+69*leapUp;
+  glow(kx,ky-21-skid,116,'#11f9ff',.54*active);
   crab({direction:win(9.13,19.46)?1:-1,lift,walk:chase+gate(4.16,6.28),
     mood:pick([0,'normal'],[1.74,'surprised'],[2.37,'sly'],[3.17,'surprised'],[4.34,'happy'],
       [7.72,'normal'],[10.11,'surprised'],[12.16,'happy'],[16.38,'surprised'],[18.79,'happy']),
-    wave:gate(8.06,9.53)+gate(21.3,23.12),pinch:{'-1':tap+second},rim:.35+.4*active},kx,ky,B);
+    wave:gate(8.06,9.53)+gate(21.3,23.12),pinch:{'-1':tap+second},rim:.35+.4*active},kx,ky-skid,B);
   const ball=gate(1.47,16.33,.63);
   if(ball){
     let x,y;
@@ -713,9 +725,17 @@ extra(44,'Trails of Sea Sparkle',25,()=>{
   const home=ease(15.47,18.75),show=ease(15.53,16.22);
   const starLift=arch(15.47,18.75);
   const sx=islandX(lerp(1537,starX,home)-104*starLift),sy=islandY(lerp(crests[2],starY,home)-81*starLift);
-  vignette(sx,sy,0,show*(1+.82*starLift+.52*gate(17.61,20.78,.96)),()=>{
+  vignette(sx,sy-skid,0,show*(1+.82*starLift+.52*gate(17.61,20.78,.96)),()=>{
     glow(0,-32,102,cream,.31*starLift);
-    seaStar(0,0,u,1+second+starLift,2.26*(1-home));
+    const shore=gate(17.37,21.64,.8);
+    if(shore>0){
+      save(0,-27,-.11,1,.69);
+      glow(0,0,152,'#081d4b',.94*shore);
+      glow(0,0,112,'#0e2454',.71*shore);
+      line('M-97 7Q-86 35 -47 38M35 -54Q77 -51 87 -31','#a1defaa6',3*shore);
+      end()
+    }
+    seaStar(0,0,u,1+second+starLift-.53*shore,2.26*(1-home),shore);
     star(0,-26,19*starLift,cream,.07*t)
   });
   if(home>.98)skim(sx,sy,20.44,.94)
@@ -751,7 +771,7 @@ function skiff(x,y,s,phase,light,crew=0){
     glow(0,-41,153,'#47fff0',.85*(.39+.6*light));
     glow(0,-84*crew,178,'#ac89ff',.65*crew);
     waterClip(-16,230,346,()=>{
-      octopus(0,lerp(151,-54,crew),.92,t,greeting,gate(14.61,16.74,.51)+gate(19.15,21.81,.61))
+      octopus(0,lerp(151,-54,crew),.68,t,greeting,gate(14.61,16.74,.51)+gate(19.15,21.81,.61))
     })
   }
   mailBoat(0,0,.068*sway,1,1-.9*crew,.39+.6*light,crew===0);

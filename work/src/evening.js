@@ -473,7 +473,7 @@ extra(35,'Ride a Star Home',25,()=>{
   const bank=1-2*gate(12.96,21.04,1.52);
   const glance=1-2*gate(12.83,20.06,.65);
   // The head turns first. The plumes follow behind the seated rider.
-  const wake=1-2*gate(13.54,20.42,.84);
+  const wake=1-2*gate(13.38,20.52,1.38);
   const tailTurn=dir*(wake<0?-1:1)*(.38+.62*abs(wake));
   if(motion>.009){
     const colours=['#ff7b99','#fff2ab','#59f0ff'];
@@ -503,13 +503,15 @@ extra(35,'Ride a Star Home',25,()=>{
     halo(x,y,zoom*153,gate(.96,24,.87))
   }
   const mounted=win(7.91,19.44);
+  const pivot=arch(13.06,14.36);
+  const lookBack=arch(12.81,14.1);
   const gx=lerp(lerp(approach.x,roamX(724),land),x-52,aboard);
   const gy=lerp(lerp(approach.y,roamY(825),land),y-84,aboard);
   const p=girl({dir:t<7.12?-1:dir,walk:approach.walk,step:approach.step,shadow:aboard<.05,
     jump:(191*arch(6.69,7.99)+166*arch(19.49,20.86))*(1-.9*nearCamera()),rest:gate(7.48,20.06,.53),
     lead:arm([0,'shade'],[1.1,'point'],[2.2,'hang'],[5.84,'spell'],[7.16,'up'],[8.33,'hip'],[10.34,'wave'],[13.56,'out'],[14.04,'up'],[16.39,'wave'],[19.15,'grip'],[20.12,'up'],[21.12,'hang'],[22.36,'wave']),
     near:mounted?'out':'hip',lean:.14*sin(t*2)*aboard,tilt:-.14+.15*sin(t*2.35),energy:.72*motion,wind:.41+.48*motion,
-    tailTurn:mounted?tailTurn:1,lookX:mounted?dir*glance*.88:.38,
+    pivot,front:pivot,headTurn:1-.26*lookBack,earLead:lookBack,tailTurn:mounted?tailTurn:1,lookX:mounted?dir*glance*.88:.38,
     lookY:-.69+1.46*gate(2.28,7.04,1.38),mood:pick([0,'surprised'],[1.53,'curious'],[5.61,'happy'],[8.5,'surprised'],[9.76,'laugh'],[12.36,'wink'],[12.82,'happy'],[15.51,'laugh'],[19.25,'surprised'],[20.78,'happy'])},gx,gy);
   const salute=gate(11.98,14.61,.64);
   const kx=14*salute+lerp(roamX(1190-453*ease(2.5,7.17)+283*land),x+118,boardCrab);

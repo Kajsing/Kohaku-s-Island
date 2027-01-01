@@ -249,7 +249,8 @@ extra(87,'Sand in Her Tails',25,()=>{
 },21.7,1,[[2.16,'drop'],[5.68,'drop'],[9.32,'magic'],[13.66,'pop'],[16.08,'hop'],[18.15,'hop'],[20.56,'bell']]);
 farewells.set(87,(a,q)=>{
   const v=1-smooth((q-.11)/.89);save();c.globalAlpha*=smooth(v*3);
-  foxFort(castleX(),islandY(812),v,smooth(v*4),smooth((v-.38)/.62));end()
+  foxFort(castleX(),islandY(812),v,smooth(v*4),smooth((v-.38)/.62));end();
+  seaLace(castleX(),islandY(804)-58,351+123*actorSize,smooth(q/.54)*smooth((1-q)/.36),184)
 });
 
 // 88. A lacquered breakfast tray. Kani's stumble sends the pancakes up
@@ -647,9 +648,9 @@ extra(90,'She Knew All Along',29,()=>{
     const peek=gate(15.08,18.86,.68),pat=peek*(tickleK+tickleS);
     if(peek>0){
       save(bx,by);
-      const rim=new Path2D();rim.rect(-100,-148,130,80);c.clip(rim);
-      sparkle(-40,-196+65*peek+2*pat,66,1,PI+.08);
-      star(-34,-83+2*pat,29*arch(16.65,17.19),'#fff',.11);
+      const rim=new Path2D();rim.rect(-133,-148,137,103);c.clip(rim);
+      sparkle(-86,-219+89*peek+2*pat,75,1,PI-.18);
+      star(-99,-68+2*pat,32*arch(16.65,17.19),'#fff',.11);
       end()
     }
     const lift=11.6*peek+1.12*pat;
@@ -672,7 +673,12 @@ extra(90,'She Knew All Along',29,()=>{
     const flight=ease(1.58,3.06);
     sparkle(lerp(kx,bx-45,flight),lerp(ky-166,by-35,flight)-176*arc(1.58,3.06),52,1-ease(2.93,3.38),-.21+5.73*flight)
   }
-  if(boxFront){hamper(bx,by,true);hamperLid(lidX,lidY,lidA)}
+  const escape=gate(22.28,23.56,.54);
+  if(boxFront){
+    hamper(bx,by,true);
+    if(escape)glow(bx-127,by-127,107,'#ffc252',.82*escape);
+    hamperLid(lidX,lidY-25*escape,lidA+.16*escape)
+  }
   if(t<=21.57){
     if(abs(ky-base)<109)shade(kx,ky,73,.16);
     kani()
@@ -682,7 +688,18 @@ extra(90,'She Knew All Along',29,()=>{
   // They are asleep behind their basket, so the fox can show us
   // what she kept in the wide sleeve of her kimono.
   const turn=.48+.11*sin(u*3.1)+.25*(1-quiet);
-  if(secret>0)summitPennant(p.lead[0]-34*sin(turn),p.lead[1]+34*cos(turn),1.04*secret,turn,true);
+  const flagX=p.lead[0]-34*sin(turn),flagY=p.lead[1]+34*cos(turn),sizeF=1.04*secret;
+  const land=ease(25.35,25.58);
+  if(secret>0)summitPennant(flagX,flagY,sizeF,turn,true,land);
+  // The golden point that gave the game away becomes the star on the pennant.
+  if(t>22.53&&land<1){
+    const flight=ease(22.79,25.44),height=sin(flight*PI),release=ease(22.53,23.05);
+    const x=lerp(bx-103-85*release,flagX+sizeF*(50*cos(turn)+141*sin(turn)),flight);
+    const y=lerp(by-145-26*release,flagY+sizeF*(50*sin(turn)-141*cos(turn)),flight)-248*height;
+    glow(x,y,115,'#ffb543',.72*release);
+    sparkle(x,y,lerp(64,40,flight),release*(1-land),TAU*flight-.17);
+    for(let i=1;i<=5;i++)star(x+21*i,y+11*sin(u*7+i),height*(18-2*i),butter,u+i)
+  }
   const glint=arch(25.86,26.64);
   if(glint>0){
     glow(p.head[0]-83,p.head[1]-11,89,'#ffb74c',.48*glint);

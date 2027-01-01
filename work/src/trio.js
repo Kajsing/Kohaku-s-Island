@@ -338,7 +338,8 @@ function soapMoon(x,y,r,light,squash){
 }
 extra(58,'The Moon Rabbit',24,()=>{
   const moonX=islandX(env.panorama?1536:1374),moonY=islandY(env.panorama?152:208);
-  const gx=roamX(1074)-188*nearCamera(),y=roamY(744);
+  // Clear the roof and the flag on an established island, also at 30%.
+  const gx=roamX(804)-208*nearCamera(),y=roamY(833);
   const kx=gx+449,ky=y+12,sx=gx+738,sy=y-3;
   const hand=gate(6.48,14.18,1.12),surprise=arch(11.57,12.67);
   const contact=11.77;
@@ -385,6 +386,9 @@ extra(58,'The Moon Rabbit',24,()=>{
   const wake=ease(10.19,11.36),toClaws=ease(13.56,14.33),toSumi=ease(14.36,15.64),toMoon=ease(16.07,21.94);
   const launch=arch(16.07,21.94),jump1=bounce(13.56,14.33),jump2=bounce(14.36,15.64);
   const solid=ease(11.48,12.07);
+  const goldLight=gate(11.46,14.18,.59);
+  glow(g.head[0]+43,g.head[1]+35,145,'#ffb732',goldLight*.42);
+  glow(g.lead[0]+13,g.lead[1]-39,191,'#ffdf67',goldLight*.46);
   const h0=hull(bx,by+92,[g.lead[0]+24,g.lead[1]-4],solid);
   const h1=hull(...h0,[kx,ky-knees-130],toClaws);
   const [a,b]=hull(...h1,friend.top,toSumi);
@@ -482,7 +486,8 @@ extra(59,'The Manta Ray Express',27,()=>{
   const px=lerp(x,islandX(1538-82*nearCamera()),exit);
   const high=islandY(301+343*actorSize)+64*nearCamera();
   const py=lerp(lerp(ground+64,high,flight)+dip*103+23*flight*sin(2.4*t),islandY(551),exit)
-    -108*arch(1.7,5.32)-171*arch(22.18,26.52)-141*on;
+    -108*arch(1.7,5.32)-171*arch(22.18,26.52)-141*on
+    +gate(2.81,6.54,1.48)*(83+29/actorSize);
   const size=gate(1.76,26.48,1.43)*(.87+.16*flight-.47*exit);
   const slope=.087*sin(2.19*t)*flight+.15*swing+.13*dip-.27*exit+.076*arch(4.4,6.12);
   const beat=2.69*t+.36*sin(t*3);

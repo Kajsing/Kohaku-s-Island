@@ -63,9 +63,9 @@ extra(16,'King of the Shells',21,()=>{
   const open=gate(2.17,6.18,.6)+gate(10.73,18.05,.86);
   const trapped=gate(5.87,11.38,.29);
   const rumble=sin(t*34)*gate(6.41,10.48,.61);
-  const sx=roamX(1326)+12*rumble,sy=roamY(808)-abs(rumble)*21;
+  const sx=roamX(1146)+12*rumble,sy=roamY(808)-abs(rumble)*21;
   const approach=ease(.16,5.25),retreat=gate(5.96,9.12,.96);
-  const near=min(roamX(1170),roamX(1326)-344);
+  const near=min(roamX(1170),roamX(1146)-344);
   const x=lerp(roamX(474),near,approach)-186*retreat-325*ease(16.95,20.72);
   const walk=gate(.17,5.23,.54)+gate(5.98,6.92,.17)+gate(8.15,9.13,.18)+gate(16.94,20.7,.45);
   const p=go(x,roamY(795),walk,{
@@ -76,7 +76,7 @@ extra(16,'King of the Shells',21,()=>{
     tilt:.25*gate(6.74,9),jump:68*arc(5.84,6.58),rest:.76*gate(13,16.79,.96)
   });
   const inside=gate(4.32,16.81,1.14),royal=ease(11.34,11.83);
-  const outside=lerp(max(roamX(1560),roamX(1326)+257),sx-469,ease(16.59,20.8));
+  const outside=lerp(max(roamX(1560),roamX(1146)+257),sx-469,ease(16.59,20.8));
   const cx=lerp(outside,sx,inside),cy=lerp(roamY(813),sy-55,inside)-272*arc(4.32,5.46)-276*arc(15.67,16.81);
   shade(sx,roamY(811),146,.28);
   save(sx,sy);scallop(open);end();
@@ -136,8 +136,19 @@ function volleyballNet(x,y){
 rollAway=q=>{
   const start=max(roamX(1585),max(roamX(1030)+302,roamX(1251))+362);
   const f=smooth(q),r=1-smooth((q-.67)/.29),x=lerp(start,islandX(1864),f);
-  const y=lerp(roamY(795)-105,islandY(1065),f)-37*sin(PI*f);
-  if(r>.001){shade(x,y+104*r,87*r,.18);beachBall(x,y,103*r,1.12*15.61-1+8*f,0)}
+  const wet=smooth((q-.19)/.27);
+  const y=lerp(roamY(795)-105,islandY(1065),f)-37*sin(PI*f)+32*sin(4*PI*f)*wet;
+  if(r>.001){
+    if(wet>0){
+      save(x,y+79*r);c.globalAlpha*=r*wet;
+      for(let j=0;j<3;j++){
+        const d=fract(q*2.7+j/3);
+        e(-133*d,-73*d,101+91*d,17+11*d,null,'#e0fffc',5*(1-d))
+      }
+      end()
+    }
+    shade(x,y+104*r,87*r,.18*(1-wet));beachBall(x,y,103*r,1.12*15.61-1+8*f,0)
+  }
 }
 extra(17,'A Surprise Serve',19,()=>{
   const net=roamX(1030),gy=roamY(795),nY=roamY(823);
@@ -323,20 +334,17 @@ extra(18,'Runaway Sandcastle',24,()=>{
   const airborne=ease(4.26,5.53),hat=ease(20.76,21.73);
   const stream=gate(5.19,9.08,.41),pour=gate(5.1,9.9,.45);
   const streamX=cx+134*sin((t-7.25)*1.6);
-  // The bucket hangs by its handle from the same moving mast as the flag.
-  const hang=ease(9.03,10.48),hook=gate(9.28,20.98,.28);
-  const swing=lean+.13*sin(t*4.4)+.43*arch(11.68,12.58)-.31*arch(12.58,13.43)+.19*arch(13.43,14.2)+.48*arch(16.36,17.35)-.35*arch(17.35,18.3);
-  const armX=-146,armY=-385-140*flag;
-  if(hook>0){
-    save(tx,ty,lean);
-    line('M0 '+armY+'h'+armX*hook,ink,11);
-    dot(armX*hook,armY,10,gold,ink,4);end()
-  }
-  const hx=tx+armX*cos(lean)-armY*sin(lean)-54*sin(swing);
-  const hy=ty+armX*sin(lean)+armY*cos(lean)+54*cos(swing);
+  // Pivot around the foot of the pail on the left turret. Keep the
+  // outside corner on the parapet while the tower changes direction.
+  const hang=ease(9.03,10.48);
+  const wobble=.07*sin(t*4.4)+.33*arch(11.68,12.58)-.21*arch(12.58,13.43)+.14*arch(13.43,14.2)+.38*arch(16.36,17.35)-.25*arch(17.35,18.3);
+  const swing=lean+wobble;
+  const foot=71+31*abs(sin(wobble));
+  const hx=tx-167*cos(lean)+235*sin(lean)+foot*sin(swing);
+  const hy=ty-167*sin(lean)-235*cos(lean)-foot*cos(swing);
   const bx=lerp(p.lead[0],lerp(lerp(streamX+96,hx,hang),kx,hat),airborne);
   const by=lerp(p.lead[1]+96,lerp(lerp(ground-548,hy,hang),ground-81,hat),airborne)
-    -136*arc(4.26,5.53)-(195-58*nearCamera())*arc(9.03,10.48)-66*arc(20.76,21.73);
+    -136*arc(4.26,5.53)-(195-58*nearCamera())*arc(9.03,10.48)-184*arc(20.76,21.73);
   if(stream){
     for(let i=0;i<38;i++){
       const f=fract(2*t+seed(i));
@@ -637,8 +645,9 @@ function surfDeck(x,y,dir,rot,s,leaf=false,bank=0){
   if(s<.01)return;
   save(x,y,rot,s*dir*(1-.18*bank),s);
   if(leaf){
-    path('M-158 24Q-90 -32 100 -13L168 -46Q121 60 -158 24Z','#9edc58','#16554b',6);
-    line('M-171 23Q-42 26 154 -32','#368850',6);
+    path('M-158 24Q-90 -32 100 -13L168 -46Q121 60 -158 24Z','#b0e343','#12384c',13);
+    line('M-171 23Q-42 26 154 -32','#296444',8);
+    line('M-113 5Q-39 -21 102 -4L148 -30','#ffe978',6);
     for(let i=-1;i<3;i++)line('M'+(-63+i*45)+' 15l29 -24','#ecff97',4)
   }else{
     path('M-265 -3Q-42 -19 142 -9Q227 -13 299 '+(-61+57*bank)+'Q271 27 120 33H-253Z',

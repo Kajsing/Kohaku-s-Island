@@ -12,20 +12,30 @@ moment('A Little Break',13,()=>{
         lead:mixArm(mixArm('hang',[1.32,2.77+.13*a,2.86+.46*a,'open'],wink),[.71,.86,1.12,'open'],hello),
         lean:.084*gaze+.13*nod+.38*hello-.37*follow,bend:17*nod+68*hello-54*follow,
         tilt:.13*gaze-.14*wink-.18*sky-.26*follow,lookX:.46+.41*gaze+.49*hello,lookY:.86*gaze-.95*sky+.96*hello-1.6*follow,listen:sky+.45*nod});
+  const washing=env.world?.wash;
+  const loss=Number.isFinite(washing)?smooth((washing-.51)/1.31)*(1-smooth((washing-9.14)/2.41))*gate(2,9.36,.73):0;
   const trot=gate(7.27,9.39,.38)+gate(10.47,12.76,.31);
   const kx=lerp(C,max(C-229,p.lead[0]+53),gate(7.28,12.76,1.87));
   if(point)glow(kx-47,H-108,84,'#6dffcb',.72*point);
-  crab({walk:trot,direction:t<9.46?-1:1,balance:{x:87,y:-103,f:(env.sumiVisit||0)*gate(8.86,11.21,.56)},grip:{x:39,y:-91,amount:point},rim:point,
+  crab({walk:trot,direction:loss>.44?1:t<9.46?-1:1,balance:{x:87,y:-103,f:(env.sumiVisit||0)*gate(8.86,11.21,.56)},grip:{x:39,y:-91,amount:point},rim:point,
     wave:gate(2.48,4.35)+.55*gate(6.43,8.52,.62)+gate(9.26,11.75),glance:-.83*gaze-.94*hello,
-    lift:.58*gate(2.69,3.98,.38)+touch,mood:win(2.31,11.87)?'happy':'normal'},kx,H-58*arch(9.34,10.18));
-  if(point)star(kx-50,H-126,18*point,'#93ffe7',t*.9);
+    lift:.58*gate(2.69,3.98,.38)+touch,mood:loss>.44?'sad':win(2.31,11.87)?'happy':'normal'},kx,H-58*arch(9.34,10.18));
+  if(env.crowned){
+    const gleam=gate(8.82,10.38,.54);
+    star(kx+4,H-141*B-58*arch(9.34,10.18),36*gleam,cream,t*.4)
+  }
+  if(point)star(kx-50,H-126,28*point,'#93ffe7',t*.9);
   if(t>9.51&&t<10.32)star(p.lead[0]+6,p.lead[1],20*arch(9.51,10.32),gold,t*2)
 });
 function tossToPeg(at){
   if(!at||t<at||t>=at+1.28)return;
   const throwUp=at<11?1:ease(at,at+.41),f=ease(at+.39,at+1.28);
   const x=lerp(C,islandX(1307),f),y=lerp(H-(76+2*sin(3.8*u)+45*throwUp)*B,islandY(676),f)-83/actorSize*sin(PI*f);
-  globalThis.wearKaniCrown(x,y,lerp(.78*B,.25/actorSize,f),.16*f+.43*sin(TAU*f))
+  const scale=lerp(.78*B,.25/actorSize,f),angle=.16*f+.43*sin(TAU*f);
+  const gleam=arch(at+.09,at+1.24);
+  glow(x,y-38*scale,146*scale,'#ffd059',.77*gleam);
+  globalThis.wearKaniCrown(x,y,scale,angle);
+  star(x+41*scale*sin(angle),y-52*scale,39*gleam*scale,'#fff8c6',t)
 }
 moment('Morning Stretches',15,()=>{
   // She leads the first stretch. He calls for one more and this time she copies him.
@@ -63,13 +73,15 @@ moment('The Butterfly',17,()=>{
   crab({mood:win(11.98,14.55)?'surprised':'normal',glance:-1.45*gate(11.76,14.46,.33),wave:gate(14.49,15.95)});
   const x=lerp(lerp(lerp(islandX(358),p.lead[0]+21,a)+81*sin(4*t)*(1-a),C+5,b),islandX(1923),d);
   const y=lerp(lerp(lerp(islandY(183),p.lead[1]-13,a)-83*arch(.2,6.8)+74*cos(3.66*t)*(1-a),H-(env.crowned?197:125),b)-79*arch(8.82,11.86),islandY(264),d)+32*sin(t*5)*arch(13.51,17);
-  const landing=gate(10.47,14.82,1.08);
+  const landing=gate(10.47,14.82,1.08)+.81*gate(5.54,9.79,.94);
   if(landing)glow(x,y-3,76,'#fff868',.74*landing);
-  save(x,y,.23*sin(t*4.55),gate(.17,16.91,.73)*(1+.23*a+1.41*landing));
+  const glint=gate(13.71,16.86,.64);
+  if(glint)glow(x,y,106,'#51eaff',.74*glint);
+  save(x,y,.23*sin(t*4.55),gate(.17,16.91,.73)*(1+.23*a+1.41*landing+.66*glint));
   for(let i of [-1,1]){
     save(0,0,0,i*(.63+.19*landing+.32*sin(22*t)),1);
     path('M0 0C14 -39 44 -18 15 -2C34 9 10 24 0 1','#fff7cf','#5b3874',3.3);
-    e(13,-11,6.6,4.3,'#fffa8a',null,0,-.8);dot(11,5,4,'#f37148');end()
+    e(13,-11,6.6+3*glint,4.3+2*glint,glint>.21?'#48dfff':'#fffa8a',null,0,-.8);dot(11,5,4,'#f37148');end()
   }
   line('M-3 -14L0 -5L4 -14M0 -7L0 6',ink,2.5);end()
 });
@@ -104,9 +116,9 @@ moment('A Distant Sail',16,()=>{
   crab({back:win(5.8,13.82),crownLift:39*gate(9.9,12.62,.61),lift:gate(9.8,12.72,.56),direction:pos<.65?-1:1,wave:gate(11,14.59),mood:win(8.18,13.71)?'happy':'normal'})
 });
 moment('Along the Water’s Edge',18,()=>{
-  const right=key([0,X],[1.11,X],[5.58,roamX(1537)],[7.28,roamX(1537)],[12.35,roamX(374)],[13.46,roamX(374)],[16.19,X]);
+  const right=key([0,X],[1.11,X],[4.93,roamX(1386)],[7.28,roamX(1386)],[12.35,roamX(374)],[13.46,roamX(374)],[16.19,X]);
   const dir=win(6.39,12.94)?-1:1;
-  const walk=gate(.96,5.75,.95)+gate(7.04,12.63,.97)+gate(13.36,16.32,.68);
+  const walk=gate(.96,5.13,.95)+gate(7.04,12.63,.97)+gate(13.36,16.32,.68);
   const feetY=Y-64*gate(1.4,15.89,4.14);
   const turn=arch(6.06,6.72)+arch(12.61,13.27);
   const foot=(right-X)*dir*PI/136;
@@ -136,12 +148,12 @@ moment('Along the Water’s Edge',18,()=>{
   // A leapfrog on the way out. On the way back they choose separate lanes.
   const leap=arch(1.89,3.34),dip=arch(1.62,2.04)+arch(3.22,3.68);
   const aside=gate(7.59,12.41,1.08);
-  const nudge=arch(5.47,6.35),call=gate(11.57,13.61,.42),watch=gate(5.57,7.79,.72);
+  const nudge=arch(4.67,5.56),call=gate(11.57,13.61,.42),watch=gate(4.75,7.79,.62);
   girl({dir,walk,step:foot,seaTurn:watch,back:watch>.65,lookX:.52-1.42*call,lookY:.6+.35*leap-1.53*watch,energy:walk*.15,tilt:trail*.039-.12*leap-.26*watch-.15*call,
     lead:mixArm('hang','out',leap),near:mixArm('hip','out',leap),bend:33*dip,
     mood:leap>.32?'laugh':win(3.4,6.26)||win(13.21,16.14)?'happy':'neutral',jump:27*turn+154*leap},right,feetY-46*aside,S-.106*gate(1.7,15.71,3.65));
-  crab({direction:right<C?-1:1,grip:{amount:nudge,x:71,y:-108},back:gate(5.11,7.53,.39)>.62,walk:gate(3.7,6.3)+gate(8,10.8)+gate(13.16,16.18),balance:{x:54,y:-79,f:gate(4.98,5.91,.26)},wave:gate(2.84,3.81,.26)+call+returnWave*ease(15.91,16.56),mood:win(2.11,2.87)||win(4.6,8.41)?'surprised':win(12.5,16)?'happy':'normal'},
-    key([0,C],[3.77,C],[6.06,roamX(1448)],[8.04,roamX(1448)],[10.61,roamX(723)],[13.48,roamX(723)],[16.23,C]),H-94*nudge+76*aside+58*gate(1.43,5.63,1.3));
+  crab({direction:right<C?-1:1,grip:{amount:nudge,x:71,y:-108},back:gate(4.68,7.53,.39)>.62,walk:gate(3.44,5.53)+gate(8,10.8)+gate(13.16,16.18),balance:{x:54,y:-79,f:gate(4.98,5.91,.26)},wave:gate(2.84,3.81,.26)+call+returnWave*ease(15.91,16.56),mood:win(2.11,2.87)||win(4.6,8.41)?'surprised':win(12.5,16)?'happy':'normal'},
+    key([0,C],[3.48,C],[5.29,roamX(1448)],[8.04,roamX(1448)],[10.61,roamX(723)],[13.48,roamX(723)],[16.23,C]),H-94*nudge+76*aside+58*gate(1.43,5.63,1.3));
   for(let a of [6.39,12.94]){
     let z=gate(a-.28,a+.41,.22);
     if(z>0){

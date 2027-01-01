@@ -33,11 +33,11 @@ function ripple(x,y,start,r){
 // A direct draw into the clipped pool must not add another actor to a walk.
 function lookingGlass(gx,gy,p,pose,wet){
   if(wet<.001)return;
-  const tease=gate(7.7,10.36,.3)+gate(12.88,15.46,.24);
+  const tease=gate(9.3,10.88,.28)+gate(12.88,15.46,.24);
   const wicked=gate(6.31,17.92,.59),roll=gate(12.71,15.52,.38);
   const turn=.31*arch(6.25,8.05)-.51*gate(8.06,10.16,.41)+.41*sin(5*t)*roll;
   const face={...pose,shadow:false,wind:env.wind,blink:wicked>.5?0:pose.blink,
-    mood:pick([0,pose.mood],[6.38,'smug'],[7.5,'wink'],[10.33,'neutral'],[11.38,'surprised'],
+    mood:pick([0,pose.mood],[6.38,'smug'],[9.16,'wink'],[10.86,'neutral'],[11.38,'surprised'],
       [12.73,'laugh'],[14.17,'wink'],[15.51,'smug'],[16.91,'laugh'],[18,pose.mood],[20.82,'wink']),
     lookY:lerp(pose.lookY,-.58,wicked),lookX:lerp(pose.lookX,-.92,wicked),
     tilt:pose.tilt+turn,lead:mixArm(pose.lead,'up',roll),near:mixArm(pose.near,'surprise',roll)};
@@ -331,6 +331,15 @@ extra(68,'The Shy Flowers',22,()=>{
   const bow=arch(6.41,8.64),crouch=gate(5.76,21.88,1.26);
   const hide=gate(9.42,14.68,1.06),pit=gate(9.15,15.77,.68);
   const sway=gate(14.03,20.36,1.04);
+  const stone=gate(.51,22,1.18);
+  if(stone>0){
+    save(last-18,gy+4,0,stone);
+    e(0,0,149,25,'#4e9ba780','#cdffff',4);
+    path('M-118 -4Q-81 -45 -25 -29Q57 -48 104 -14L129 7Q63 30 -86 20L-114 10Z','#9b6b62','#673953',5);
+    path('M-110 -4Q-78 -33 -30 -25Q50 -44 100 -13Q81 5 -51 7Z','#f3c491');
+    for(let i=0;i<2;i++){const f=fract(.7*t+i*.5);e(0,7,125+52*f,20+15*f,null,'#f3ffff99',3*(1-f))}
+    end()
+  }
   const g=girl({rest:crouch,walk:gate(3.98,5.91,.37)*clamp((last-first)/242),step:(gx-first)*PI/134,
     lean:.1+.36*bow+.15*arch(10.43,12.88)-.14*arch(8.13,8.89)+.068*sway*sin(4*t),
     lookY:.8,lookX:.94,listen:arch(4.17,5.62)+arch(9.95,12.05),tilt:-.24*arch(4.64,6.19)+.13*bow+.16*sway*sin(4*t-.33),
@@ -372,18 +381,25 @@ extra(68,'The Shy Flowers',22,()=>{
     winkLight(fx-55,fy-174,26*flash,crowns[i%3][2]);
     for(const a of [vanish,again])splash(fx,fy-21,t-a,.43)
   }
-  const jump=60*hop(4.22,4.89)+42*hop(8.38,8.98)+67*hop(14.68,15.36);
+  const jump=60*hop(4.22,4.89)+42*hop(8.38,8.98)+144*hop(14.35,15.52);
   const peek=arch(11.04,11.86)+arch(12.49,13.49);
   const ky=y+hide*(96-43*peek)-jump;
   burrow(x,y,pit,true);
   shade(x,y,52*(1-pit)*(1-.003*jump));
   save(x,y);
-  c.beginPath();c.rect(-160,-289,320,298);c.clip();c.translate(-x,-y);
-  crab({shadow:false,direction:t<8.51?1:-1,dance:gate(15.63,19.51,.64),wave:gate(1.43,3.13,.52)+gate(6.63,7.99,.41),
-    walk:gate(9.37,10.73,.41),lift:gate(13.79,15.63,.43),
+  c.beginPath();c.rect(-160,-345,320,354);c.clip();c.translate(-x,-y);
+  crab({shadow:false,direction:t<8.51?1:-1,wave:gate(1.43,3.13,.52)+gate(6.63,7.99,.41),
+    walk:gate(9.37,10.73,.41),lift:gate(13.79,15.63,.43),dance:gate(15.63,19.51,.64)+.93*hop(14.52,15.48),
     mood:pick([0,'normal'],[2.1,'happy'],[4.21,'surprised'],[6.12,'happy'],[8.41,'surprised'],[9.03,'sly'],[10.44,'normal'],[13.71,'happy'])},x,ky);
   end();
   burrow(x,y,pit,false);
+  for(const start of [11.32,12.77]){
+    const f=phase(start,start+.86);
+    if(!f||f===1)continue;
+    save(x,y);c.globalAlpha*=sin(f*PI);
+    e(0,0,66+85*f,12+18*f,null,'#24769d',9*(1-f));
+    e(0,-4,66+85*f,12+18*f,null,'#ffffcd',7*(1-f));end()
+  }
   for(const age of [9.64,10.01,14.31,14.67]){
     const q=phase(age,age+.6);
     if(!q||q===1)continue;
@@ -405,6 +421,7 @@ function scallop(x,y,a,s){
   save(x,y,a,s);
   const shape='M31 0Q15 -11 8 -27Q4 -38 -8 -33Q-26 -34 -27 -22Q-42 -19 -36 -5Q-44 7 -33 15Q-34 25 -21 27Q-13 39 1 32Q8 31 12 23Q15 12 31 0Z';
   path(shape,wash(-32,32,'#fffebd','#fdaadc','#cc96f4','#74f3f5'),ink,4.7);
+  line(shape,'#fffaac',6.2);
   for(const [a,b] of [[-8,-31],[-25,-22],[-35,-5],[-31,14],[-20,26],[0,30]]){
     const d='M21 0Q0 '+(b*.36)+' '+a+' '+b;
     line(d,'#be5593',4.4);line(d,cream,2.1)
@@ -434,9 +451,9 @@ function seaMill(x,y,tilt,turn,s,fixed,spin){
   }
   path('M0 0L-21 -23L-12 -20L-9 -29L0 -24L7 -28Q14 -16 3 2Z','#fa7498',ink,3.2);
   if(fixed)scallop(-39,-39,PI/4,1);
-  else if(win(5.1,10.81)){
-    save();c.globalAlpha*=gate(5.1,10.81,.67)*(.53+.33*sin(4*t));
-    c.setLineDash([9,8]);line('M-16 -21L-71 -68L-4 -68L4 -28',cream,5);end()
+  else if(win(5.1,11.74)){
+    save();c.globalAlpha*=gate(5.1,11.74,.47)*(.85+.15*sin(4*t));
+    c.setLineDash([12,9]);line('M-16 -21L-71 -68L-4 -68L4 -28',ink,12);line('M-16 -21L-71 -68L-4 -68L4 -28',cream,7.8);end()
   }
   dot(0,0,18,ink);dot(0,0,14,wash(-14,14,'#fffede',gold,'#f68035'));
   dot(0,0,7,'#c4164a',ink,2.5);dot(-4,-6,3.4,cream);end();
@@ -524,6 +541,7 @@ extra(69,'The Broken Pinwheel',25,()=>{
   if(t<join){
     const reveal=ease(7.13,7.84);
     shade(base-201,ground,42*reveal*(1-hoist));
+    glow(...shell,94,'#ffb9cf',.52*reveal);
     scallop(...shell,-.68*(1-hoist)+.07*sin(8*t)*gate(9.42,11.39,.31),reveal)
   }
   if(breeze>.001){

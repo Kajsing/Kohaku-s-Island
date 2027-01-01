@@ -8,10 +8,10 @@ const sha=crypto.createHash('sha256').update(html).digest('hex');
 function sourcesFor(hash){
  if(hash===require('./program.json').sha)return 'live09/pilot/src';
  if(hash===require('../gensyn09/program.json').sha)return 'gensyn09/pilot/src';
- return 'src'
+ return 'archive-09/src'
 }
 const sourceDir=process.env.ISLE09_DEV?sourcesFor(sha):'live09/pilot/src';
-assert(html.includes(sourceDir==='src'?'Kohaku’s Island 0.9':'Ræveøen 0.9'));
+assert(html.includes(sourceDir==='archive-09/src'?'Kohaku’s Island 0.9':'Ræveøen 0.9'));
 const src=f=>fs.readFileSync(sourceDir+'/'+f+'.js','utf8');
 const code=['head','kohaku','crab','props','fox','gull','sea','panosea','island','climate','keepsakes','stories','walk','beach','grove','evening','moments','daily','post','sumi','arrival','playmates','trio','visitors','ebb','pools','diving','interludes','sleep','midnight','dawn','rituals','secrets','end-stories','tidemarks','reef','coconut'].map(src).join('\n');
 const view=src('view');

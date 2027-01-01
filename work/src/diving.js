@@ -478,7 +478,8 @@ extra(73,'One Arm Short',26,()=>{
   const tiptoe=sandStep(t,6.47,8.77),back=sandStep(t,14.19,16.08);
   const travel=sandStep(t,16.82,19.28),shoreX=islandX(1110);
   const ks=1.61,little=.87*boost;
-  const gap=lerp(66*ks+76*little,146+46*boost,open);
+  const ready=gate(7.31,12.18,1.14);
+  const gap=lerp(66*ks+76*little,146+46*boost,open)+92*ready;
   const kx=x-lerp(max(316,121/actorSize),gap,tiptoe)-back*max(85,57/actorSize-48);
   const ky=y+4+12*copy;
   // Hold out one claw on the third beat. The tip meets it before the smile.
@@ -489,7 +490,7 @@ extra(73,'One Arm Short',26,()=>{
   const shockK=leap(2.46,3.16)+leap(13.37,14.14);
   const wave=gate(3.32,6.81,.51)+gate(14.76,16.64,.52)+bye;
   shade(kx,ky,63,.18-.1*shockK);
-  crab({direction:1,shadow:false,walk:gate(6.43,8.84,.49)+gate(14.14,16.13,.37),lift:shockK,
+  crab({direction:1,shadow:false,walk:gate(6.43,8.84,.49)+gate(11.04,12.18,.27)+gate(14.14,16.13,.37),lift:shockK,
     grip:{x:51+7*urge,y:-44-37*urge,amount:copy},balance:claw,wave,
     mood:pick([0,'normal'],[2.43,'surprised'],[3.17,'happy'],[5.31,'sad'],[6.49,'sly'],[8.67,'normal'],[9.28,'happy'],
       [10.42,'sly'],[12.91,'surprised'],[13.9,'happy'],[19.22,'normal'],[21.33,'happy']),dance:parade},kx,ky-81*shockK,ks);
@@ -502,7 +503,7 @@ extra(73,'One Arm Short',26,()=>{
   if(emerge>0&&sink<1){
     const show=emerge*(1-sink);
     shade(ax,floor,72*h*show,.2-.11*arc);
-    const first=.23*arch(10.02,10.62)+.47*arch(11.12,11.69)+ease(12.29,12.73);
+    const first=.17*arch(9.71,10.24)+.36*arch(10.49,11.08)+ease(12.29,12.73);
     const tilt=.39*arc-.18*arch(17.94,18.62)+.14*roll*(joy+parade)+.33*hide-.2*wait+.11*open+.12*rock;
     // Let the arm clear the pincer on takeoff before the first full wave.
     aster(ax,ay,h*show,tilt,first,ease(13.67,14.09)*roll,true,win(12.56,13.72)||cheer>.23||parade>.2,touch);
@@ -655,7 +656,10 @@ extra(74,'Racing the Tide',25,()=>{
   if(tiny>0){
     const lip=sPath+87-(sGap+186)*arch(19.62,23.1);
     worldSpace();save(lip,879,.025*sin(4*t),tiny);
-    path('M-51 8Q-23 -4 5 -19Q27 -39 47 -22Q23 -11 71 -7Q156 7 211 9Q29 19 -51 8Z','#54d7e5cd',pearl,2);
+    const curl=4*sin(5*t);
+    path('M-58 6C-13 -6 -29 -38 17 -38Q49 -38 46 -20Q32 -29 25 -17C20 -4 83 -18 109 -5Q166 1 199 8C142 17 -49 22 -58 6Z','#42cbdedb',pearl,2);
+    path('M-29 -14Q-9 -48 24 -41Q54 -42 47 -18C39 -16 35 -32 23 -19Q12 -8 3 -18Q-9 -12 -13 -18Z','#e7ffff',pearl,2);
+    line('M-13 3Q24 '+(-7+curl)+' 59 0T142 6','#c7fffc',3);
     for(let i=0;i<11;i++){const f=fract(1.46*t+.52*i);dot(27-61*f+16*cos(i),-19-24*sin(PI*f),3*sin(PI*f),pearl)}
     end();end()
   }

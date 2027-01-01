@@ -6,13 +6,13 @@ const soft=x=>(x=max(0,min(1,x)),x*x*(3-2*x));
 const bark='#50293b',gold='#ffd36d',ivory='#fff1bc';
 function paint(g,sec,o,no,age){
  const w=o.world||{},story=o.trip?-1:no;
- const built=story===82||story===109,level=max(w.home||0,+built);
+ const built=story===82||story===119,level=max(w.home||0,+built);
  if(!level)return;
  const t=sec,sky=o.night||0,wind=o.wind??.25;
  const ramp=(a,b)=>soft((age-a)/(b-a)),arrival=o.trip?.story===76&&w.nightbook===1?soft(o.trip.age/1.49):1;
  const opening=story===82?1-ramp(12.38,12.57)+ramp(20.42,20.93)-ramp(22.48,23.18):
-   story===109?ramp(3.12,3.8)-ramp(4.8,5.5)+ramp(12.6,13.3)-ramp(14.55,15.2):0;
- const inside=story===109?ramp(4.25,4.76)-ramp(13.13,13.77):0;
+   story===119?ramp(3.12,3.8)-ramp(4.8,5.5)+ramp(12.6,13.3)-ramp(14.55,15.2):0;
+ const inside=story===119?ramp(4.25,4.76)-ramp(13.13,13.77):0;
  const halo=(x,y,r,p)=>{if(p<.001)return;
    g.save();g.globalAlpha*=p;g.globalCompositeOperation='lighter';
    const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'#ffb72bce');q.addColorStop(.51,'#ff7b2249');q.addColorStop(1,'#ff8e0300');
@@ -52,7 +52,7 @@ function paint(g,sec,o,no,age){
  for(const [x,y,a] of [[-9,-81,-.6],[5,-77,.4],[-3,-69,.2]])oval(x,y,4.7,3.4,'#65313c','#ffc473',1.8,a);
  // Window. A tiny bed and an amber lamp arrive with the second visitor.
  const lamp=level>=2||inside?.34+.59*sky+.07*sin(3*t):.1*sky;
- const greet=story===109?ramp(10.21,10.72)-ramp(12.54,12.97):0;
+ const greet=story===119?ramp(10.21,10.72)-ramp(12.54,12.97):0;
  part(-44,-43,0,1+.17*inside);
  halo(0,0,49+38*inside,lamp*.66+.31*inside);
  oval(0,0,19,19,'#e6974e',bark,3);
@@ -97,7 +97,7 @@ function paint(g,sec,o,no,age){
  path('M-27 -2H27L31 5H-29Z','#de9863',bark,2);line('M-23 0H23',ivory,2);
  // A projecting peg just the right size for his shell crown.
  line('M43 -41l5 4 7 -9',bark,6);line('M43 -41l5 4 7 -9','#fec55a',2.6);
- if(story!==107&&story!==82&&w.crown>=0&&!o.crowned&&!o.keepCrown){
+ if(story!==117&&story!==82&&w.crown>=0&&!o.crowned&&!o.keepCrown){
    part(49,-42,.16);
    path('M-14 2L-17 -12L-7 -5L0 -16L7 -5L17 -12L14 2Z',gold,bark,1.8);
    line('M-13 0H13','#de7325',3);oval(0,-5,2.8,3.4,'#26c8fd',bark,1.2);end()

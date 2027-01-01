@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Kohaku’s Island 1.0 · The Fourth Cup</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23fa5e38' d='M3 3L22 14Q32 10 42 14L61 3L56 30Q64 51 32 61Q1 52 8 30Z'/%3E%3Cpath fill='%23fff7e2' d='M6 38Q21 37 32 50Q41 38 58 38Q58 54 32 61Q5 53 6 38Z'/%3E%3Cpath d='M14 30L26 34M50 30L38 34M30 50H34' stroke='%23421c3b' stroke-linecap='round' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:#12192b;width:100%;height:100%;margin:0;overflow:hidden;font-family:"Segoe UI Variable","Segoe UI",sans-serif;color:#fff9ed;user-select:none;overscroll-behavior:none}
+body{display:grid;place-items:center;isolation:isolate;cursor:none}
+#stage{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:block;width:max(100vw,177.778vh);height:max(100vh,56.25vw);max-width:131vw;max-height:139vh;aspect-ratio:16/9;object-fit:contain;touch-action:manipulation}
+#stage.pano{width:100vw;height:100vh;max-width:none;max-height:none;aspect-ratio:auto}
+#mist{position:absolute;inset:-8%;z-index:-1;filter:blur(40px) brightness(.53);background-position:50%;background-size:cover}
+body.saver #ui,body.saver #gallery{display:none!important}
+body.show,body.show *{cursor:auto}
+#ui{position:fixed;bottom:max(4vh,18px,env(safe-area-inset-bottom));left:50%;width:max-content;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 22px);padding:7px 10px 7px 8px;opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .4s,transform .4s,visibility 0s .4s}
+.glass{border:1px solid #fff4d940;border-radius:26px;background:linear-gradient(125deg,#152039ea,#242136ed);box-shadow:0 10px 36px #10173345,inset 0 1px 0 #fff1;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.show #ui,#ui:focus-within{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .23s,transform .23s}
+#ui>*{flex-shrink:0}
+button{color:inherit;appearance:none;font:inherit;background:transparent;border:0;padding:0;cursor:pointer!important;display:flex;align-items:center;justify-content:center;position:relative;outline-offset:3px}
+button *{pointer-events:none}
+button:focus-visible{outline:2px solid #ffd189}
+button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.b{width:40px;height:40px;transition:background .16s;color:#fff8ee;border-radius:50%}
+.b:hover,#choose:hover,#choose[aria-expanded=true]{background:#ffffff19;color:#ffdea0}
+.b:active{background:#ffffff35}
+#shuffle[data-active=true]{background:#eebd691f;color:#ffd084}#shuffle[data-active=true]:before{content:"";width:4px;height:4px;border-radius:4px;background:currentColor;position:absolute;bottom:2px;left:calc(50% - 2px)}
+.b[data-active=true],#time[data-phase="2"]{color:#ffd58b}
+#pause{background:#ffdeaa;color:#49223b}
+#pause:hover{background:#fff1cf}
+#sizeButton span{display:none}
+#sizeButton b{font-weight:inherit}
+@media(max-width:999px){#sizeButton b{display:none}#sizeButton span::first-letter{text-transform:uppercase}}
+@media(min-width:900px){
+ #sizeButton{width:auto;padding:0 12px;gap:7px;border-radius:20px}
+ #sizeButton span{display:block;white-space:nowrap;font-weight:600;font-size:13px}
+}
+#sizeButton[aria-expanded=true]{background:#ffffff19;color:#ffda9d}
+#sizeButton[aria-expanded=true]:after{display:none}
+#sizePanel{position:absolute;bottom:calc(100% + 13px);right:0;width:min(258px,94vw);padding:14px 17px 12px;border-radius:20px;box-sizing:border-box}
+#sizePanel header{display:flex;align-items:center;font-size:14px;gap:12px;font-weight:600}
+#sizePanel output{margin-left:auto;color:#ffda9d;font-variant-numeric:tabular-nums}
+#sizePanel span{display:flex;align-items:center;gap:12px;margin-top:8px}
+#sizePanel input{accent-color:#ffda9d;cursor:pointer;width:100%;margin:0;min-width:0}
+#sizePanel button{font-size:20px;min-width:25px;height:25px;background:#ffffff13;border-radius:50%}
+#sizePanel button:hover{background:#ffffff30}
+#sizePanel #resetSize{background:none;color:#f6dac0;font-size:12px;min-width:auto;height:20px}
+#choose{border-radius:20px;gap:11px;padding:3px 14px 3px 3px;min-width:215px;justify-content:flex-start;text-align:left;transition:background .2s}
+#choose>svg:first-child{width:38px;height:38px;stroke:none}
+#choose>svg:last-child{width:14px;height:14px;margin-left:auto}
+#choose div{display:flex;flex-direction:column;gap:3px;padding-right:2px}
+#choose small{font-size:10px;font-weight:650;line-height:1.12;color:#ffda9d;letter-spacing:1.8px;white-space:nowrap}
+#chapter{font-size:14px;font-weight:550;line-height:1.22;letter-spacing:.1px;white-space:nowrap}
+.bar{margin:0 6px;width:1px;height:24px;background:#ffe8df30}
+button.b:after{content:attr(aria-label);position:absolute;padding:7px 10px;bottom:calc(100% + 17px);left:50%;transform:translate(-50%,4px);border-radius:8px;white-space:nowrap;background:#141c32ef;color:white;font-size:12px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+@media(hover:hover){button.b:hover:after{opacity:1;transform:translate(-50%,0);transition-delay:.38s}}
+#gallery{display:flex;flex-direction:column;padding:21px 22px 23px;position:fixed;bottom:max(calc(4vh + 77px),94px);left:50%;transform:translateX(-50%);width:min(1160px,94vw);max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+#gallery[hidden]{display:none}
+#gallery header{flex:none;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+#gallery h1{font-size:23px;margin:0;font-weight:640;letter-spacing:-.6px}
+#gallery .sub{display:block;font-size:13px;font-weight:450;color:#fff4e8d1;letter-spacing:0;margin:3px 0 0}
+#gallery .welcome{display:none}
+@media(max-width:690px) and (min-height:500px){
+ #gallery .welcome{display:block;margin:0 0 10px 3px;color:#fff4e8d1;font-size:12px}
+ #gallery #tiles{max-height:calc(100dvh - 270px)}
+}
+#groups{margin-left:auto;display:flex;align-items:center;padding:3px;gap:2px;background:#0b152a6e;border-radius:22px}
+#groups button{padding:7px 15px;border-radius:20px;white-space:nowrap;color:#e2e5f2;font-size:13px;font-weight:600}
+#groups button[aria-pressed=true]{color:#52253b;background:#ffdea6}
+#tiles button[hidden]{display:none}
+#tiles{min-height:0;display:grid;position:relative;max-height:calc(100vh - 232px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;padding:3px 8px 4px 3px;overscroll-behavior:contain;grid-template-columns:repeat(5,1fr);gap:14px 12px}
+#tiles button{display:flex;align-items:flex-start;flex-direction:column;gap:6px;border-radius:12px;text-align:left;color:#fff;font-size:13px;font-weight:540}
+#tiles canvas{display:block;width:100%;border-radius:10px;box-shadow:0 0 0 1px #fff3;transition:box-shadow .16s}
+#tiles button:hover canvas,#tiles button[aria-current=true] canvas{box-shadow:0 0 0 2px #ffd596}
+#tiles button:hover,#tiles button[aria-current=true]{color:#ffda9d}
+#tiles em{font-size:10px;color:#c3bada;margin-left:3px;margin-right:8px;font-style:normal;font-variant-numeric:tabular-nums}
+#note{position:fixed;top:6%;opacity:0;transition:.3s;background:#142039e3;padding:10px 20px;font-size:14px;border:1px solid #fff2;border-radius:22px;pointer-events:none}
+#note.lit{opacity:1}
+@media(max-height:810px) and (orientation:landscape){#sizePanel{bottom:calc(100vh - max(4vh,18px,env(safe-area-inset-bottom)) - 107px)}}
+@media(min-width:991px) and (max-height:900px){
+ #gallery{width:min(94vw,clamp(845px,calc(214vh - 648px),1160px));padding:15px 19px}
+ #gallery header{margin-bottom:11px}
+ #tiles{gap:10px;max-height:calc(100vh - 213px)}
+ #tiles button{font-size:12px;gap:4px;min-width:0}
+ #tiles span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:990px){#tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:690px){
+ #choose{min-width:auto;padding:2px}#choose>div,#choose>svg:last-child{display:none}
+ #tiles{grid-template-columns:repeat(3,1fr)}#ui{gap:1px;padding:6px}.bar{margin:0 2px}
+ #gallery .sub{display:none}
+ .b{width:36px;height:36px}
+}
+@media(max-width:480px){#gallery h1{font-size:17px}#groups button{font-size:12px;padding:7px 9px}#gallery header{gap:4px}#tiles{grid-template-columns:repeat(2,1fr)}#gallery{padding:14px}.b{width:34px}}
+@media(max-width:399px){#prev{display:none}.bar{display:none}#ui{padding:5px}}
+@media(max-width:341px){#gallery h1{font-size:15px}#groups button{padding:6px}#ui{gap:0}.b{width:29px;height:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#journal{padding:24px;color:#fff4e0;width:min(648px,94vw);max-height:92dvh;overflow:auto;scrollbar-width:thin;background:linear-gradient(140deg,#17263ff7,#201e3bf7);cursor:auto}
+#journal::backdrop{background:#09132750;backdrop-filter:blur(4px)}
+#journal #closeBook:after{display:none}
+#journal header,.tide,#glimpse{display:flex;align-items:center;gap:12px}
+#journal header{justify-content:space-between;margin-bottom:18px}
+#journal h2{margin:2px 0 0;font:32px Georgia,serif}
+#journal small{display:block;color:#ffce93;font-size:11px;letter-spacing:1.55px;font-weight:650}
+#journal h3{margin:17px 0 10px;font-size:16px;font-weight:600}
+#memories{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#memories>*{display:flex;text-align:left;gap:13px;border:1px solid #fff3da16;border-radius:16px;background:#ffffff09;align-items:center;padding:15px 12px;justify-content:start}
+#memories svg{width:53px;height:53px;stroke:#47243b;stroke-width:1.8;flex:none;stroke-linejoin:round;stroke-linecap:round}
+#memories b{font-size:15px;font-weight:600}#memories span span{display:block;color:#d4d7e5;font-size:13px;line-height:1.42;min-height:38px;margin-block:5px}
+#memories em{display:block;font:600 12px 'Segoe UI',sans-serif;color:#ffd299}
+#glimpse{gap:7px;flex-wrap:wrap}
+#glimpse button{font-size:14px;color:#c2f3f5;border:1px solid #7ad8dd52;border-radius:18px;padding:8px 13px;background:#4689a318}
+#glimpse button:hover,#memories button:hover{background:#fffaf118;border-color:#ffc9857a}
+#journal footer{font-size:12px;line-height:1.45;margin-top:17px;color:#b8c2db}
+.tide{font-size:13px;color:#b2e8eb;margin-top:17px;gap:15px}
+.tide>i{background:#fff1;flex:1;height:5px;border-radius:5px}.tide i i{display:block;height:100%;border-radius:5px;background:#84ddd8}
+@media(min-width:691px) and (max-width:780px){#choose{min-width:auto}#choose>div,#choose>svg:last-child{display:none}}
+@media(max-width:580px){#journal{padding:17px}#memories{grid-template-columns:1fr}#memories>*{padding:10px 12px}#memories span span{min-height:0;margin-block:3px}#journal h2{font-size:27px}}
+@media(max-width:470px){.bar{display:none}.b{width:30px}#ui{gap:0}#choose>svg:first-child{width:30px;height:30px}#choose{gap:0}}
+@media(max-width:356px){#ui{max-width:calc(100vw - 4px)}.b{width:27px!important}}
+#journal [hidden]{display:none!important}
+#journal{width:min(664px,95vw);max-height:min(93dvh,900px);scrollbar-color:#ffc48544 transparent}
+#bookTabs{display:flex;align-items:center;padding:4px;gap:4px;justify-content:space-between;border-radius:22px;background:#0812227c;margin-bottom:16px}
+#bookTabs button{flex:1;padding:8px 7px;font-size:14px;font-weight:600;white-space:nowrap;color:#c9d5ea;border-radius:20px;gap:6px}
+#bookTabs button[aria-pressed=true],#journal .sunbutton{background:#ffdfaa;color:#4b2339}
+#letterCount:not(:empty){font-style:normal;font-size:11px;width:17px;height:17px;border-radius:14px;display:grid;place-items:center;background:#cc674e;color:#fff4ec}
+#journal .intro,#noLetters p,#postThings p{font-size:14px;line-height:1.45;color:#d4deee;margin:5px 0 12px}
+#postThings{display:grid;gap:8px}
+#postThings article{display:flex;gap:18px;padding:13px 15px;align-items:center;border-radius:15px;background:#ffffff08;border:1px solid #fff3da19}
+#postThings canvas{display:block;width:94px;transform:rotate(-5deg);filter:drop-shadow(0 3px 4px #0f122870)}
+#postThings article:nth-child(2) canvas{transform:rotate(5deg)}
+#postThings b{font:22px Georgia,serif}
+#postThings p{margin:4px 0 6px}
+#postThings article>div>div,.moveRow{display:flex;flex-wrap:wrap;column-gap:17px}
+#postThings button,.moveRow button{color:#ffd69c;font-weight:600;font-size:13px;min-height:28px}
+#postThings button:hover,.moveRow button:hover{color:#fff;text-decoration:underline}
+#postcard{display:block;width:100%;height:auto;box-shadow:0 10px 24px #090f2550;border-radius:4px}
+#journal .sunbutton{font-weight:620;font-size:14px;border-radius:28px;padding:10px 17px}
+#journal .sunbutton:hover{background:#ffedc5}
+#noLetters{text-align:center;padding:16px 0 26px}
+#noLetters canvas{display:block;width:min(180px,55vw);margin:0 auto}
+#noLetters h3{font:24px Georgia,serif;margin:14px 0 7px}
+#noLetters p{max-width:385px;margin:6px auto 20px}
+#noLetters button{margin:0 auto}
+.postal{display:flex;align-items:center;gap:5px;margin:14px 0 7px}
+#inscription{display:none}
+@media(max-width:525px){#inscription{display:block;color:#ffdfaa;font:italic 16px/1.35 Georgia,serif;margin:13px 0 0}}
+#cardIndex{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.postal button:disabled{opacity:.28;cursor:default!important}
+#saveCard{margin-left:auto}
+#journal summary{display:inline-block;color:#a8e0df;cursor:pointer;margin-top:8px;font-size:13px}
+#journal summary:before{content:'＋ ';font-weight:bold}
+#journal details[open] summary:before{content:'− '}
+#guide p{margin:8px 0}
+#guide dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:10px 0}
+#guide dt{color:#ffdc9f;font-weight:600}
+#guide dd{margin:0}
+#copyText{margin:5px 0 3px}
+#memory.hasLetter:before{content:"";position:absolute;top:6px;right:5px;border:1.8px solid #382641;background:#ffc476;border-radius:50%;width:7px;height:7px}
+@media(max-width:580px){
+#postThings article{gap:10px;padding:10px}#postThings canvas{width:63px}#postThings b{font-size:19px}
+#postThings p,#journal .intro{font-size:13px}#postThings article>div>div{column-gap:9px}
+#postThings button{font-size:12px}#journal .sunbutton{font-size:12px;padding:9px 12px}#bookTabs button{font-size:13px;padding:7px 4px}
+#cardIndex{font-size:12px}.postal{gap:1px}.postal .b{width:27px}
+}
+@media(max-width:370px){#journal{padding:11px}#bookTabs button{font-size:12px;padding:7px 2px}#bookTabs{gap:0}#letterCount:not(:empty){display:none}#cardIndex{font-size:11px}}
+/* Keep the waterline available on short landscape windows. */
+@media(orientation:landscape) {
+ body.lift #ui{bottom:auto;top:max(5px,env(safe-area-inset-top));padding-block:4px;transform:translateX(-50%)}
+ body.lift #sizePanel{bottom:auto;top:calc(100% + 10px)}
+ body.lift #ui button.b:after{top:calc(100% + 13px);bottom:auto}
+ body.lift #gallery{top:72px;bottom:auto;max-height:calc(100dvh - 82px)}
+ body.lift #tiles{max-height:max(76px,calc(100dvh - 168px))}
+ body.lift #note{top:auto;bottom:6%;pointer-events:none}
+}
+#journal #friendPage h3{font:24px/1.15 Georgia,serif;color:#fff4da;margin:4px 0}
+#friendPage{line-height:1.45}
+#ageLine,#bondStage{text-wrap:balance}
+@media(max-width:380px){#ageLine span{display:none}}
+#friendPage .figures{display:flex;align-items:center;gap:14px;margin:0 0 15px}
+#sumiBadge{width:91px;flex-shrink:0;transform:rotate(-7deg);filter:drop-shadow(0 3px 4px #0f122870)}
+#bondHelp,#albumCaption{color:#dce1f4;font-size:13px;line-height:1.45;margin:4px 0 0}
+.souvenir{margin:5px auto 13px;width:min(100%,520px);box-shadow:0 13px 20px #0003;position:relative}
+.souvenir canvas{width:100%;height:auto;display:block;border-radius:4px}
+.souvenir:before,.souvenir:after{content:'';position:absolute;top:-4px;left:-9px;transform:rotate(-33deg);background:repeating-linear-gradient(90deg,#f6c68ed0,#f6c68ed0 6px,#ffd89dcc 6px,#ffd89dcc 9px);width:60px;height:17px}
+.souvenir:after{left:auto;right:-12px;top:auto;bottom:2px;transform:rotate(-31deg);background:#8adfcda8}
+#albumCaption{font:italic 16px/1.36 Georgia,serif;color:#ffdfaa;text-align:center;display:none}
+#spreads{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin:14px 0 12px}
+#spreads button{border:1px dashed #7b809c;aspect-ratio:1;border-radius:9px;color:#c1cae0;font-size:13px;font-weight:600;min-width:0;padding:0}
+#spreads button.seen{background:#96e3d7;color:#232448;border:1px solid #96e3d7}
+#spreads button[aria-pressed=true]{color:#242443;background:#ffe0a2;outline:2px solid #ffdc9c;outline-offset:1px;z-index:1}
+.friendActions,.moonwalk{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.friendActions button,.moonwalk button{color:#ffdc9f;font-size:14px;font-weight:600;padding:6px 0}
+#previousPrint{margin-left:auto}
+.moonwalk{border-top:1px solid #ffffff24;margin-top:16px;padding-top:10px;font-size:13px;color:#c1cae0}
+.moonwalk button{color:#a6e8ed;font-size:13px}
+@media(max-width:550px){
+ .souvenir:before{left:-6px}.souvenir:after{right:-6px}
+ #albumCaption{display:block}#spreads{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+ .friendActions,.moonwalk{gap:4px 12px}#journal #friendPage h3{font-size:21px}
+ .friendActions button,.moonwalk button{font-size:12px}
+ #sumiBadge{width:60px}#friendPage .figures{gap:8px}
+ #letterCount{display:none!important}
+ #journal #bookTabs{display:grid;grid-template-columns:1fr 1fr;border-radius:18px}
+ #journal #bookTabs button{font-size:13px}
+ #journal #ageLine,#journal #bondStage{letter-spacing:.8px}
+ #friendPage .figures{display:grid;grid-template-columns:52px 1fr;gap:4px 10px}
+ #friendPage .figures>div{display:contents}
+ #sumiBadge{grid-row:1/3;width:52px}
+ #bondHelp{grid-column:1/-1}
+ #bondStage .sep{display:none}
+ #volumeCount{display:block}
+ #volumes{grid-column:1/-1;grid-row:4;justify-self:center;margin:5px 0}
+ #journal #friendPage h3{margin:0}
+}
+#sizePanel{width:min(293px,calc(100vw - 28px));max-height:calc(100dvh - 106px);overflow-y:auto;scrollbar-width:thin}
+#sizePanel[hidden]{display:none}
+#sizePanel .preferences{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px 10px;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff24;font-size:13px;font-weight:600}
+#sizePanel .preferences select{color:#fff3dc;background:#34405c;border:1px solid #ffffff26;border-radius:10px;font:inherit;padding:5px 8px;cursor:pointer;min-width:0}
+#sizePanel .preferences input{justify-self:end;width:18px;height:18px}
+#pauseHint,#ecoText{grid-column:1/-1;color:#cad5eb;font:12px/1.35 'Segoe UI',sans-serif}
+#picnic{border-top:1px solid #ffffff22;margin-top:15px;padding-top:13px}
+#picnic p{margin:4px 0;color:#e3e5f4;font-size:13px}
+#picnic>div:last-child{display:flex;gap:0 18px;flex-wrap:wrap}
+#picnic button{color:#ffdc9f;font-size:13px;font-weight:600;padding:6px 0}
+#picnic button:hover{color:white;text-decoration:underline}
+@media(max-height:810px) and (orientation:landscape){body:not(.lift) #sizePanel{bottom:calc(100% + 10px)}}
+@media(max-width:370px){#sizePanel{right:50%;transform:translateX(50%)}#gallery h1{font-size:15px}}
+@media(max-height:350px) and (orientation:landscape){body.lift #sizePanel{max-height:calc(100dvh - 74px)}}
+</style></head>
+<body>
+<div id="mist"></div>
+<canvas id="stage" width="1920" height="1080" role="img" aria-label="Kohaku the fox spirit, Kani the crab and Sumi the octopus share a tiny island with a cherry tree that changes with the seasons."></canvas>
+<dialog id="journal" class="glass" aria-labelledby="bookTitle">
+<header><div><small id="ageLine"><span>KOHAKU’S ISLAND · </span><bdi id="islandStats"></bdi></small><h2 id="bookTitle">Island Memories</h2></div>
+<button id="closeBook" class="b" aria-label="Close the book"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></svg></button></header>
+<nav id="bookTabs" aria-label="Memory book pages">
+<button data-tab="0" aria-pressed="true" aria-controls="beachPage">Beach</button>
+<button data-tab="1" aria-pressed="false" aria-controls="postPage">Beach Mail</button>
+<button data-tab="2" aria-pressed="false" aria-controls="letterPage">Postcards <i id="letterCount"></i></button>
+<button data-tab="3" aria-pressed="false" aria-controls="friendPage">Friends</button>
+</nav>
+<section id="beachPage">
+<div id="memories">
+<button data-scene="36"><svg viewBox="0 0 60 60"><path fill="#edb66c" d="M5 47L7 25h5v5h5v-5h5V15h5v5h6v-5h5v10h5v5h5v-5h5l2 22z"/><path fill="#a14c44" d="M25 47V37a5 5 0 0 1 10 0v10"/><path d="M30 15V2l14 5-14 3" fill="#ff776a"/><path d="M2 50q6-5 14 0t14 0t14 0t14 0" fill="none" stroke="#81e6e8" stroke-width="3"/></svg><span><b>Kani’s Sandcastle</b><span id="fortText"></span><em>36 · Visit the beach ›</em></span></button>
+<button data-scene="2"><svg viewBox="0 0 60 60"><path fill="#4367a3" d="M12 27H30L32 39Q54 34 50 51H13Z"/><path fill="#f3a965" d="M10 26h22v5H10zM11 49H51V54H11Z"/><path d="M21 25Q23 15 31 12M23 20Q9 21 9 10Q19 11 23 20" fill="#8ece70" stroke="#97cf77"/><g fill="#fa9a9a"><circle cx="32" cy="8" r="6"/><circle cx="39" cy="14" r="6"/><circle cx="28" cy="14" r="6"/></g><circle cx="33" cy="13" r="5" fill="#ffdf73"/></svg><span><b>A Boot in the Sand</b><span id="bootText"></span><em>02 · Go fishing ›</em></span></button>
+<button data-scene="16"><svg viewBox="0 0 60 60"><path d="M6 17L20 27L30 8L40 27L54 17L48 47Q30 54 12 47Z" fill="#ffbf3e"/><path d="M12 42Q30 48 48 42" stroke="#fff499" fill="none" stroke-width="4"/><path d="M30 24L36 33L30 39L24 33Z" fill="#62dfd9"/><g fill="#fff3c1"><circle cx="6" cy="17" r="3.5"/><circle cx="30" cy="8" r="3.5"/><circle cx="54" cy="17" r="3.5"/></g></svg><span><b>The Little Crown</b><span id="royalText"></span><em>16 · Peek inside the shell ›</em></span></button>
+<div><svg viewBox="0 0 60 60"><path fill="#bc673b" d="M8 45Q6 29 28 32C59 25 58 54 35 55Q13 59 8 45"/><path fill="#87cf77" d="M25 34Q-3 30 7 11Q28 11 25 34M26 32Q24 6 50 4Q51 26 26 32"/><path d="M16 20L25 32L42 12" fill="none" stroke="#d8e995"/><circle cx="40" cy="40" r="2"/><circle cx="33" cy="44" r="2"/></svg><span><b>A Tiny Palm Tree</b><span id="palmText"></span><em id="palmAge"></em></span></div>
+</div><div class="tide"><span id="tidetext"></span><i><i id="tidelevel"></i></i></div>
+<h3>Island sightings</h3>
+<div id="glimpse"><button data-guest="whale">A visiting whale</button><button data-guest="aurora">Northern lights</button><button data-guest="meteor">Shooting stars</button><button data-guest="rain">Summer rain</button></div>
+</section>
+<section id="postPage" hidden>
+<p class="intro">Three little treasures can wash up on the beach. Tap one by the water’s edge and see what happens.</p>
+<div id="postThings">
+<article><canvas id="shellStamp" width="216" height="180" aria-hidden="true"></canvas><div><b>The Hermit Crab</b><p id="shellText"></p><div><button data-scene="40">40 · The race</button><button data-scene="41">41 · Hide-and-seek</button></div></div></article>
+<article><canvas id="boatStamp" width="216" height="180" aria-hidden="true"></canvas><div><b>The Paper Boat</b><p id="boatText"></p><div><button data-scene="42">42 · Send a letter</button><button data-scene="43">43 · Read the reply</button></div></div></article>
+<article><canvas id="glowStamp" width="216" height="180" aria-hidden="true"></canvas><div><b>The Starfish</b><p id="glowText"></p><div><button data-scene="44">44 · Sea sparkle</button><button data-scene="45">45 · Festival of lights</button></div></div></article>
+</div>
+</section>
+<section id="letterPage" hidden>
+<div id="noLetters">
+<canvas width="360" height="222" id="envelope" aria-hidden="true"></canvas>
+<h3>Mail from beyond the reef</h3>
+<p>Watch the paper boat sail away. By the end of the story, Kani will have left your first postcard here.</p>
+<button data-scene="42" class="sunbutton">42 · Fold a boat with Kani</button></div>
+<div id="letters" hidden>
+<canvas id="postcard" width="1600" height="1050" role="img"></canvas>
+<p id="inscription" aria-hidden="true"></p><div class="postal"><button class="b" id="older" aria-label="Previous postcard"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><span id="cardIndex" aria-live="polite"></span><button class="b" id="newer" aria-label="Next postcard"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button><button id="saveCard" class="sunbutton">Save postcard</button></div>
+<p class="intro" id="letterHelp"></p></div>
+</section>
+<section id="friendPage" hidden>
+<div class="figures"><canvas id="sumiBadge" width="216" height="184" aria-hidden="true"></canvas>
+<div><button id="volumes" type="button" style="float:right;padding:4px 10px;color:#ffdf9a;background:#304059;border-radius:20px;font-size:13px;font-weight:600">The Reef ↗</button><small id="bondStage"><span id="volumeTitle"></span><span class="sep">　·　</span><span id="volumeCount"></span></small><h3 id="bondTitle"></h3><p id="bondHelp"></p></div></div>
+<div class="souvenir">
+<canvas id="souvenirImage" width="1600" height="1060" role="img"></canvas>
+</div>
+<p id="albumCaption" aria-live="polite"></p>
+<div id="spreads" aria-label="Fifteen memories"></div>
+<div class="friendActions"><button class="sunbutton" data-scene="46" id="revisit"></button>
+<button id="savePrint">Save picture</button><button id="previousPrint" aria-label="Previous memory">‹　Previous</button><button id="nextPrint" aria-label="Next memory">Next　›</button></div>
+<div class="moonwalk"><button id="rituals" title="T · Five little traditions">Little traditions</button><button id="stillReef" title="J · Five quiet moments">At the reef</button><span>After dark</span><button data-guest="lanterns">Glowing jellyfish</button><button data-guest="cometFox">The star fox</button></div>
+</section>
+<aside id="picnic">
+<div><small>THE FOURTH CUP　·　<span id="teaCount"></span></small><p id="welcomeText"></p></div>
+<div><button data-scene="91">91 · The invitation</button><button id="together" title="Y · Five moments together">Time together</button><button data-scene="100">100 · Tea for four</button></div>
+</aside>
+<footer><span id="whereSaved"></span>
+<details id="transfer"><summary>Take your island with you</summary>
+<div class="moveRow"><button id="saveIsland">Save a copy</button><button id="readIsland">Open a copy</button><input id="islandFile" type="file" accept=".json,application/json" hidden></div>
+<p id="copyText" role="status">Save your memories in a small file on this device. It contains no pictures or personal details.</p>
+<div id="importChoice" class="moveRow" hidden><button id="confirmIsland">Use this island</button><button id="cancelIsland">Cancel</button></div>
+</details>
+<details id="guide"><summary>How to explore the island</summary>
+<p>Tap the water or the cherry tree while a story plays. Pick the fox in the toolbar to choose a story. Try number 42, then come back to Postcards for a note from Kani.</p>
+<p>Close the book to use these shortcuts.</p>
+<dl>
+<dt>Space</dt><dd>Pause or play</dd>
+<dt>← / →</dt><dd>Previous or next story</dd>
+<dt>G</dt><dd>Open the gallery</dd>
+<dt>N</dt><dd>Start The Fourth Cup at story 91</dd>
+<dt>L</dt><dd>Switch between story order and Island Life</dd>
+<dt>H</dt><dd>Open Island Memories</dd>
+<dt>V / R / K</dt><dd>Open Sumi’s Scrapbook, The Reef or Kani’s Scrapbook</dd>
+<dt>Y</dt><dd>Spend a quiet moment with the three friends</dd>
+<dt>S</dt><dd>Choose a season, pace, size or energy saver</dd>
+<dt>J / T</dt><dd>Watch a quiet moment at the reef or a little tradition</dd>
+<dt>D / M</dt><dd>Change the lighting or toggle sound</dd>
+<dt>− / + / 0</dt><dd>Change character size or reset it to 30%</dd>
+<dt>F / P</dt><dd>Toggle full screen or save a photo</dd>
+</dl>
+</details></footer>
+</dialog>
+<section id="gallery" class="glass" hidden aria-label="Choose a scene">
+<header><h1>Kohaku’s Island <span class="sub">The picnic starts at 91. Watch a story to the end to leave a trace on the island.</span></h1><div id="groups"><button id="showNew" aria-pressed="false">New · 91–100</button><button id="showAll" aria-pressed="false">All</button></div><button id="close" class="b" aria-label="Close"></button></header>
+<p class="welcome">The picnic starts at 91. Finish a story to leave a trace on the island.</p>
+<div id="tiles"></div></section>
+<nav id="ui" class="glass" aria-label="Playback">
+<button id="choose" aria-controls="gallery" aria-expanded="false" aria-label="Choose a scene (G)">
+<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#633448"/><path d="M5 6Q13 8 17 13Q22 11 27 13Q34 7 39 6L36 22Q40 30 22 38Q4 30 8 22Z" fill="#ff774c"/><path d="M8 11L14 15L10 19ZM36 11L30 15L34 19Z" fill="#701e43"/><path d="M7 25Q15 23 22 30Q29 23 37 25Q34 34 22 38Q9 33 7 25" fill="#fff3d4"/><path d="M12 21L18 23M32 21L26 23M21 31H23" stroke="#432036" stroke-width="2.4"/></svg>
+<div><small>KOHAKU’S ISLAND</small><span id="chapter">Kohaku, Kani &amp; Sumi</span></div>
+<svg viewBox="0 0 20 20"><path d="M5 12l5-5 5 5"/></svg>
+</button>
+<span class="bar"></span>
+<button class="b" id="prev" aria-label="Previous scene (←)"></button>
+<button class="b" id="pause" aria-label="Pause (Space)"></button>
+<button class="b" id="next" aria-label="Next scene (→)"></button>
+<span class="bar"></span>
+<button class="b" id="shuffle" aria-label="Island Life (L)"></button>
+<button class="b" id="time" aria-label="Change lighting (D)"></button>
+<button class="b" id="memory" aria-label="Island Memories (H)" aria-controls="journal" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6C8 3 4 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9h2m-2 4h2M16 9l2-1m-2 5h2"/></svg></button>
+<button class="b" id="sizeButton" aria-label="Size and island settings (S)" aria-expanded="false" aria-controls="sizePanel">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h4m5 0h11M2 12h11m5 0h4M2 19h6m5 0h9"/><circle cx="8.5" cy="5" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="10.5" cy="19" r="2.5"/></svg><span><b>Size &amp; </b>settings</span></button>
+<section id="sizePanel" class="glass" hidden aria-label="Island settings">
+<header><label for="actorRange">Character size</label><output id="sizeValue" for="actorRange">30%</output><button type="button" id="resetSize" aria-label="Reset character size (0)">Reset</button></header>
+<span><button id="smaller" type="button" aria-label="Smaller">−</button><input id="actorRange" type="range" min="20" max="100" step="5" value="30"><button id="larger" type="button" aria-label="Larger">+</button></span>
+<div class="preferences">
+<label for="season">Season</label><select id="season"><option value="auto">Local calendar</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select>
+<label for="pace" title="How often the friends take a break in Island Life">Island Life pace</label><select id="pace" aria-describedby="pauseHint"><option value="quiet">More pauses</option><option value="normal">Balanced</option><option value="lively">More stories</option></select>
+<small id="pauseHint">Choose how often the friends pause between stories in Island Life.</small>
+<label for="eco">Energy saver</label><input id="eco" type="checkbox" aria-describedby="ecoText">
+<small id="ecoText">Energy saver uses a smaller canvas at 20 frames per second.</small>
+</div>
+</section>
+<button class="b" id="mute" aria-label="Unmute (M)"></button>
+<button class="b" id="full" aria-label="Full screen (F)"></button>
+</nav>
+<div id="note" role="status"></div>
+<script>
+'use strict';
+/*__EMBED__*/
+</script>
+</body></html>

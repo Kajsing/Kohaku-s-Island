@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-require('../../src/island.js');
+require('../../archive-09/src/island.js');
 const I=IslandLife,day=864e5,now=Date.now()-day*6;
 const db=new Map,store={getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)};
 const old={schema:5,birth:now,offset:8,seconds:436,stories:18,builds:1,boot:5,crown:60,castle:133};

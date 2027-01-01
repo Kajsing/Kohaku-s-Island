@@ -39,7 +39,7 @@ moment('Doing the Wave',20,()=>{
   save();c.beginPath();c.rect(sx-800,shore-3600,1600,3610);c.clip();
   const py=spot+(1-show)*282+undulate*(1-beach)-147*lift(8.7,11.25)*(+back);
   sumi(sx,py,{lookX:1,mood:arms.some(a=>a>.51)?'laugh':'happy',
-    walk:back?arch(8.71,11.37):0,ripple:arms.slice(1,7),
+    moonRim:.88*r,walk:back?arch(8.71,11.37):0,ripple:arms.slice(1,7),
     reachL:waveMark(sx-30,py,arms[0],-1),reachR:waveMark(sx+30,py,arms[7],1),
     squash:.18*sin(5*t)*r,tilt:-.14*sin(t*2.4)*r},1.22);end();
   if(back)splash(sx,shore,t-8.74,.94);
@@ -58,14 +58,15 @@ moment('Doing the Wave',20,()=>{
 });
 // The lights remember three different silhouettes, even if a high tide
 // has taken the actual dents in the sand. The friends follow them home.
+let tidalWash;
 moment('Three Prints in the Sand',23,()=>{
  const later=env.world?.imprintDays>=2;
- const dy=later?34:0;
+ const dy=later?16:0;
  const x=roamX(688),y=roamY(836-dy),kx=roamX(1014),ky=roamY(832-dy);
  const sx=roamX(1251+nearCamera()*169),sy=roamY(819-dy);
- const ash=gate(later?.63:8.36,later?22.81:17.3,1.7);
- const colour=later?'#edffff':'#ca7c49';
- const hue=later?'#339ded97':'#94274656';
+ const ash=gate(later?.63:7.95,later?22.81:18.49,1.3);
+ const colour=later?'#edffff':'#ffe19a';
+ const hue=later?'#339ded97':'#682b4a9e';
  function dent(px,py,a,id){
    save(px,py,0,a);c.globalAlpha*=ash;
    if(later)glow(0,0,id?179:392,'#23ffff',.67);
@@ -83,14 +84,14 @@ moment('Three Prints in the Sand',23,()=>{
    end()
  }
  if(ash){dent(x,y,1,0);dent(kx,ky,1,1);dent(sx,sy,1,2)}
- const water=later?0:gate(14.5,19.65,2.17);
+ const water=later?0:gate(15.71,20.69,2.18);
  if(water>0){
     worldSpace();save();c.globalAlpha*=water;
     // Each new tongue of water curls back along the shape of the beach.
     const edge=x=>{
       const curve=(x-955)/708;
       const lip=(env.panorama?951:905)-(env.panorama?91:48)*curve*curve;
-      const cap=20+104*water+7*sin(x*.016+t*2)+4*sin(.057*x+t*4)+1.4*cos(.15*x-5*t);
+      const cap=20+111*water+7*sin(x*.016+t*2)+4*sin(.057*x+t*4)+1.4*cos(.15*x-5*t);
       return lip+7-cap*smooth((x-258)/354)*smooth((1596-x)/288)
     };
     const p=new Path2D(),sea=new Path2D();let j=0;
@@ -103,11 +104,27 @@ moment('Three Prints in the Sand',23,()=>{
       const weight=smooth((x-256)/295)*smooth((1596-x)/282);
       sea.lineTo(x,edge(x)+(1014-edge(x))*weight)
     }
-    const g=c.createLinearGradient(0,766,0,env.panorama?1045:1004);
-    g.addColorStop(0,'#52dedbd0');g.addColorStop(.31,'#258db5ed');g.addColorStop(.56,'#095189fc');g.addColorStop(.77,'#13507ba0');g.addColorStop(1,'#2273a200');
     const foam=c.createLinearGradient(256,0,1596,0);
     for(const [f,v] of [[0,'#e5ffff00'],[.11,'#ddffff57'],[.28,'#f4fff8ef'],[.62,'#feffff'],[.85,'#d7ffff92'],[1,'#e2ffff00']])foam.addColorStop(f,v);
-    c.fillStyle=g;c.fill(sea);line(p,foam,2.4);
+    // Fade the wash independently at both banks. Masking the actor
+    // canvas here would erase the three impressions along with the wave.
+    const soft=tidalWash??=(typeof OffscreenCanvas==='function'?new OffscreenCanvas(1360,366):
+      Object.assign(document.createElement('canvas'),{width:1360,height:366}));
+    const surf=soft.getContext('2d');
+    surf.setTransform(1,0,0,1,-247,-724);
+    surf.clearRect(247,724,1360,366);
+    const depth=surf.createLinearGradient(0,766,0,env.panorama?1045:1004);
+    for(const [a,b] of [[0,'#83f5f4b8'],[.32,'#339cc5e5'],[.56,'#095189e1'],[.71,'#13507b79'],[1,'#2273a200']])depth.addColorStop(a,b);
+    surf.fillStyle=depth;surf.fill(sea);
+    const opacity=surf.createLinearGradient(256,0,1596,0);
+    for(const [a,b] of [[0,'#fff0'],[.12,'#fff2'],[.27,'#fff'],[.72,'#fff'],[.86,'#fff3'],[1,'#fff0']])opacity.addColorStop(a,b);
+    surf.save();surf.globalCompositeOperation='destination-in';surf.fillStyle=opacity;
+    surf.fillRect(247,724,1360,366);surf.restore();
+    c.drawImage(soft,247,724);line(p,foam,3.8);
+    for(let i=0;i<8;i++){
+      const n=521+140*i+15*sin(u*1.1+i);
+      shimmer(n,edge(n)+3,.51+.43*sin(t*4.4+i*3.1),29)
+    }
     save();c.globalAlpha*=.25;line(p,foam,8);end();
     save();c.clip(sea);
     for(let i=0;i<174;i++){
@@ -123,9 +140,11 @@ moment('Three Prints in the Sand',23,()=>{
     }
     end();end()
  }
- const fox=later?ease(8.07,12.97):1-ease(9.73,13.87),drop=later?ease(12.01,13.86)-.24*ease(20.21,21.02)-.76*ease(21.57,22.94):gate(.65,10.88,1.49);
+ const retreat=.24*ease(9.73,11.16)+.42*ease(11.18,12.46)+.34*ease(12.56,13.87);
+ const fox=later?ease(8.07,12.97):1-retreat,drop=later?ease(12.01,13.86)-.24*ease(20.21,21.02)-.76*ease(21.57,22.94):gate(.65,10.88,1.49);
  const foxX=lerp(roamX(361),x,fox);
- const nap=napKohaku(foxX,y-(1-fox)*281,{rise:1-drop,roll:later?.38*gate(20.26,22.05,.64):0,walk:later?gate(8.1,12.72,.87):gate(10.85,13.79,.63),step:fox*24,
+ const nap=napKohaku(foxX,y-(1-fox)*281,{rise:1-drop,roll:later?.38*gate(20.26,22.05,.64):0,walk:later?gate(8.1,12.72,.87):gate(10.45,13.79,.57),step:later?fox*24:(foxX-x)*PI/105,
+    lockFeet:later?0:gate(10.48,13.82,.47),stride:105,lean:later?0:-.19*gate(10.29,13.84,.5),
     mood:drop>.48?'sleep':later&&t<7?'curious':'happy',listen:arch(4.12,6.12)});
  const open=later?ease(3.2,6.36):1-ease(10.7,14.01);
  const drift=later?ease(6.7,11.09):1-ease(10.79,14.41);
@@ -179,8 +198,10 @@ function mindFox(id,x,y,beat,scene){
    o.lean=.17*cos(2*t);o.mood=high>.43?'pout':'happy';
    paint=p=>blossom(p.head[0]+87*sin(2.42*t),p.head[1]+87*cos(2.42*t),f*.73,t)
  }else if(id===4){ // Try walking sideways like Kani.
-   o.lead='surprise';o.near='out';o.pivot=f;o.front=f;o.lookX=v;
-   o.walk=f*.65;o.step=2.2*t;o.bend=65*f;o.lean=.13*v*f;o.sway=49*f*v;o.mood='smug'
+   const duet=scene===117?gate(10.27,15.78,1.12):0;
+   o.lead=mixArm('surprise','out',duet);o.near='out';o.pivot=f;o.front=f+.71*duet;o.lookX=lerp(v,.91,duet);
+   o.walk=f*.65;o.step=2.2*t;o.bend=65*f;o.lean=.13*v*f+.27*duet;o.sway=49*f*v;
+   o.tilt+=.24*duet;o.mood=duet>.37?'happy':'smug'
  }else if(id===5){ // Tail swats her cheek as she nods off.
    o.rest=f;o.cuddle=f;o.mood=win(4.62,5.57)?'surprised':f>.7?'sleep':'neutral';
    o.wag=[0,.23*f,.52*lift(3.81,5.1)];o.jump=37*lift(4.58,5.16);
@@ -249,29 +270,51 @@ function mindFox(id,x,y,beat,scene){
  const notice=id===3?gate(13.71,17.92,.74):0; const peek=beat+notice; o.lookX=lerp(o.lookX??.4,.94,peek);o.listen=max(o.listen||0,peek);o.tilt-=.13*peek;
  if(peek>.6)o.mood='curious';
  if(notice){o.tilt+=.38*notice;o.lean+=.17*notice;o.lookY=.81*notice;if(notice>.9)o.mood='happy'}
- const p=girl(o,x,y);paint(p)
+ if(id===0&&scene===117){
+   const royalBow=lift(12.77,14.95);
+   o.lean=.53*royalBow;o.tilt=.24*royalBow;o.bend=22*royalBow;
+   o.lead=mixArm(o.lead,'tea',royalBow);o.lookY=.8*royalBow;
+   if(royalBow>.45)o.mood='shy'
+ }
+ const p=girl(o,x,y);
+ if(id===8)glow(p.head[0]+37,p.head[1]+16,196,'#ffc075',.46*gate(1.34,8.36,.71));
+ if(id===9)glow(p.lead[0],p.lead[1]-21,85,'#d7eaff',.57*f);
+ paint(p)
 }
 function mindKani(id,x,y,wait,duetX){
  const f=gate(4.53,13.95,1.18),z=5*t,b=sin(z),v=gate(7.5,11.44,.68);
  let dx=0,dy=0,art=()=>{},sand=0;
  const o={direction:-1,mood:'normal',wave:wait,glance:wait};
  if(id===0){ // Polish the crown. The glint makes him blink.
-   const answer=gate(13,17.26,.39),polished=gate(4.53,18.43,.93);
+   const answer=gate(13,17.26,.39),polished=gate(3.92,18.82,.79);
+   const sidle=gate(12.79,18.32,1.41);
+   x+=min(274,94/actorSize)*sidle;
+   o.walk=gate(12.79,14.2,.36)+gate(16.91,18.32,.36);
    o.lift=f;o.mood=v>.51?'sleep':'happy';
    o.wave=answer*(.5-.5*cos(2*PI*(t-9.16)*9/7.8));o.direction=t<13?-1:1;
    o.glance=1.36*answer;
-   art=()=>{globalThis.wearKaniCrown(x,y-121,1.13*polished,.17*b*f);
+   art=()=>{globalThis.wearKaniCrown(x,y-139,1.21*polished,.17*b*f);
      save(x+59*sin(9*t),y-136+22*b,.29*b,f);
      path('M-32 -22Q3 -34 42 -11L21 23L-33 10Z','#9ae3ff',ink,3);end();
      shimmer(x+41,y-177,arch(11.02,12.41),117);shimmer(x-7,y-166,arch(16.48,17.68),123)}
  }else if(id===1){ // One claw counts pebbles, then loses the count.
-   o.grip={x:51+24*sin(2*t),y:-9-17*b,amount:f};o.glance=1.6*sin(2*t);o.mood=win(10.2,12)?'surprised':'normal';
-   art=()=>{for(let i=0;i<5;i++)e(x-103+i*54,y+41,23*f,13*f,i%2?azure:cream,ink,3)}
+   const count=phase(5.71,11.31)*5,index=min(4,floor(count)),tap=sin(PI*fract(count));
+   const march=gate(4.5,13.95,1.12);
+   dx=lerp(-185,35,count/5)*march;o.walk=.82*march*(1-tap);
+   o.balance={x:59,y:-36+39*tap,f};o.glance=1.6;o.mood=win(10.2,12)?'surprised':'normal';
+   art=()=>{for(let i=0;i<5;i++){
+     const roll=i===index?tap:0;
+     e(x-103+i*54+12*roll,y+14-6*roll,23*f,13*f,i%2?azure:cream,ink,3,.38*roll)
+   }}
  }else if(id===2){ // Halfway through a shuffle, he falls asleep.
    dx=f*82*sin(2*min(t,8.28));o.walk=f*(1-v);o.mood=v>.44?'sleep':'sly';dy=9*v;
    art=()=>{const r=fract(t*.74);e(x+76,y-104-r*98,23*v*sin(PI*r),21*v*sin(PI*r),'#88dcee8c',cream,3)}
  }else if(id===3){ // Fan sand away with a leaf.
-   o.wave=f;art=()=>{save(x-73,y-94,.43*b,f);path('M0 0Q-66 -84 -17 -146Q61 -123 0 0Z','#81e054',ink,5);line('M0 4L-11 -128','#427540',4);end()}
+   const drop=ease(10.72,11.68),answer=gate(11.62,16.98,.8);
+   o.wave=f*(1-drop);o.direction=drop>.61?1:-1;o.glance=1.42*drop;
+   o.lift=answer*(.79+.21*sin(5.71*t));o.mood=answer>.4?'happy':'normal';
+   dy=-44*lift(12.79,13.42)-52*lift(14.1,14.85);
+   art=()=>{save(x-73-77*drop,y-94+101*drop,.43*b*(1-drop)-1.44*drop,f);path('M0 0Q-66 -84 -17 -146Q61 -123 0 0Z','#81e054',ink,5);line('M0 4L-11 -128','#427540',4);end()}
  }else if(id===4){ // Creep up on a wayward crumb.
    dx=f*(72+105*v);o.walk=f*(1-.79*v);dy=-47*lift(9.46,10.06);o.mood='sly';o.direction=1;
    art=()=>dot(x+231,y-15,19*f*(1-ease(9.78,10.18)),gold,ink,4)
@@ -287,14 +330,14 @@ function mindKani(id,x,y,wait,duetX){
    art=()=>{
      const point=lerp(x-61,x+63,cue),h=y-87+41*rest;
      save(point,h,lerp(lerp(b*.46,-1.34,rest),1.9+.43*rest,cue),f);
-     line('M0 5L-63 -114',cream,8);glow(-63,-114,85,'#ffe05c',.97-.48*rest);dot(-63,-114,19,gold);dot(-64,-115,8,cream);end();
+     line('M0 5L-63 -114',ink,15);line('M0 5L-63 -114',cream,7);line('M0 5L-21 -35','#743237',12);glow(-63,-114,85,'#ffe05c',.97-.48*rest);dot(-63,-114,19,gold);dot(-64,-115,8,cream);end();
      if(!duetX||!win(10.25,11.89))return;
      // A stray glint arcs over the little audience. She ducks and peeks.
      for(let i=3;i>=0;i--){
        const q=phase(10.25+i*.042,11.74+i*.042),s=(1-i*.22)*gate(10.25+i*.042,11.74+i*.042,.15);
        const xx=lerp(x+189,duetX+189,q),yy=lerp(y-110,y-168,q)-128*sin(PI*q);
        if(i===0)glow(xx,yy,85*s,'#ffb31e',.81*s);
-       if(s>0)dot(xx,yy,19*s,i?gold:cream)
+       if(s>0)dot(xx,yy,21*s,i?'#fa761e':cream,'#91353c',4*s)
      }
    }
  }else if(id===7){ // Dig two small cooling holes.
@@ -303,7 +346,7 @@ function mindKani(id,x,y,wait,duetX){
      const sink=gate(13.13,15.88,.46),wink=gate(15.91,17.92,.34);
      if(t>12.85){o.direction=1;o.glance=1.3;o.wave=wink;o.lift=max(.85*wink,o.lift)}
      if(sink>.001){
-       sand=sink;dy+=147*sink-86*gate(14.11,14.95,.32);o.shadow=false;
+       sand=sink;dy+=147*sink-86*gate(14.11,15.78,.41);o.shadow=false;
        e(x,y+3,119*sink,17*sink,'#813a3455');
        c.save();c.beginPath();c.rect(x-350,y-690,700,696);c.clip();
      }
@@ -335,25 +378,42 @@ function mindSumi(id,x,y){
    pose.rippleCurl=sin(PI*fract(pos))*1.12;pose.lookX=n<4?-1:1;
    pose.reachL=waveMark(x,y,beat(0)+beat(8),-1);pose.reachR=waveMark(x,y,beat(7),1);
    paint=()=>{for(let j=0;j<=n;j++){
-     const px=x-136+j*39,py=y-247-38*sin(PI*j/7);
+     const px=x-193+j*45,py=y-258-36*sin(PI*j/7);
      glow(px,py,42*f,'#ffb314',j===n?.93:.54);
      dot(px,py,(j===n?18:14)*f,'#ffb01c',ink,3);dot(px,py-2,7*f,'#fffdae');
      if(j===n)shimmer(px,py,Math.sin(PI*fract(pos))*f,131)
    }}
  }else if(id===1){ // Draw a fox face in the wet sand.
-   const z=phase(9.45,14.4),a=x-215+147*cos(TAU*z),b=y-98+54*sin(TAU*z);
-   pose.reachL=[lerp(x-87,a,f),lerp(y-60,b,f)];pose.lookY=.95;
+   // The fingertip is also the growing end of the line. Two small
+   // peaks make the ears. Sumi adds the eyes with two distinct taps.
+   // Sumi smooths a place for the drawing with two strokes before Kohaku spots the flower.
+   const sweep=gate(.37,4.59,.66),px=x-151+89*sin(3.2*t);
+   const z=phase(9.52,14.48),tip=v=>{
+     const angle=TAU*v;
+     const ear=max(0,1-abs(v-.636)/.044,1-abs(v-.864)/.044);
+     return [x-215+147*cos(angle),y-98+54*sin(angle)-54*ear]
+   };
+   const eye1=gate(14.48,15.54,.46),eye2=gate(15.54,16.87,.51);
+   const [a,b]=tip(z);
+   const pen=[a-198*eye1-96*eye2,b-2*(eye1+eye2)-38*sin(PI*(eye1+eye2))];
+   const draw=gate(8.66,17.14,.86);
+   dx=-59*draw*(1-cos(TAU*z));pose.tilt=-.21*draw;pose.lookX=-.9;
+   pose.reachL=[lerp(lerp(x-87,px,sweep),pen[0],draw),lerp(y-60+55*sweep,pen[1],draw)];pose.lookY=.95;
+   if(sweep)paint=()=>{for(let j=0;j<14;j++){
+     const v=fract(j/14+t*1.35);
+     dot(px-84*v*cos(3.2*t),y+9-(17+42*seed(j))*sin(PI*v),sweep*(9-6*v),j%2?cream:gold)
+   }};
    under=()=>{
      const shine=gate(13,18.51,.59),hold=1-ease(17.99,18.38);
      if(!z)return;
      save();c.globalAlpha*=hold;
      glow(x-215,y-99,215,'#96fcff',.37*shine);
-     const q=new Path2D();q.ellipse(x-215,y-98,147,54,0,0,TAU*z);
-     const ears='M'+(x-326)+' '+(y-139)+'l12 -43 43 33m110 0 35 -34 13 44';
-     line(q,'#70364b',10);if(z>.8)line(ears,'#70364b',10);
-     if(z>.8)for(const i of [-1,1])dot(x-215+i*51,y-99,11,ink);
-     c.translate(0,-6);c.globalAlpha*=.85*shine;
-     line(q,cream,6);if(z>.8)line(ears,cream,6);end();
+     const q=new Path2D();q.moveTo(...tip(0));
+     for(let j=1;j<z*128;j++)q.lineTo(...tip(j/128));q.lineTo(...tip(z));
+     line(q,'#70364b',10);
+     dot(x-266,y-99,12*ease(14.91,15.07),ink);
+     dot(x-164,y-99,12*ease(16.03,16.18),ink);
+     c.translate(0,-6);c.globalAlpha*=.85*shine;line(q,cream,6);end();
      // A tongue of foam washes the drawing away, behind Sumi's arms.
      const tide=gate(17.16,18.97,.78);
      if(tide){
@@ -369,14 +429,22 @@ function mindSumi(id,x,y){
        w.addColorStop(0,'#e1fffed4');w.addColorStop(.24,'#42dce5b5');w.addColorStop(1,'#08c7ea00');
        const foam=c.createLinearGradient(-407,0,407,0);
        for(const [a,b] of [[0,'#83ecf900'],[.21,'#adffff8c'],[.43,'#eaffffda'],[.68,'#edffffc4'],[.84,'#afffff63'],[1,'#adffff00']])foam.addColorStop(a,b);
-       path(edge+'Z',w);line(edge,foam,4);
+       path(edge+'Z',w);line(edge,foam,8);
+       for(let j=0;j<82;j++){
+         const v=(j-41)/48,h=Math.cos(v*PI*.5)**3,top=-295+9*sin(31*v-8*t)+6*sin(55*v+7*t)+13*cos(13*v+3*t);
+         e(v*418,top*h+7+6*sin(5*t+j),4+seed(j)*4,6+seed(j+7)*8,null,foam,2.4)
+       }
        for(let j=0;j<21;j++)dot(-92+seed(j+19)*185,seed(j)*92-231+12*sin(5*t+j),1.2+3.1*seed(j+24),'#f1ffffd9');
        end()
      }
    }
  }else if(id===2){ // Juggle three bubbles.
    pose.wave=f;pose.lookY=-.91;pose.squash=.22*r*f;
-   paint=()=>{for(let j=0;j<3;j++){const v=TAU*(j/3+.39*t);const d=j===0?gate(9.54,14.71,1.45):0;const bx=lerp(x+139*cos(v),roamX(887),d),by=lerp(y-172-173*abs(sin(v)),y-144-177*arch(10.86,14.71),d);e(bx,by,(26+16*d)*f,(26+16*d)*f,'#5fe7ff88',cream,4);if(d)dot(bx-13,by-17,9*d,cream)}}
+   paint=()=>{for(let j=0;j<3;j++){const v=TAU*(j/3+.39*t);const d=j===0?gate(9.54,14.71,1.45):0;const bx=lerp(x+139*cos(v),roamX(887),d),by=lerp(y-172-173*abs(sin(v)),y-144-177*arch(10.86,14.71),d);const size=(26+16*d)*f;
+     if(!size)continue;
+     save(bx,by,0,size/26);
+     e(0,0,26,26,'#5fe7ff9a','#385d95',5);
+     line('M-21 -9Q-14 -26 6 -22','#ffe571',6);dot(14,-15,4,cream);end()}}
  }else if(id===3){ // A pink flower masquerades as an umbrella.
    pose.hold=f;pose.mood=g>.5?'shy':'happy';
    paint=()=>blossom(x+19*r,y-172+37*r,2.4*f,.7*t)
@@ -400,11 +468,14 @@ function mindSumi(id,x,y){
    const offer=ease(8.66,9.96),don=ease(10.49,11.67),letGo=ease(11.71,12.67);
    const swing=offer*(1-don),reach=offer*(1-letGo),tilt=.32*r*don;
    pose.wave=f;pose.mood=don>.83?'shy':'happy';pose.lookX=lerp(-1,1,swing);pose.lookY=-.8*reach;
-   pose.reachR=[x+111+67*swing-75*reach*don,y-75-146*swing-122*reach*don-61*arch(10.49,11.67)];
+   pose.reachL=[x-111-67*swing+75*reach*don,y-75-146*swing-122*reach*don-61*arch(10.49,11.67)];
+   pose.lookX=-.91*swing;
    paint=p=>{
      const seat=ease(11.29,11.7);
-     save(lerp(p.right[0],p.top[0],seat),lerp(p.right[1]-18,p.top[1],seat),tilt,1.3*f);
-     strandpost.shell(c,0,17,.4,u,.29);line('M-29 -2Q-22 -31 2 -25M-19 6Q-8 -18 6 -14',cream,5);end()
+     save(lerp(p.left[0],p.top[0]-13,seat),lerp(p.left[1]-18,p.top[1],seat),tilt-.21*seat,1.3*f);
+     path('M-48 5Q-55 -41 -18 -54Q23 -69 44 -25L66 2Q17 18 -48 5Z',cream,ink,5);
+     line('M-35 3C-53 -48 29 -68 29 -19Q25 4 2 -4Q-14 -13 -1 -26Q9 -31 13 -21','#e7a458',8);
+     line('M-46 6Q11 17 64 1','#f5b88b',6);end()
    }
  }
  under();shade(x,y,88);const p=sumi(x+dx,y+dy,pose,1.16);paint(p)
@@ -414,11 +485,20 @@ for(const [id,title] of ['Just Five Minutes','Just Like You'].entries())moment(t
  // The clock is sampled just once per story. A hot day prompts a hair tie.
  const n=floor(((w.sec??u)-t+.1)/19),later=!!(w.rituals&(4<<id));
  const home=max(0,w.nestDays||0),shift=later?(n+home+1)%10:0;
- const a=roamX(672-142*nearCamera()),b=roamX(984),d=roamX(1318+147*nearCamera());
+ const a=roamX(672-142*nearCamera()),b=roamX(984),d=roamX(1396+178*nearCamera());
  const low=roamY(810),listen=gate(9.4,11.7,.6);
- mindFox((shift+id*4)%10,a,low,listen,107+id);
- mindKani((shift*3+id*5)%10,b,low,listen,[3,4].includes((shift*7+id)%10)?d:0);
- mindSumi((shift*7+id*1)%10,d-((shift*7+id)%10===2?96*(1-nearCamera())/actorSize:0),low+27)
+ const tentacles=(shift*7+id)%10;
+ // On repeat visits, let Sumi start the game. Keep duets, borrowed props
+ // and the tide on their shared clock. Each solo still plays at full speed.
+ const swap=!id&&(shift===5||shift===6);
+ const earlier=!id&&shift===3;
+ const play=(offset,fn)=>{
+   const age=t;
+   try{t=clamp((age+offset)/19)*19;fn()}finally{t=age}
+ };
+ play(swap?-8.16:earlier?-2.01:0,()=>mindFox((shift+id*4)%10,a,low,listen,117+id));
+ mindKani((shift*3+id*5)%10,b,low,listen,[3,4].includes(tentacles)?d:0);
+ play(swap?8.13:0,()=>mindSumi(tentacles,d-(tentacles===2?268*(1-nearCamera())/actorSize:0),low+27))
 });
 moment('A Light in the Window',19,()=>{
  const sleep=env.source>=75&&env.source<85;

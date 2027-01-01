@@ -123,6 +123,7 @@ extra(81,'The Great Crab Race',26,()=>{
   beachDust(toyX,toyY,t<10.14?1:-1,gate(5.37,12.67)+gate(17,20.45));
   const lit=1-gate(12.55,16.97,.24);
   const wet=gate(8.63,11.76,.73);
+  seaLace(lerp(turn-59/actorSize,stuck,ease(9.71,12.61)),front-37-19/actorSize,269,gate(7.81,12.45,.82),92);
   if(wet){
     for(let i=0;i<24;i++){
       const side=i%2?1:-1,f=fract(t*1.73+seed(i+8)),k=seed(i+82);
@@ -290,7 +291,12 @@ extra(82,'Sea Sparkle Disco',25,()=>{
     dance,walk:gate(.1,2.29)+lead+.6*pair,rim:.4+.59*dance,
     mood:pick([0,'normal'],[2.26,'surprised'],[5.18,'happy'],[10.31,'sly'],[13.56,'happy'],[17.68,'surprised'],[19.03,'sleep'],[21.32,'sly']),
     balance:{x:50,y:-79,f:touch}},kx,ky,s);
-  if(touch)star(kx+52*s,ky-88*s,25*touch,cream,.17*t);
+  if(dance>.01){
+    glow(...pose.reachR,108,teal,.68*dance);
+    glow(...pose.reachL,122,rose,.63*dance);
+    star(...pose.reachR,18*pair,ice,beat)
+  }
+  if(touch)star(kx+52*s,ky-88*s,48*touch,cream,.17*t);
   seaPearl(...lamp,(.29+.76*(toss-stop))*(1-.18*z)*light,t*1.39);
   shock(fox.head[0]+71,fox.head[1]-59,17.74,1,1.27);
   if(after>.001){
@@ -348,16 +354,16 @@ extra(83,'Kani’s Secret Kingdom',26,()=>{
   const retrieve=gate(15.23,21.27,.63),turn=ease(19.65,20.47);
   const pivot=gate(18.86,21.82,.74);
   const step=gate(.37,3.8,.4)+gate(6.39,8.1,.37)+gate(8.43,11.67,.43)+gate(13.24,14.4)+gate(16.37,18.43,.44)+gate(20.64,21.86)+gate(21.86,24.54,.56);
-  const ax=key([0,947],[3.86,1123],[6.38,1123],[8.11,924],[8.42,924],[11.68,1168],[13.2,1168],[14.43,1194],[16.36,1194],[18.48,1103],[20.6,1103],[21.91,1220],[24.57,1034]);
-  const ay=key([0,805],[3.86,794],[6.52,794],[8.1,810],[11.69,748],[13.2,748],[14.4,760],[16.39,760],[18.54,796],[20.63,796],[21.81,730],[24.49,802]);
+  const ax=key([0,947],[3.86,1123],[6.38,1123],[8.11,924],[8.42,924],[11.68,1168],[12.35,1236],[12.61,1236],[13.41,1174],[14.43,1153],[16.36,1153],[18.48,1103],[20.6,1103],[21.91,1220],[24.57,1034]);
+  const ay=key([0,805],[3.86,794],[6.52,794],[8.1,810],[11.69,748],[12.35,734],[12.61,734],[13.41,805],[14.4,810],[16.39,810],[18.54,796],[20.63,796],[21.81,730],[24.49,802]);
   const march=gate(6.46,8.19,.31)+gate(8.54,11.55,.29);
   const rejoice=kiss(5.56,6.37)+kiss(20.74,21.52)+kiss(23.4,24.14);
   const nod=arch(4.29,5.87)+arch(23.73,24.97);
-  const jump=kiss(12.43,13.11)+.53*kiss(14.55,15.17);
+  const jump=.49*kiss(11.76,12.35)+kiss(12.53,13.41)+.31*kiss(13.41,13.78)+.43*kiss(14.55,15.17);
   const kx=islandX(lerp(ax,1067+(ax-924)*.37,z))-61*jump;
   const floorK=islandY(ay)+38*z;
   const ky=floorK-108*jump-91*rejoice-23*march*abs(sin(t*8));
-  const sx=islandX(key([0,1404],[1.81,1388],[3.91,1224],[5.16,1224],[7.71,1398],[14.54,1398],[16.38,1313],[18.86,1397],[22.24,1397],[24.61,1322]))+71*z;
+  const sx=islandX(key([0,1404],[1.81,1388],[3.91,1224],[5.16,1224],[7.71,1398],[14.54,1398],[16.38,1382],[18.86,1397],[22.24,1397],[24.61,1322]))+71*z;
   const sy=islandY(key([0,773],[1.16,711],[3.93,782],[6.03,782],[7.71,773],[15.28,773],[16.54,770],[19.71,747],[23.25,747],[25.13,814]))+59*z;
   const chatter=gate(5.89,11.54,.56);
   const bow=arch(4.29,5.87)+arch(23.73,24.97);
@@ -380,16 +386,18 @@ extra(83,'Kani’s Secret Kingdom',26,()=>{
   crownStandard(islandX(1471)+112*z,islandY(801),royal*(1-.39*z),-1,blow);
   const remove=ease(1.3,4.97),hang=ease(21.68,23.21);
   const crownSize=lerp(.243/actorSize,.79*s,remove-hang);
-  const tilt=.16*(1-remove+hang)+.13*sin(5*t)*march+.34*jump-.21*nod-.46*arch(14.81,15.86);
+  const rattle=gate(12.37,14.61,.39);
+  const tilt=.16*(1-remove+hang)+.13*sin(5*t)*march+.34*jump-.21*nod-.46*arch(14.81,15.86)+.42*rattle*sin(14*(t-12.37));
   const top=[kx,ky-(75*s-8*nod)-18*arch(4.65,5.11)];
   const crown=tween(peg,top,remove-hang);
-  crown[1]-=202*kiss(1.3,4.97)+217*kiss(21.68,23.21);
+  crown[1]-=202*kiss(1.3,4.97)+217*kiss(21.68,23.21)+64*kiss(12.39,13.13)+22*kiss(13.13,13.58);
   const at=[crown[0]+37*crownSize,crown[1]-27*crownSize];
   const glimpse=gate(15.06,22.17,.38),toSumi=ease(15.25,16.59),toLock=ease(17.37,19.61),back=ease(20.58,21.55);
   const hinge=PI*turn;
   const keyScale=r*(1.68-.45*z),tipRadius=111*keyScale;
 
-  const resting=[sx-139*h,sy-161*h];
+  const display=gate(15.49,18.64,.86);
+  const resting=tween([sx-139*h,sy-161*h],[islandX(1288)+32*z,islandY(790)+18*z],display);
   const gripPoint=[lock[0]+tipRadius*(1-.49*pivot),lock[1]];
   const keyRing=tween(tween(tween(at,resting,toSumi),gripPoint,toLock),at,back);
   keyRing[1]-=217*kiss(15.25,16.59)+123*kiss(17.37,19.61)+153*kiss(20.58,21.55);
@@ -423,6 +431,8 @@ extra(83,'Kani’s Secret Kingdom',26,()=>{
   }
   windup(4.73,5.74,...top,1.31);
   shock(lock[0],lock[1]-64,12.41,1,1.43);
+  const bump=arch(12.35,12.91);
+  if(bump)star(lock[0]-19,lock[1]-69,52*bump,'#fff6b8',t);
   shock(fox.head[0]+132,fox.head[1]-59,12.66,1,.76);
   doubt(kx-63,ky-156*s,13.5,true);
   windup(15.14,16.13,...at,1.14);windup(20.32,21.06,...lock,.97);

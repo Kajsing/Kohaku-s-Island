@@ -10,7 +10,7 @@ function draw(c,time,o,index,age,reefOnly=false){
  const room=(start,end)=>o.trip?0:ease((age-start)/1.6)*ease((end-age)/1.45);
  const tiles=index===30?room(.7,18.96):0;
  const pan=index===33?room(11.9,19.65):0;
- const castlePlay=index===50?room(.05,23.5):index===17?room(.04,23.96):index===16?room(.75,18.75):0;
+ const castlePlay=index===98?room(.05,32):index===120?room(.05,20.87):index===124?room(.05,23.89):index===122?room(.05,18.9):index===50?room(.05,23.5):index===17?room(.04,23.96):index===16?room(.75,18.75):0;
  const scale=Math.min(.57,o.actorScale),sway=sin(time*2.7)*.043+sin(time*.88)*.085+(w.breeze-.5)*.24;
  c.save();c.lineCap=c.lineJoin='round';
  const shape=(d,f,b=ink,width=3)=>{
@@ -83,15 +83,15 @@ function draw(c,time,o,index,age,reefOnly=false){
  if(w.castle>.001&&(index!==35||o.trip)&&globalThis.kaniCastle){
    c.save();
    c.globalAlpha*=1-Math.max(.88*tiles,.88*pan,castlePlay);
-   if(w.wash>0){c.translate(1320,825);c.scale(1+.26*(1-w.castle),.1+.9*w.castle);c.translate(-1320,-825);c.globalAlpha*=Math.min(1,w.castle*2)}
-   globalThis.kaniCastle(c,1320,825,o.actorScale,1,time);c.restore();
+   if(w.wash>0){c.translate(1348,793);c.scale(1+.26*(1-w.castle),.1+.9*w.castle);c.translate(-1348,-793);c.globalAlpha*=Math.min(1,w.castle*2)}
+   globalThis.kaniCastle(c,1348,793,o.actorScale,1,time);c.restore();
    if(w.wash>0){
      const roll=ease(w.wash/2.5),crest=roll*ease((6.4-w.wash)/3.6);
      const width=72+176*scale;
+     globalThis.castleSurf(c,time,253+width,crest);
      c.save();c.globalAlpha*=crest;
-     c.translate(1320,878-57*roll+7*sin(time*2.7));
+     c.translate(1348,878-89*roll+7*sin(time*2.7));
      c.scale(width/120,1);
-     shape('M-122 5Q-71 -34 -35 -11Q-2 -34 22 -13Q72 -27 124 6Q22 -1 0 19Q-54 -1 -122 5Z','#8df5ffd9','#fffde8',5);
      for(let j=0;j<14;j++){
        const z=(w.wash+.37*j)%1.3/1.3;
        oval(14*(j-7)+17*sin(j*6)*z,-9-(27+12*sin(j*3.1))*4*z*(1-z),3*(1-z),4*(1-z),'#ffffee')
@@ -100,7 +100,7 @@ function draw(c,time,o,index,age,reefOnly=false){
    }
    if(w.wash>0)for(let j=0;j<14;j++){
      let d=(w.wash-j*.27)/4.21;if(d<=0||d>=1)continue;
-     oval(1320+(j-7)*10+41*d,822+18*d+sin(11*d+j)*4,12*Math.sin(PI*d),2.1,j%2?'#fcda9a':'#fff9e6')
+     oval(1348+(j-7)*10+41*d,790+43*d+sin(11*d+j)*4,12*Math.sin(PI*d),2.1,j%2?'#fcda9a':'#fff9e6')
    }
  }
  c.restore()

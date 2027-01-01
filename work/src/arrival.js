@@ -117,7 +117,8 @@
     const home=pool-121,landing=gx+274;
     const stroll=gate(.62,2.77,.5),tap=arch(1.09,1.7)+arch(3.07,3.54)+arch(3.56,4.14)+arch(6.88,7.55);
     const catchX=g.lead[0]+7,catchY=g.lead[1]-7;
-    const fx=lerp(home,gx+348,drift)+31*float*sin(3.65*t);
+    const release=gx+348+81*(1-close);
+    const fx=lerp(home,release,drift)+31*float*sin(3.65*t);
     const fy=lerp(sand,gy-424,rise)+16*float*cos(3.07*t);
     const footX=lerp(lerp(fx,catchX,fall),landing,set);
     const footY=lerp(lerp(fy,catchY,fall),sand,set)-78*arch(14.55,15.56)-103*toss;
@@ -158,7 +159,7 @@
     }
     shock(g.head[0]+113,g.head[1]-59,9.23);
     splash(pool,water,t-8.29,1.4);splash(root,water,t-12.31,1.1);splash(root,water,t-21.51,.81);
-    burst(gx+348,gy-469,t-14.54,175,true);
+    burst(release,gy-469,t-14.54,175,true);
     heart(landing+30,sand-145,19.43,1.02)
   },14.51,1,[[1.17,'hop'],[1.74,'drop'],[3.14,'hop'],[3.61,'hop'],[4.19,'drop'],[4.69,'drop'],[7.03,'hop'],
     [8.21,'splash'],[12.28,'splash'],[14.52,'pop'],[15.59,'bell'],[17.06,'hop'],[21.52,'splash']]);
@@ -502,14 +503,15 @@
       [18.78,gx+434],[20.41,gx+503]);
     const kx=key([0,gx+461*z+347],[6.92,gx+461*z+347],[7.78,gx+461*z+452],
       [9.56,gx+902],[11.28,gx+902],[14.09,gx+728],[18.82,gx+728],[20.57,gx+812]);
-    const hop=57*flinch+65*up+31*arch(8.56,9.21),ky=oy+11-hop;
+    const leadHop=arch(15.49,16.18)+.76*arch(16.55,17.13);
+    const hop=57*flinch+65*up+31*arch(8.56,9.21)+72*leadHop,ky=oy+11-hop;
     const stand=gate(13.45,19.69,.75),clawX=61,clawY=-68;
     const kms=1.53;
     if(hop>0)shade(kx,oy+11,58,.21);
     crab({direction:-1,mood:pick([0,'happy'],[5.13,'normal'],[6.99,'surprised'],[8.02,'sly'],
       [9.02,'happy'],[13.45,'surprised'],[14.28,'happy']),walk:gate(7.01,9.66)+gate(11.21,14.18)+gate(18.82,20.56),
       lift:gate(8.51,9.69,.36)+stand,grip:{amount:stand,x:clawX,y:clawY},wave:gate(.61,1.94)+farewell,
-      dance:.58*farewell,shadow:hop<2},kx,ky,kms);
+      dance:.58*farewell+.82*leadHop,shadow:hop<2},kx,ky,kms);
     const rise=76*flinch+49*up;
     const shy=1-ease(2.72,4.81)+blush+gate(18.84,20.69,.5);
     const o={mood:pick([0,'shy'],[3.8,'neutral'],[6.91,'surprised'],[7.63,'shy'],[11.59,'neutral'],
@@ -524,7 +526,7 @@
     // moves down a little as Kohaku rolls forward onto her knees.
     const finger=[h.lead[0]+23,h.lead[1]+13];
     const claw=[kx-kms*clawX-6,ky+kms*clawY-12];
-    const touch=mixPt(left,[finger[0]+29,finger[1]+5],first);
+    const touch=mixPt(left,[finger[0]+89,finger[1]+8],first);
     if(first>0||again>0)o.reachL=mixPt(touch,finger,again);
     if(second>0)o.reachR=mixPt(right,claw,second);
     shade(ox,oy,123,.22-rise*.001);

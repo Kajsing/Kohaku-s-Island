@@ -62,6 +62,53 @@ function star(x,y,r,col='#fffcd3',a=0){
   save(x,y,a,r);
   path('M0 -1Q.05 -.08 .72 0Q.06 .09 0 1Q-.06 .09 -.72 0Q-.05 -.08 0 -1',col);end();
 }
+// A tongue of water running up the beach. The edge has a fixed width in
+// island coordinates, even if the visitor changes the scale of the cast.
+function seaLace(x,y,span,power,depth=103){
+  if(power<.002)return;
+  save(x,y,0,1/actorSize);
+  const a=clamp(power),w=span*(.6+.4*a);
+  const lip=d=>depth*(1-a)+depth*(.98*d*d+.13*d**4+.083*d)+8.8*sin(d*8+u*1.7)+3.6*cos(d*19-u*3)+1.62*sin(d*53+4*u);
+  const band=new Path2D(),glints=new Path2D();
+  for(let i=0;i<=96;i++){
+    const d=i/48-1,py=lip(d);
+    band.lineTo(w*d,py);
+    if((i%7)<4)glints.lineTo(w*d,py+4.4+sin(i+u*4));else glints.moveTo(w*d,py+4.4)
+  }
+  const fade=c.createLinearGradient(0,0,0,depth*1.27);
+  fade.addColorStop(0,'#96f2db8a');fade.addColorStop(.51,'#3ebaca47');fade.addColorStop(1,'#45b9c600');
+  const edge=c.createLinearGradient(-w,0,w,0);
+  edge.addColorStop(0,'#ffffff00');edge.addColorStop(.25,'#efffff');edge.addColorStop(.75,'#f3ffff');edge.addColorStop(1,'#ffffff00');
+  const swash=new Path2D(band);
+  swash.lineTo(w,depth*1.3);swash.lineTo(-w,depth*1.3);swash.closePath();
+  c.globalAlpha*=a;
+  path(swash,fade);line(band,edge,3.8);line(glints,edge,1.6);
+  save();c.clip(swash);
+  for(let i=0;i<6;i++){
+    const f=fract(i/6-u*.24),curl=new Path2D();
+    for(let j=0;j<=96;j++){
+      const d=j/48-1;
+      const front=lip(d)*(1-.62*f)+f*depth*.83+9*sin(17*d+i+u*2.35)+1.8*sin(79*d+i);
+      curl.lineTo(d*w,front)
+    }
+    save();c.globalAlpha*=(1-f)*.43*smooth(f*13);
+    c.setLineDash([12+7*i,4,8,7*i+11,13,6]);c.lineDashOffset=11*sin(u*2+i);
+    line(curl,'#259bab42',6);line(curl,edge,1.7);end()
+  }
+  end();
+  for(let i=0;i<95;i++){
+    const d=seed(i+4)*1.75-.875,k=seed(i+40),h=lip(d);
+    const f=fract(u*.72+k);
+    e(d*w+5*f,h+1+f*f*depth*.67,(1-f)*(2.2+5*k),1.5*(1-f),i%4?'#e4fffc92':'#62c7cd6f')
+  }
+  end()
+}
+globalThis.castleSurf=(ctx,time,span,power)=>{
+  const prior=c,clock=u,unit=actorSize;
+  c=ctx;u=time;actorSize=1;
+  try{seaLace(1348,780,span,power,102)}
+  finally{c=prior;u=clock;actorSize=unit}
+};
 function prop(id,x,y,scale=1,angle=0,mirror=false){
   if(scale<=.002)return;
   if(mirror){save(x,y,angle,-scale,scale);drawProp(c,id,0,0,1,0,u);end()}
@@ -82,9 +129,9 @@ function shock(x,y,start,side=1,size=1){
   save(x,y+.9*sin(d*4),.15*side,side*size*min(1,d*11,(1-d)*6),size*min(1,d*11,(1-d)*6));
   for(let i=0;i<3;i++){save(0,0,-.78+i*.85);path('M-3 -18L-8 -44Q-3 -52 6 -47L2 -18Z','#ffdc4c','#a63731',2.6);end()}end();
 }
-function doubt(x,y,start,strong=false){
+function doubt(x,y,start,strong=false,scale=1){
   const f=gate(start,start+2,.28);if(!f)return;
-  save(x,y+5*cos(3*u),-.13+.2*sin(t*4),f);
+  save(x,y+5*cos(3*u),-.13+.2*sin(t*4),f*scale);
   for(const [color,w] of [[ink,strong?23:14],['#fff8dd',strong?12:9]])line('M-14 -14C-12 -37 18 -31 14 -12Q12 -5 1 -1L0 8',color,w);
   dot(0,22,6.6,cream,ink,3);end()
 }
@@ -209,7 +256,7 @@ act('Lunch on the Run',19,()=>{
     const [destX,destY]=env.sumiLunch;
     const flight=phase(11.35,12.97),f=gate(11.35,13.18,.19);
     const x=lerp(qx+16,destX,flight),y=lerp(qy-11,destY,flight)-min(561,223/actorSize)*sin(PI*flight);
-    if(f>0)prop('onigiri',x,y,.87*f,TAU*flight);
+    if(f>0)prop('onigiri',x,y,1.31*f,TAU*flight);
     heart(destX+56,destY-108,13.03,1.34)
   }
   if(t<4.6)halo(qx,qy,65,gate(1.9,4.52));
@@ -275,7 +322,8 @@ act('A Bite on the Line',24,()=>{
   const booted=variant%3!==1;
   const drop=ease(14.66,15.92);
   // Deliver the catch to its permanent mark by the shrine steps.
-  const tripHome=booted?sandStep(t,18.42,23.08,.31):0;
+  const pullHard=booted?arch(18.34,18.93)+arch(19.02,19.73):0;
+  const tripHome=booted?.085*ease(18.62,18.94)+.16*ease(19.34,19.78)+.755*sandStep(t,19.79,23.08,.31):0;
   const place=booted?ease(22.84,23.81):0;
   const bootScale=1.35*min(.57,actorSize)/actorSize;
   const drag=booted?gate(15.09,23.91,.96):0;
@@ -283,9 +331,9 @@ act('A Bite on the Line',24,()=>{
   const yes=gate(14.21,booted?23.67:21.21,.62);
   const parade=gate(16.5,booted?23.08:20.8,.4);
   const cy=lerp(H,islandY(766),tripHome)-(booted?104*arch(22.95,23.91):0)+(booted?119*gate(18.41,21.19,.67):0)-24*arch(15.7,16.3)-16*abs(sin(t*6.2))*parade;
-  crab({lift:yes*(1-drag),balance:{f:drag,x:93,y:-23},walk:gate(0,2)+gate(5.3,7.77)+gate(7.9,9.32)+gate(13.45,16.25)+gate(16.57,booted?23.08:21.68),
+  crab({lift:yes*(1-drag),balance:{f:drag,x:93+22*pullHard,y:-23-19*pullHard},walk:gate(0,2)+gate(5.3,7.77)+gate(7.9,9.32)+gate(13.45,16.25)+gate(16.57,booted?23.08:21.68),
     mood:pick([0,'normal'],[3.5,'happy'],[7.63,'surprised'],[10.17,'sly'],[14.31,'surprised'],[15.84,'happy'],[20.45,'sly'],[22,'normal']),
-    direction:win(3,8)||win(13.4,booted?23.36:18.55)?1:-1},cx,cy);
+    direction:win(3,8)||win(13.4,booted?23.36:18.55)?1:-1},cx-32*pullHard,cy+13*pullHard);
   if(rod>0){
     const l='M'+topX+' '+topY+'Q'+((topX+hookX)*.5+17*(1-strike))+' '+((topY+hookY)*.5+12)+' '+hookX+' '+hookY;
     const lineScale=max(1,.39/actorSize);
@@ -303,7 +351,7 @@ act('A Bite on the Line',24,()=>{
     if(lured){
       const giftX=lerp(lerp(hookX,1390,ease(14.66,15.16)),cx+(booted?139:0),drop)+136*arch(14.66,15.92);
       const giftY=lerp(hookY+50,booted?cy-39:cy-87*B-32+21*parade,drop)-166*arch(14.66,15.92);
-      const swing=loose*(1-drop)+TAU*drop*1.01+.22*parade*sin(t*6.2);
+      const swing=loose*(1-drop)+TAU*drop*1.01+.22*parade*sin(t*6.2)-.43*pullHard;
       const flash=.78*arch(9.39,10.43)+arch(13.68,14.85)+.68*arch(15.65,16.59);
       const glint=gate(8.27,19.93,.77);
       glow(giftX,giftY,111,'#fff6aa',glint*(.08+.31*env.night+.26*flash));
@@ -318,6 +366,10 @@ act('A Bite on the Line',24,()=>{
   if(booted&&win(15.91,22.94)){
     const snug=gate(15.91,22.94,.26);
     save();c.globalAlpha*=snug;
+    if(pullHard>0){
+      save(cx+116,cy+24,0,pullHard);
+      for(let j=0;j<7;j++)e(j*13,6-8*sin(t*8+j),7,3,j%2?'#ffeb9e':'#c48654');end()
+    }
     const lace='M'+(cx+66)+' '+(cy-33)+'q37 9 68 -23';
     line(lace,ink,8);line(lace,'#ffe899',4);end()
   }
@@ -358,13 +410,13 @@ act('Fox Taxi',22,()=>{
     if(t<turn)magic(p.lead[0]+26,p.lead[1]-75,gate(1.82,3.7,.58)*.76)
   }else{
     if(jump>1)shade(foxX,Y,112-jump*.43,.21);
-    drawFox(c,foxX,fY,1.26,u,{dir,walk:move,step,tilt:.07*sin(t*3),shadow:jump<=1,
+    drawFox(c,foxX,fY,1.26,u,{dir,walk:move,step,bound:gate(10.98,14.61,.64)*(.41+.59*jump/83),tilt:.07*sin(t*3),shadow:jump<=1,
       mood:pick([0,'smug'],[6.32,'surprised'],[7.45,'happy'],[12.3,'smug'],[14.19,'happy'],[16.27,'surprised'],[17.1,'smug'])})
   }
   const sad=env.world?.taxiWash?gate(16.55,20.07,.64):0;
   const onboard=ease(5.44,7.17)-ease(17.02,18.05);
   const cx=lerp(C-54*(1-ease(18.04,18.48))*ease(16,16.97),foxX-dir*19,onboard);
-  const cy=lerp(H,fY-147+4*cos(2*step)*move,onboard)-233*arch(5.44,7.17)-153*arch(17.02,18.05)-15*arch(18.05,18.49);
+  const cy=lerp(H,fY-147+4*cos(2*step)*move,onboard)-233*arch(5.44,7.17)-153*arch(17.02,18.05)-15*arch(18.05,18.49)-33*arch(12.6,13.07)-41*arch(14.03,14.49);
   crab({mood:pick([0,'normal'],[3.61,'surprised'],[5.6,'sly'],[6.42,'happy'],[8.88,'surprised'],[10,'happy'],[14.56,'surprised'],[16.83,sad>.13?'sad':'happy'],[20,'normal']),
     grip:{x:52,y:-78-6*cos(6*t)+58*sad,amount:onboard},
     lift:gate(7,17.1,.4)*(1-sad),rim:gate(5.44,18.05,.43),walk:gate(18,18.61),direction:onboard>.5?dir:-1,shadow:onboard<.01,wave:gate(5,6.51)+gate(7.52,10.44)+gate(12.05,15.54),dance:gate(17.8,21)*(1-sad)},cx,cy,lerp(B,1.28,onboard));
@@ -469,8 +521,13 @@ act('A Wish Takes Flight',26,()=>{
   const dx=lerp(lerp(x+48,1152,release),islandX(1372),fly)+13*sin(1.9*t);
   const dy=lerp(lerp(y-118,216,release),islandY(-124),fly)+8*sin(1.32*u);
   magic(x+21,y-62,.71*gate(.75,2.23,.52));burst(dx,dy,t-1.84,117);
+  const blush=gate(1.85,7.44,1.33);
+  glow(p.head[0]+37,p.head[1]+24,152,'#ffb947',.36*blush);
+  glow(dx,dy,206,'#ffbc36',.65*blush);
   lightBalloon(dx,dy,gate(1.8,16,.72)*1.01,.12*sin(t*2.39));
   const sx=lerp(cx,islandX(1478),small)+15*sin(2*t),sy=lerp(H-169,islandY(-110),small);
+  glow(cx,H-73,108,'#ffcf68',.36*gate(4.56,8.49,.63));
+  glow(sx,sy,140,'#ffb433',.71*gate(4.58,8.37,1));
   lightBalloon(sx,sy,.73*gate(4.5,18.6,.6),.16*sin(t*2));
   burst(cx,H-170,t-4.58,72);heart(cx,H-115,20.44,.9);
   if(win(18.64,20.7)){
@@ -518,7 +575,7 @@ act('Kani Thinks Big',21,()=>{
     const px=lerp(p.lead[0]+24,cx,progress),py=lerp(p.lead[1]-71,H-70*size,progress)-122*arch(a,b);
     magic(px,py,.71*gate(a-1.6,b+.18,.42),a);burst(cx,H-size*44,t-b,146,true)
   }
-  shock(p.head[0]+84,p.head[1]-39,5.16);doubt(cx+33,H-105-jump,13.66);
+  shock(p.head[0]+84,p.head[1]-39,5.16);doubt(cx+33,H-146-jump,13.66,true,1.8);
   for(let j of [8.34,10.37])if(win(j,j+.52)){
     let a=phase(j,j+.52);
     for(let i=0;i<16;i++)dot(cx+(i%2?1:-1)*(150+105*a+43*seed(i)),H-54*sin(PI*a)*seed(i+11),14*(1-a),'#fff4cdce')
@@ -655,9 +712,9 @@ act('Captain Kani',24,()=>{
     end();
     by-=123*scale*high
   }
-  const rock=.095*sin(3.02*t)*cast-.21*arch(11.67,12.89)+surge*.24*sin(4.21*t)+.32*arch(17.25,17.81)-.14*arch(17.81,18.34);
+  const rock=.095*sin(3.02*t)*cast-.12*gate(7.46,10.76,.97)-.21*arch(11.67,12.89)+surge*.24*sin(4.21*t)+.32*arch(17.25,17.81)-.14*arch(17.81,18.34);
   const tx=lerp(p.lead[0]+21,bx,cast),ty=lerp(p.lead[1]-62,by,cast)-176*arch(3.11,4.78);
-  const cX=lerp(C,bx,sail),cY=lerp(H,by-29,sail)-197*arch(5.52,6.83)-226*arch(17.37,18.82);
+  const cX=lerp(C,bx,sail),cY=lerp(H,by-4,sail)-197*arch(5.52,6.83)-226*arch(17.37,18.82);
   // Hitting a crest throws the spray behind the stern, clear of Kani's face.
   splash(bx+104,by+37,t-10.27,1.52);splash(turn-43,wake,t-12.83,1.28);
   if(sail<.99)crab({wave:gate(1.72,3.64),direction:t<9?1:-1,mood:sail>.001?'happy':win(4.58,5.51)?'surprised':'normal',shadow:sail<.01},cX,cY,lerp(B,1.06,sail));
@@ -759,6 +816,12 @@ act('The Giant Watermelon',20,()=>{
     bittenMelon(lerp(bx,tipX,drop)-77*hop,lerp(by,tipY,drop)-174*hop+9*bounce,1.41*(1-ease(13.91,14.53)),TAU*drop+.07*sin(3*t)-.19*taste,ease(12.63,12.81));
     bittenMelon(bx+112*hop,lerp(by,H-117+135*chomp,drop)-137*hop+13*bounce,1.81*(1-ease(13.62,14.21)),-TAU*drop-.08*sin(3*t)+.16*chomp,ease(10.81,10.96));
     if(win(10.84,11.44))star(cx+64,H-20,25*arch(10.84,11.44),'#fffdf3');
+    if(env.sumiMelon){
+      const [x,y]=env.sumiMelon,f=phase(10.92,12.77);
+      const bite=gate(10.92,13.24,.31);
+      prop('slice',lerp(cx-19,x,f),lerp(H-25,y,f)-315*sin(PI*f),.86*bite,-TAU*f);
+      heart(x+16,y-133,13.08,1.08)
+    }
   }
   if(win(6.79,7.44)){
     let m=phase(6.79,7.44);save(cx,511,-.7);c.globalAlpha=sin(PI*m);
@@ -807,7 +870,10 @@ act('A Summer Shower',22,()=>{
   const at=lerp(cx,islandX(host?.x??582)+155,visit);
   const hy=lerp(H,islandY(873),share?gate(7.62,18.41,1.15):0)-86*gate(9.43,16.53,.81)*visit;
   const crossing=share?gate(7.74,10.18,.54)+gate(15.56,18.11,.54):0;
-  if(share&&visit){glow(at-95,hy-45,368,'#ffa744',.63*visit);glow(at-165,hy-21,184,'#ffe9b5',.44*visit)}
+  if(share&&visit){
+    save(at-82,hy-3,0,1,.28);
+    glow(0,0,312,'#ffa744',.41*visit);glow(-80,0,155,'#ffe9b5',.28*visit);end()
+  }
   crab({walk:max(crossing,gate(4.33,6.46,.42)+gate(16.42,18.84,.5)),mood:pick([0,'normal'],[2.3,'surprised'],[3.8,'sad'],[7.55,'surprised'],[8.1,'happy'],[20.83,'normal']),
     lift:petite,dance:gate(16.19,20.36)*(1-crossing),direction:win(14.67,18.81)?1:-1},at,hy);
   umbrella([at-29*B,hy-82*B],petite*(.64+.052*cover),.21+.037*sin(3.11*t)-.63*cover);
@@ -1118,7 +1184,7 @@ function knotCarp(k,q){
   const tie=smooth((q-.68)/.29),claw=k?[k.x+36*k.s,k.y-86*k.s]:[0,0];
   const anchor=[islandX(1512),islandY(750)-68*(env.world?.growth||0)];
   const rx=lerp(claw[0],anchor[0],tie),ry=lerp(claw[1],anchor[1],tie);
-  const height=smooth(q/.78),keep=k?1:1-ease(6.11,9.3);
+  const height=smooth(q/.78),keep=k?1:1-ease(16.04,20.87);
   if(!keep)return;
   const dx=lerp(204,200+156*wind+46*sin(u*1.41),height);
   const dy=lerp(-196,-214-113*wind+17*cos(u*3.1),height);

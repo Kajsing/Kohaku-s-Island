@@ -472,6 +472,7 @@ function drawKohaku(ctx,x,y,s,t,o={}){
   part(0,shoulders);
   if(o.pivot)part(0,0,0,1+.145*o.pivot,1);
   blouse(t,breath);
+  globalThis.IslandSeasons?.scarf(c,'kohaku',t);
   if(o.pivot)end();
   if(!o.handFront)arm(L,true,t,wind);
   part(0,44,tilt,o.headTurn??1,1);c.translate(0,-44);drawHead(c,t,head);end();

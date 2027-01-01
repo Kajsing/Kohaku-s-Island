@@ -10,3 +10,6 @@ outputs/** -text
 *.zip binary
 *.ico binary
 /outputs/**/*.html binary
+
+/docs/play.html binary
+/docs/trailer.mp4 binary

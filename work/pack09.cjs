@@ -15,7 +15,7 @@ function add(dest,bytes){
 const read=path=>fs.readFileSync(path);
 const html=read(release+'Kohakus-Island.html');
 assert(read(dist+'Kohakus-Island.html').equals(html),'Build the Windows host with the current release HTML first.');
-execFileSync(process.execPath,['build.cjs','windows09/obj/rebuilt-09.html']);
+execFileSync(process.execPath,['archive-09/build.cjs','../windows09/obj/rebuilt-09.html']);
 assert(read('windows09/obj/rebuilt-09.html').equals(html),'The supplied sources do not reproduce the release HTML.');
 add('Kohakus-Island.html',html);
 for(const name of ['Kohakus-Island.scr','Microsoft.Web.WebView2.Core.dll','WebView2Loader.dll','WebView2-LICENSE.txt','WebView2-NOTICE.txt']){
@@ -29,10 +29,10 @@ for(const name of ['Windows.txt','Kohakus-Island.cs','app.manifest','Kohakus-Isl
 }
 const start=read('windows09/start.txt').toString('utf8').replace(/^\uFEFF/,'').replace(/\r?\n/g,'\r\n');
 add('START HERE.txt',Buffer.from('\ufeff'+start));
-const sources=fs.readdirSync('src').sort().filter(f=>/^[a-z-]+\.(js|html)$/.test(f));
+const sources=fs.readdirSync('archive-09/src').sort().filter(f=>/^[a-z-]+\.(js|html)$/.test(f));
 assert.equal(sources.length,42);
-for(const name of sources)add('source/island/src/'+name,read('src/'+name));
-add('source/island/build.cjs',read('build.cjs'));
+for(const name of sources)add('source/island/src/'+name,read('archive-09/src/'+name));
+add('source/island/build.cjs',read('archive-09/portable.cjs'));
 add('source/island/extract.cjs',read('udpak.cjs'));
 add('source/island/Image-prompts.md',read('billedprompter.md'));
 add('source/island/README.md',read('windows09/island/README.md'));

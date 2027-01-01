@@ -51,7 +51,7 @@ function napKohaku(x=islandX(620),y=islandY(780),opts={}){
 }
 
 // The pennant is the same one that gets tucked away after sunrise.
-function summitPennant(x,y,s=1,tilt=0,short=false){
+function summitPennant(x,y,s=1,tilt=0,short=false,emblem=1){
   if(s<.004)return;
   save(x,y,tilt,s);
   if(short)c.translate(0,83);
@@ -68,7 +68,7 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
   path('M0 51Q25 23 48 52Q64 65 96 34T175 18V89H0Z','#208bdb');
   line('M0 51Q25 23 48 52Q64 65 96 34T175 18','#fffdf0',7);
   line('M8 -3V87','#fffdc6',5);
-  save(48,33+wave*.4,.12*sin(5*u),short?1.31:1);
+  save(48,33+wave*.4,.12*sin(5*u),short?1.31:1);c.globalAlpha*=emblem;
   const q=new Path2D();
   for(let i=0;i<10;i++){
     const r=i%2?13:30,theta=TAU*i/10;
@@ -131,6 +131,8 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
       near:mixArm('hip','yawn',yawn),lead:mixArm('hang','up',yawn),
       listen:ear,roll:.32*rustle,rustle:.68*rustle
     });
+    const lamplight=gate(5.41,12.31,1.51);
+    glow(x+227,y-34,192,'#ffb14b',.37*lamplight);
     const near=x+476,tap=gate(9.38,10.82,.48);
     const jump=skip(10.52,11.38),jig=skip(17.88,18.42)+skip(20.43,21.13);
     const run=gate(4.41,8.48,.61)+gate(13.13,15.85,.56)+gate(22.53,25.64,.69);
@@ -163,13 +165,18 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
       mood:pick([0,'happy'],[2.31,'sleep'],[3.64,'surprised'],[4.43,'sly'],[8.02,'normal'],[10.5,'surprised'],[12.92,'sly'],[16.91,'happy'],[20.37,'surprised'],[22.61,'sly']),
       wave:gate(1.22,2.21)+gate(13.55,17.76,.53)+gate(18.02,19.87),
       grip:{x:19,y:-54,amount:still},glance:-.82*still,
-      rim:.67*gate(5.23,9.43,.44)
+      rim:.86*gate(5.23,10.99,.44)
     },kx,ky,1.44);
     if(win(6.48,10.53)){
       const air=ease(6.48,7.36),pin=arch(9.87,10.49);
       const r=air*(61+11*sin(t*4.3))+29*ease(9.54,10.04);
       fizz(p.lip[0]+65+54*air,bobY+42*(1-air),r,.13*sin(t*5)-.92*pin);
-      if(pin>0)star(bobX+r*.78,bobY+r*.51,21*pin,cream,t*2)
+      if(r>30){
+        save(bobX,bobY,0,r);
+        c.globalAlpha*=touch;
+        line('M.27 -.92Q.89 -.81 .95 -.24','#fff2ab',.076);end()
+      }
+      if(pin>0)star(bobX+r*.78,bobY+r*.51,39*pin,cream,t*2)
     }
     hushRing(bobX,bobY,10.49,.89);
     shock(kx+119,ky-137,10.64,1,.95);
@@ -177,7 +184,12 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
     const pop=ease(18.43,18.86)*(1-ease(20.41,20.51));
     if(pop>.01){
       const f=phase(18.43,20.51);
-      fizz(sx-112-76*f,sy-132-164*f,(f*46+48)*pop,.17*sin(8*t))
+      const qx=sx-112-76*f,qy=sy-132-164*f,r=(f*46+48)*pop;
+      glow(qx,qy,r*1.7,'#66d5ff',.31*pop);
+      fizz(qx,qy,r,.17*sin(8*t));
+      save(qx,qy,.17*sin(8*t),r);
+      line('M-.97 -.17Q-.8 -.94 -.06 -1','#fff496',.106);
+      line('M.95 .19Q.82 .86 .12 .99','#bffbff',.083);end()
     }
     hushRing(sx-182,sy-296,20.47,.84);
     if(t>20.44){
@@ -500,12 +512,13 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
       const f=clamp(ears*1.7),v=clamp((ears-.37)*1.62);
       line('M-17 55Q-13 67 0 54Q13 68 20 52','#1a65a7',9*f);
       for(let d of [-1,1]){
-        const lineOut=d===1?v:ease(20.53,20.91);
+        const lineOut=d===1?v:ease(20.4,21.21);
         if(!lineOut)continue;
         save(0,0,0,d,1);
         for(let j=0;j<3;j++){
           const h=48+20*j;
-          line('M'+(d>0?83:151-68*lineOut)+' '+h+'l'+(lineOut*68)+' '+(lineOut*(j-1)*15),'#1c57b9',7+.58*j)
+          const length=d>0?lineOut:ease(20.4+.27*j,20.67+.27*j);
+          if(length>0)line('M'+(d>0?83:151-68*length)+' '+h+'l'+(length*68)+' '+(length*(j-1)*15),'#1c57b9',7+.58*j)
         }
         dot(130,53,8*lineOut,'#258ede');
         if(d<0){save(148,68,.1,lineOut*.61);path('M0 10Q-33 11 -23 -27L-8 -11L9 -28Q27 3 0 10Z','#1354b1');end()}
@@ -524,7 +537,7 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
     const ready=ease(1.06,3.37)-ease(24.26,26.42),open=ease(2.48,4.27)-ease(23.7,25.48);
     const pack=gate(.17,26.83,.56),cy=Y-(21+170*ready)*z;
     const kX=center-(279+99*(1-ready))*z;
-    const stamp=skip(20.19,20.99);
+    const stamp=gate(19.87,21.74,.47);
     const kx=kX-76*bang*z+14*ease(20.3,21.5)*z+66*stamp*z;
     const pull=gate(1.14,4.45,.64)+gate(23.12,26.26,.61);
     const ky=Y-z*(39*pull+57*skip(2.83,3.59)+158*bang+62*skip(20.19,20.99));
@@ -570,7 +583,10 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
     }
     shade(sx,Y,123*z,.2);sumi(sx,sy,so,1.26*z);
     shade(kx,Y,103*z,.19);
+    const mark=phase(20.4,21.21),dab=gate(19.65,21.79,.73);
+    const stainX=lerp(kx+62*z,center-151*z,dab),stainY=lerp(ky-56*z,cy+(48+40*mark)*z,dab);
     crab({direction:t<25.1?1:-1,walk:pull,
+      balance:{x:(stainX-kx)/(1.48*z),y:(stainY-ky)/(1.48*z),f:dab},
       shadow:false,lift:pull,dance:gate(21.05,22.17,.41),wave:gate(5.45,7.55,.47),
       glance:-.78*gate(5.69,14.32,.68),rim:.54*gate(9.28,12.43,.67),
       mood:pick([0,'normal'],[3.86,'happy'],[5.98,'surprised'],[8.51,'sly'],[12.4,'happy'],[16.97,'normal'],[18.12,'surprised'],[20.34,'happy'],[23.18,'sly'])
@@ -579,7 +595,7 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
     if(blot>.001){
       save(kx,ky,0,z*gate(18.71,23.76,.43));
       e(14,-46,17,13,'#1c64c9',musk,3,.36);dot(35,-32,7,'#5fbdfd');end();
-      save(kx+62*z,ky-56*z,.1,z*gate(18.91,20.73,.34));
+      save(stainX,stainY,.1,z*gate(18.91,21.5,.34));
       path('M0 10Q-24 13 -15 -19L-5 -9L10 -19Q19 5 0 10Z','#216bdb','#143484',3);end()
     }
     for(let i=0;i<14;i++){
@@ -644,8 +660,10 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
     const startB=[lerp(startS,x-252+41*near,srun),Y+max(82,96*near)*cross2-17*abs(sin(9.5*t))*cross2];
     let up=meet(startA,shoulder,sandStep(t,5.43,6.83));
     up=meet(up,ridge,sandStep(t,9.43,11.23));
-    up[0]-=44*stumble+13*climb;
-    up[1]-=97*kJump+51*stumble+116*climb+25*ease(5.43,6.83);
+    // The mat stays put. His wobble sends him up over the red flowers.
+    const extraLift=1-smooth((actorSize-.41)/.36);
+    up[0]-=(44-337*extraLift)*stumble+13*climb;
+    up[1]-=97*kJump+(51+91*extraLift)*stumble+116*climb+25*ease(5.43,6.83);
     
     let low=meet(startB,shoulder,sandStep(t,10.36,12.41));
     low[1]-=164*skip(10.36,12.41);
@@ -673,13 +691,16 @@ function summitPennant(x,y,s=1,tilt=0,short=false){
     const fx=lerp(post[0],dropX,smooth(down)),fy=lerp(post[1]-64*z*take*(1-drive)-118*skip(12.87,14.61)-93*peg,dropY,smooth(down))-(335-116*near)*4*down*(1-down);
     const fscale=(.59+.40*show)*z;
     const angle=(1-take)*(-.16+.11*sin(t*4.8))-.14*arch(14.82,16.03)+.23*brace+.37*after+TAU*smooth(down)+.32*sin(17*t)*gate(22.86,23.79,.32)+.13*ease(22.81,23.2);
+    // Hold the rug still across the whole sleeping sequence.
+    const moon=gate(5.33,19.86,1.1);
+    glow(kx,ky-65*kScale,145*kScale,'#a8f4ff',.61*moon);
     const kopt={walk:goK,shadow:false,glance:-.85*gate(4.12,11.48,.46)+.45*gate(13,15.28,.63),
       direction:t<5.41||t>23.01?-1:1,back:win(6.27,7.66),
       mood:pick([0,'sly'],[4.62,'normal'],[7.34,'surprised'],[8.51,'sly'],[10.71,'happy'],[15.33,'normal'],
         [16.18,'happy'],[19.28,'surprised'],[23.18,'sad'],[25.12,'happy'],[27.27,'sly']),
       wave:gate(2.16,4.46,.57)+gate(11.6,12.98,.44)+gate(25.93,27.17,.54),
       dance:joy,lift:clamp(kJump+climb)+flying,
-      rim:.69*gate(5.24,21.27,.79)};
+      rim:.98*gate(5.24,21.27,.79)};
     const so={walk:goS,shadow:false,wave:joy+ssk+gate(26.56,28.59,.53),hold:aww,
       mood:pick([0,'happy'],[5.16,'shy'],[8.84,'neutral'],[12.61,'happy'],[16.39,'laugh'],[19.1,'shy'],[20.13,'sad'],[23.17,'shy'],[25.09,'happy']),
       lookX:-1+1.87*gate(9.34,28.9,.61),lookY:-.81*gate(4.4,19.93,.87)+.69*flying,tilt:.16*skip(10.36,12.41)-.18*aww+.12*joy*sin(6.4*t),

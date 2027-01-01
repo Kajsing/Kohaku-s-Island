@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The screening room · Kohaku’s Island</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff6e3;--tint:#ffd099;--pool:#a3ebdd;--dim:#b3c1d1;--ink:#121e32;--line:#35445d;--chap:#1b2b44}
+body{margin:0;color:var(--paper);font:15px/1.53 'Segoe UI',system-ui,sans-serif;background:linear-gradient(170deg,#1d304a 0,#111c30 440px,#101a2d);min-height:100vh}
+button,select,input{font:inherit;accent-color:var(--tint)}
+button,select{cursor:pointer;min-height:38px;border:1px solid var(--line);border-radius:11px;background:var(--chap);color:var(--paper);font-size:14px;font-weight:600;padding:7px 12px}
+button:hover,select:hover{background:#304869;border-color:#94accb}
+:focus-visible{outline:3px solid var(--pool);outline-offset:3px}
+button[aria-pressed=true],#play{color:#152039;background:var(--tint);border-color:transparent}
+header,main{max-width:1750px;width:95%;margin:auto}
+header{display:flex;align-items:center;gap:14px;padding:22px 0}
+header svg{width:53px;height:53px}
+header h1{font:700 clamp(20px,2.4vw,31px)/1.1 Georgia,serif;margin:0;letter-spacing:-.02em}
+small{display:block;color:var(--tint);letter-spacing:.16em;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:4px}
+#about{margin-left:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,26vw,435px);gap:22px;padding-bottom:30px}
+#picture{background:#0b1528;border:1px solid var(--line);border-radius:19px;overflow:hidden;align-self:start;box-shadow:0 12px 40px #030e221a}
+#picture:fullscreen{display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.nav,.row,.time,.editions,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav,.bar{padding:12px 15px}
+.nav,#film{width:100%}
+.nav select{width:0;flex:1;min-width:120px;max-width:100%;text-overflow:ellipsis}
+#film{display:flex;position:relative;background:#060f20;isolation:isolate;align-items:center}
+.panel{position:relative;min-width:0;overflow:hidden;background:#060f20;flex:1;text-align:center;touch-action:none}
+.panel canvas{display:block;max-height:calc(100vh - 256px);object-fit:contain;aspect-ratio:16/9;width:100%;height:auto;transform-origin:50% 50%}
+.panel span{position:absolute;top:10px;left:10px;line-height:1;background:#0b172bba;color:white;border:1px solid #fff3;border-radius:20px;padding:7px 12px;font-size:12px;pointer-events:none}
+#cc{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:90%;padding:4px 12px;background:#081429db;font-size:clamp(14px,1.2vw,20px);border-radius:8px;text-align:center}
+#cc:empty,[hidden]{display:none!important}
+.time{color:var(--dim);padding:11px 18px 0;font:13px/1.2 Consolas,monospace;flex-wrap:nowrap}
+#time{min-width:0;flex:1;cursor:pointer}
+#phase{font:600 12px 'Segoe UI',sans-serif;color:var(--pool)}
+#play{min-width:78px}
+#caption{max-width:156px}
+.editions{margin-left:auto}
+#edits{margin:0 17px 17px;padding:12px 17px;border-radius:10px;background:#1a2e43;color:#c5dedf}
+#edits strong{color:var(--pool)}
+aside{min-width:0}
+aside .row{padding-bottom:11px;border-bottom:1px solid var(--line)}
+.row button{flex:1;padding:7px}
+h2{font:600 25px/1.2 Georgia,serif;margin:14px 0 3px;text-wrap:balance}
+#sub{color:var(--dim);font-size:13px;margin:6px 0 14px}
+#notes{max-height:calc(100vh - 265px);overflow-y:auto;padding-right:10px;scrollbar-color:#556b83 transparent;scrollbar-width:thin}
+article{border-top:1px solid var(--line);padding:14px 0}
+article .author{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+article button{min-height:29px;font-size:13px;letter-spacing:.02em;padding:3px 9px;color:var(--tint);margin:4px 6px 0 0;border-radius:8px}
+.grade{font-size:12px;font-weight:700;letter-spacing:.04em;margin-left:auto}
+.favorite{color:var(--tint)}.works{color:var(--pool)}.adjust{color:#ffb5ab}
+article p{font-size:14px;color:#d9e3ed;margin:6px 0 3px}
+dialog{max-width:min(660px,94%);border:1px solid var(--line);border-radius:18px;background:var(--ink);color:var(--paper);padding:24px}
+dialog::backdrop{background:#050915bb;backdrop-filter:blur(8px)}
+dialog p{color:#cfdeed}
+dialog button{float:right}
+table{width:100%;text-align:left;font-size:14px;border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line);padding:5px}
+#load{position:absolute;inset:30% auto auto 50%;transform:translateX(-50%);font:22px Georgia;color:var(--paper)}
+@media(max-width:1080px){main{grid-template-columns:1fr}#notes{max-height:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}#film.compare{flex-direction:column}#film.compare .panel{width:100%}}
+@media(max-width:680px){#notes{display:block}header{gap:7px;padding:17px 0}header svg{width:39px;height:39px}small{font-size:9px}.nav,.bar{padding:10px;gap:5px}.editions{margin:5px 0 0;width:100%}.editions button{flex:1}.bar button,.bar select,.nav button,.nav select{padding:6px 8px;font-size:13px}#caption{max-width:105px}#load{font-size:14px}.time{padding:10px 12px 0}.panel canvas{max-height:70vh}#about{font-size:12px;padding:5px 7px}.panel span{padding:4px 8px}#cc{font-size:12px}}
+</style></head>
+<body>
+<header>
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 5L21 14Q32 9 43 14L59 5L57 34Q55 48 32 59Q9 48 7 34Z" fill="#ffb57d"/><path d="M10 14L12 29L20 21ZM54 14L52 29L44 21Z" fill="#a24442"/><path d="M8 32Q28 29 32 45Q36 29 56 32Q51 49 32 57Q13 49 8 32Z" fill="#fff5df"/><path d="M17 33q4 5 9 1M38 34q5 4 9-1M30 46h4" fill="none" stroke="#432e42" stroke-linecap="round" stroke-width="3"/><path d="M32 17L36 24L32 29L28 24Z" fill="#fff8d5"/></svg>
+<div><small>Kohaku’s Island · 1.0</small><h1>The screening room</h1></div>
+<button id="about">How it works</button></header>
+<main>
+<section id="picture" aria-label="Animation player">
+<div class="nav"><button id="prev" aria-label="Previous chapter">←</button><select id="chapter" aria-label="Chapter"></select><button id="next" aria-label="Next chapter">→</button><button id="changed" title="Go to the next revised chapter">Next edit</button></div>
+<div id="film"><div class="panel" id="panel0" hidden><canvas id="screen0" width="1280" height="720"></canvas><span>First cut</span></div>
+<div class="panel" id="panel1"><canvas id="screen1" width="1280" height="720"></canvas><span>Revised</span></div>
+<p id="cc"></p><span id="load">Opening the island…</span></div>
+<div class="time"><span id="elapsed">00:00</span><input id="time" type="range" min="0" max="900" value="0" step="1" aria-label="Chapter time"><span id="total"></span><span id="phase"></span></div>
+<div class="bar"><button id="play">Play</button><button id="speed" title="Playback speed">1×</button><button id="closeup" title="Zoom into the island, then drag to pan">Zoom</button><button id="expand" aria-label="Full screen" title="Full screen">⛶</button>
+<select id="caption" aria-label="Choose a judge for closed captions"><option value="">CC off</option></select>
+<div class="editions" aria-label="Edition"><button id="first">First cut</button><button id="revised" aria-pressed="true">Revised</button><button id="both">Compare</button></div></div>
+<div id="edits" hidden></div></section>
+<aside aria-label="Reviews"><div class="row"><button id="per" aria-pressed="true">Chapter</button><button id="tour">First visit</button><button id="overall">Overall</button></div>
+<h2 id="title"></h2><p id="sub"></p><div id="notes"></div></aside></main>
+<dialog id="info"><form method="dialog"><button>Close</button></form>
+<small>About the screenings</small><h2>Eight pairs of eyes</h2>
+<p>Eight independent AI judges saw both cuts. Each judge watched large sheets of images released during individual 1× playback. A sheet shows up to three seconds, including the whole island, a close view and all 30 frames per second in small crops. Playback waited for notes between chapters.</p>
+<p>The 100 stories and 25 interludes are followed by 28 visits at other ages, festivals and rare events. We staged the calendar and saved island time. In the first 125 chapters the season changes every 13 chapters. A switch of season or a later visit can occur between two footsteps. Both editions play here from their original drawings and schedules. This silent player works offline and leaves your saved island alone.</p>
+<p>Choose a timestamp to revisit a comment. Compare starts the two versions together and holds the last frame of the shorter walk until both arrive. Zoom in and drag to explore. Use the arrow keys to step one frame at a time and the space bar to play or pause.</p>
+<h3>Time between delivery and opening</h3><p id="timing"></p><table><thead><tr><th>Judge</th><th>First cut</th><th>Revised</th></tr></thead><tbody id="stats"></tbody></table>
+</dialog><script>/*__FILMS__*/</script></body></html>

@@ -5,7 +5,7 @@ const specials = new Map();
 const farewells = new Map();
 let walkSunflower=null,walkStar=null,walkLeaf=null,walkPail=null;
 function extra(number,name,seconds,draw,still=seconds/2,tone=1,cues=[]){
-  if(number<16||number>90||specials.has(number))throw Error('Invalid scene number '+number);
+  if(number<16||number>100||specials.has(number))throw Error('Invalid scene number '+number);
   specials.set(number,{number,name,seconds,draw,still,tone,cues});
 }
 const nearCamera=()=>smooth((actorSize-.45)/.55);
@@ -16,7 +16,7 @@ const roamY=y=>islandY(lerp(y,805+(y-805)*.53,nearCamera()));
 // staging it in a different part of the sand. Some episodes use fixed
 // scenery and therefore keep the original origin.
 const oldMarks=[[739,789],[934,831],null,[867,756],[1014,818],[784,812],
-  [759,800],null,[925,778],[812,805],[1401,782],null,[1126,844],[747,772],[925,811]];
+  [759,800],null,[925,778],[812,805],[1078,785],null,[1126,844],[747,772],[925,811]];
 const quietMarks=[[680,788],[1004,772],[789,792],[998,776],null,[695,822],[1154,785],[775,800],[947,779],[818,789]];
 function farewell(story,age,seconds=2.78){
   const draw=farewells.get(story),span=min(3.35,.93*seconds);
@@ -51,7 +51,7 @@ function chooseWalk(a,b,from,to,edition,landing){
   const n=from+1;
   if(landing)return 'salute';
   // Carry the mood out of a scene. Let the quiet endings breathe.
-  if([5,11,22,26,35,39,75].includes(n))return 'stroll';
+  if([5,11,22,26,35,39,75,95,100].includes(n))return 'stroll';
   if(n===16)return tracks&&span>280?'tracks':'stroll';
   if([4,27,38].includes(n))return 'dance';
   if([1,10].includes(n)&&tracks)return 'tracks';
@@ -239,10 +239,11 @@ function passingBreeze(p,q,autumn){
   }
 }
 
-let diveWalk,diveMask,dryingBucket,windfall,rollAway;
+let diveWalk,diveMask,dryingBucket,windfall,rollAway,growingShoot;
 function travelBetweenScenes(route){
   const {style,age,story}=route;
   const {p,k,q,hold,hand,water}=walkCast(route);
+  if(route.origin===112)growingShoot(route,q);
   if(story===17)rollAway(q);
   if(story===15){knotCarp(k,q)}
   if(story===47&&env.destination===47)dryingBucket(q);
@@ -347,7 +348,7 @@ function travelBetweenScenes(route){
   o.wag=[0,1,2].map(i=>.16*p.walk*sin(p.step*1.52-i*.79)-.11*pivot*i);
   if(style==='stroll'&&q>.31&&q<.56&&p.walk>.28&&story%4===0)o.mood='hush';
   // Never wake the sleeper just to set up the next scene.
-  const leave=story>=76&&story<=85||route.origin===109&&env.destination===85,enter=env.destination===109&&story>=76&&story<=85||env.destination>=76&&env.destination<=85||[87,89].includes(env.destination);
+  const leave=story>=76&&story<=85||route.origin===119&&env.destination===85,enter=env.destination===119&&story>=76&&story<=85||env.destination>=76&&env.destination<=85||[87,89].includes(env.destination);
   let pts;
   if(leave&&enter){
     pts=napKohaku(islandX(620),islandY(780),{roll:.053*sin(PI*q),mood:'sleep'})
@@ -355,6 +356,7 @@ function travelBetweenScenes(route){
     const rise=leave?smooth(q/.28):smooth((1-q)/.28);
     pts=napKohaku(p.x,p.y,{...o,s:p.s,rise,mood:rise<.4?'sleep':rise<.83?'hush':'happy'})
   }else pts=girl(o,p.x,p.y,p.s);
+  if(story===96)picnicCream('girl',pts.head,p.s,q);
   if(env.diveMask)diveMask(pts,env.diveMask);
   // Keep the leaves in front of her sandals until the breeze lifts them.
   if(story===23)farewell(story,age,route.seconds);
@@ -459,7 +461,10 @@ function travelBetweenScenes(route){
     h.lift=grip;
     walkLeaf([k.x+53+164*release,k.y-101-168*release],-.48+.12*sin(5*age)+1.2*release,.79*grip)
   }
+  if(story===93&&q<.44){h.lift=1-smooth((q-.23)/.21);h.grip={amount:h.lift,x:51,y:-77}}
   if(k.s>.001)crab(h,k.x,k.y,k.s);
+  if(story===96)picnicCream('crab',[k.x,k.y-76*k.s],k.s,q);
+  if(story===93||story===95)invitationCarry(story,q,k,h,age);
   if(env.crownFlight){
     const flight=sin(PI*crown),x=lerp(islandX(1307),k.x,crown);
     const y=lerp(islandY(676),k.y-(76+2*sin(3.8*u))*k.s,crown)-flight*95/actorSize;

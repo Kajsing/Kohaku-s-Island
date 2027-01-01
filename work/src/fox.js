@@ -62,10 +62,11 @@
     draw(c,'M-25 20 Q-12 15-7 6 L-8 13 L3-3 L3 28Z','#72598066');
     begin(c,dx*.83,dy*.76);
     const cap='M-163-107 L-65-107 L-75-31 Q-79-20-64-12 L-79-15 Q-77-7-68 1 Q-78 .4-87-7 Q-86 2-81 10 Q-94 6-100-2 Q-101 3-99 11 Q-120 4-124-8 L-124 0 L-159-5Z';
-    draw(c,cap,grad(c,-112,-75,-112,10,'#ffc471','#ff5e3d','#ea3040','#ac2b54'));
+    draw(c,cap,r.seaFriend?grad(c,-112,-75,-112,10,'#ffd3ff','#e57ceb','#a541cc','#56207d'):
+      grad(c,-112,-75,-112,10,'#ffc471','#ff5e3d','#ea3040','#ac2b54'));
     c.save();c.clip(path(cap));
-    draw(c,'M-136-44 Q-124-26-96-25 L-98-28 L-67-19 Q-109-16-136-44Z','#ff8960');
-    draw(c,'M-124-87 Q-129-40-95-33 L-99-37 Q-77-31-64-30 L-57-100Z','#ffda96');
+    draw(c,'M-136-44 Q-124-26-96-25 L-98-28 L-67-19 Q-109-16-136-44Z',r.seaFriend?'#e495f2':'#ff8960');
+    draw(c,'M-124-87 Q-129-40-95-33 L-99-37 Q-77-31-64-30 L-57-100Z',r.seaFriend?'#ffc6ff':'#ffda96');
     draw(c,'M-147-33 Q-126-15-107-15 L-113-20 Q-96-9-67-16 L-60 19 L-147 24Z','#85215d5e');
     draw(c,'M-128-47 Q-129-37-120-32',null,'#ffe5bf',1.8);
     oval(c,-117,-29.4,1.3,1.3,'#fff5ce');
@@ -86,10 +87,11 @@
     const base=isHind?-42:33;
     const x=base+(far?11:-8)*(1-.7*pace);
     const y=-54+bob;
-    const px=x+dx+(isHind?-3:3);
-    const py=-8-13*lift-(far?3:0);
+    const liftPaw=!far&&!isHind?r.wave:0;
+    const px=x+dx+(isHind?-3:3)+(isHind?-23:37)*r.bound+liftPaw*(21+6*sin(11*r.t));
+    const py=-8-13*lift-13*r.bound-(far?3:0)-liftPaw*(29+9*cos(11*r.t));
     const bend=dx*.41+lift*6;
-    const knee=x+bend+(isHind?13:-7);
+    const knee=x+bend+(isHind?13:-7)+(isHind?-14:22)*r.bound;
     const ky=y+(isHind?16:21)-lift*4;
     const hock=x+dx*.76-12-lift*4;
     const hy=py-15-lift*2;
@@ -204,7 +206,7 @@
     draw(c,ear,grad(c,-25,-35,-5,-4,cream,'#f0dce5','#c6aed3'));
     c.save();c.clip(path(ear));
     draw(c,'M-32-24 L-26-30 L-22-37 L-19-32 L-13-38 L-14-31 Q-3-37 12-20 L-2-66 L-30-68Z',
-      grad(c,-20,-55,-10,-32,'#311c36','#582d44','#92505d'));
+      r.seaFriend?grad(c,-20,-55,-10,-32,'#3f176c','#942eab','#ffa3ef'):grad(c,-20,-55,-10,-32,'#311c36','#582d44','#92505d'));
     draw(c,'M-26-35 Q-23-52-21-55 Q-13-53-5-43 Q-19-53-19-49Z','#c27d73');
     draw(c,'M-16 7 Q-26-20-17-44 Q-4-35 9-5 L-7 4Z',
       grad(c,-17,-43,-4,-8,'#9e3252','#e7646b','#ffb18e'),'#7d3854',1.4);
@@ -365,13 +367,13 @@
     const pace=sleep?0:clamp(o.walk??0,0,1);
     const step=o.step??t*8;
     const breath=sin(t*(sleep?1.86:2.68));
-    const bob=(1-pace)*breath*1.35+3.75*pace*cos(step*2);
+    const bow=clamp(o.crouch||0,0,1),bob=(1-pace)*breath*1.35+3.75*pace*cos(step*2)+11*bow;
     const nod=(sleep ? .017 : .033)*sin(t*2.08-.3);
     const angle=(o.tilt??0)+nod+(sleep ? -.08 : .04*pace*sin(2*step));
     const rouse=o.rouse||0;
     const hx=sleep ? 32+14*rouse : 46+pace*6+.85*sin(1.43*t);
     const hy=sleep ? -52+breath*1.17-42*rouse : -101+bob*.83+pace*5;
-    return {t,mood,sleep,pace,step,breath,bob,hx,hy,angle,rouse};
+    return {t,mood,sleep,pace,step,breath,bob,hx,hy:hy+12*bow,angle,rouse,bound:o.bound||0,seaFriend:o.seaFriend,wave:o.wave||0};
   }
   function drawFox(ctx,x,y,s,t,o={}) {
     const r=rig(t,o), dir=o.dir<0?-1:1;

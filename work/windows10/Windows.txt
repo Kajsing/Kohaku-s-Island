@@ -1,0 +1,83 @@
+KOHAKU’S ISLAND 1.0   ·   THE FOURTH CUP
+Screensaver for Windows x64
+
+
+Try the screensaver
+
+1. Extract the entire ZIP file. Keep Kohakus-Island.scr,
+   Kohakus-Island.html and both DLL files in the same folder.
+2. Double-click Kohakus-Island.scr. Each display plays Island Life
+   in silence. The stories play in a different order on each display.
+3. Move the mouse, click or press any key to stop.
+
+Kohakus-Island.scr is an unsigned Windows program. You can run it
+without choosing “Install”. Running it leaves your default screensaver,
+lock screen and startup settings alone.
+
+You’ll need Windows x64, .NET Framework 4.8 and the Microsoft Edge
+WebView2 Runtime. The screensaver won’t install them for you.
+
+Make it your own
+
+Right-click Kohakus-Island.scr and choose “Configure”. You can also
+open PowerShell in the extracted folder and run this command.
+
+    .\Kohakus-Island.scr /c
+
+Try a season, character size, lighting or a different balance between
+stories and quiet moments. Energy saver uses a smaller canvas at
+20 frames per second. The preview uses a temporary island. “Use
+defaults” restores the initial choices in this window. Choose “Save”
+to keep them for the next run or “Cancel” to leave them unchanged.
+
+The screensaver stores these five choices in one local file.
+
+    %LOCALAPPDATA%\Raeveoen\settings-10.txt
+
+For the interactive version, open Kohakus-Island.html in Edge or
+Chrome. Press N to start The Fourth Cup at story 91, S to open
+settings and M for sound. See START HERE.txt for more shortcuts.
+
+
+Where are my memories?
+
+The screensaver and browser each have their own island. In full
+screen, the screensaver saves your memories in your Windows profile.
+
+    %LOCALAPPDATA%\Raeveoen\oens-minder-10.txt
+
+The file holds 23 numbers that track the island’s age, weather,
+playback time, stories you’ve finished, things you’ve found,
+three albums, five little traditions, the picnic and your last visit.
+If the screensaver can’t find a valid 1.0 file, it looks for an island
+from 0.9 (English or Danish), then 0.8, 0.7, 0.6 and finally 0.5.
+It preserves the age of your island and leaves older files untouched.
+Watch for a welcome after three days away and special greetings when
+your island turns 3, 7, 30 and 100 days old.
+
+All displays start with the same memories. Then each island goes
+its own way. The screensaver combines finds and memories from
+every display for your next visit. It keeps the longest playback
+time so the clock runs at the same speed however many displays
+you use. You may lose the last few seconds when you stop. The
+small Windows preview never reads or saves your memories.
+
+When you finish any story from 76 to 90, Kani moves into his
+coconut. A day later he has a furnished living room. Curtains,
+a mailbox and a lantern follow. It takes five days in all.
+
+A day after you finish your first story at the reef, there’s an
+extra seat by Sumi’s cave. After three days there’s room for all
+three friends. Time passes even when the screensaver is off.
+
+If you set the clock back, a memory may be dated more than a day
+in the future. The next time you visit, the screensaver sets that
+date to the current time. You keep your finds and playback time.
+
+WebView2 uses a private window on each display. It may leave
+working files in %LOCALAPPDATA%\Raeveoen\WebView2.
+
+Both DLL files come from Microsoft. See WebView2-LICENSE.txt and
+WebView2-NOTICE.txt for the license and third-party notices.
+The source folder contains the Windows code and build instructions
+in BUILD.md.

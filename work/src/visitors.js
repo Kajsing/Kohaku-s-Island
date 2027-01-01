@@ -30,7 +30,7 @@ function passingCompany(route,q,o,h,p,k){
  const src=a||{...b,x:lerp(b.x,960,.16),y:shore},dst=b||{...a,x:lerp(a.x,960,.16),y:shore};
  const r=clamp(route.age/route.seconds),f=smooth((r-.01)/.97);
  const x=islandX(lerp(src.x,dst.x,f));
- const lane=(a&&b?51:12)*sin(PI*f);
+ const lane=(a&&b?51:12)*sin(PI*f)+(route.story===87&&a&&b?75*smooth(r/.24)*smooth((1-r)/.47):0);
  let y=islandY(lerp(src.y,dst.y,f)+lane);
  const dist=hypot(dst.x-src.x,dst.y-src.y);
  const cycle=f*max(2,Math.round(dist/116))*PI,s=lerp(src.s,dst.s,f);
@@ -57,6 +57,7 @@ function passingCompany(route,q,o,h,p,k){
  const visitor=sumi(x,y-bounce+(1-dive)*211*s,{walk:g,wave:friend?g:0,tilt:.14*g*sin(2*cycle),
    mood:!friend&&r<.4?'shy':g>.4?'happy':'neutral',squash:.23*g*cos(cycle*2),
    lookX:clamp((k.x-x)/182+.5)*2-1,lookY:-.36*g},s);
+ if(route.story===96&&a)picnicCream('sumi',visitor.top,s,q);
  if(route.story===50&&a&&walkStar){
    const keep=1-smooth((r-.54)/.35);
    if(keep>.001)walkStar(visitor.top[0]+52,visitor.top[1]+17-41*(1-keep),-.28+.13*sin(4*(25+route.age)),.61*keep,true)
@@ -85,7 +86,7 @@ function passingCompany(route,q,o,h,p,k){
 function quietCoast(index){
  const w=env.world;
  const sky=smooth(((env.night||0)-.5)/.43)*(1-(env.squall||0));
- if(sky>.001&&w.afterDark&&(w.invited||!(index>=75&&index<90||index>=105))){
+ if(sky>.001&&w.afterDark&&(w.invited||!(index>=75&&index<100||index>=115))){
    worldSpace();
    const later=index===26&&!env.trip&&!w.invited&&w.afterDark==='cometFox'?gate(.21,23,5.36):0;
    const r=w.afterPhase*(1-later),alpha=sky*smooth(r/.15)*smooth((1-r)/.15);
@@ -145,22 +146,24 @@ function quietCoast(index){
    }
    end()
  }
- if(env.trip||index>=39&&index<90||index>=105||!w.bond||actorSize>.68)return;
+ if(env.trip||index>=39&&index<100||index>=115||!w.bond||actorSize>.68)return;
  // Sparse independent appearances leave the focus of older scenes alone.
- const list=[0,3,6,8,10,12,17,22,25,26,28,30,34,36,38,90,91,93,95];
+ const list=[0,3,6,8,10,12,17,22,25,26,28,30,34,36,38,100,101,103,105];
  if(!list.includes(index))return;
  const mark=floor((w.sec-t+(w.seed||0)+.02)/22);
- if((index+mark)%[13,6,4,3][w.bond]!==0)return;
+ if(((index>=100?index-10:index)+mark)%[13,6,4,3][w.bond]!==0)return;
  if(index===17&&w.bond>1){env.sumiOnFort=true;return}
  if(w.event||w.afterDark&&sky>.2)return;
- const durationAtStart=duration,vis=gate(index===0?8.21:1.7,min(durationAtStart-.28,index===36?17.42:16),1.92);
+ const durationAtStart=duration,vis=gate(index===0?8.21:1.7,min(durationAtStart-.28,index===36?17.42:index===34?23.67:16),1.92);
  if(vis<.002)return;
- const east=![3,8,10,25,26,30,36,91,93].includes(index);
- const left=east?index===0?1576:1444:index===36?669:index===91?425+224*(floor(mark/3)%2):382;
+ const east=![3,8,10,25,26,30,36,101,103].includes(index);
+ const left=east?index===0?1576:1444:index===36?669:index===101?627+88*(floor(mark/3)%2):382;
  const offset=w.bond===1?0:w.bond===2?56:176;
  const along=(east?-1:1)*offset*(index===0?gate(3,16.01,2.13):gate(3,13.7,3.1));
- const hideout=index===90&&w.home>0;
- const x=islandX((hideout?1103+29*gate(4.71,12.41,2.63):left+along)+sin(u*1.7)*3),base=islandY((env.panorama?627:633)+sin(u*2.15)*4);
+ const hideout=index===100&&w.home>0;
+ const x=islandX((index===34?lerp(1367,691,ease(13.36,18.79)):hideout?1103+29*gate(4.71,12.41,2.63):left+along*(index===101?.42:1)-(index===105?172:index===8?-129:index===103?-124:0))+sin(u*1.7)*3),swell=index===101?gate(5.41,11.31,1.52):0;
+ const base=islandY((env.panorama?627:633)+sin(u*2.15)*4-13*swell);
+ if(swell)seaLace(x,base-10/actorSize,118,swell,45);
  const size=.78,happy=gate(6,10.7,.77);
  env.sumiVisit=w.bond>1?happy:0;
  save(x,base);
@@ -168,7 +171,7 @@ function quietCoast(index){
  c.beginPath();c.rect(-220,-330,440,334);c.clip();
  const level=w.bond===1?109:153;
  const y=166*size-level*size*vis+7*sin(4*u);
- const activity=index===95||index===91?6:w.reef&&w.bond>1?(floor(mark/3)+index)%7:6;
+ const activity=index===105||index===101?6:w.reef&&w.bond>1?(floor(mark/3)+index)%7:6;
  const pose={noTrack:true,wave:w.bond>1?happy:0,lookX:east?-1:1,mood:w.bond===1?'shy':happy>.4?'happy':'neutral'};
  const time=gate(4,min(13.45,duration-.3),1.48);
  const sway=sin(3*t);
@@ -218,20 +221,38 @@ function quietCoast(index){
    pose.lookX=px/110;pose.reachR=[99,y-44-44*f];
    detail=()=>prop('fish',px,py,.57*time,-.32+g*1.58)
  }
- if(index===95&&w.bond>1){
+ if(index===105&&w.bond>1){
    const bow=gate(8.43,10.38,.79);
    sink=17*bow;pose.squash=.47*bow;pose.tilt=-.45*bow;pose.wave=1-bow;
    if(bow>.53)pose.mood='sleep'
  }
- if(index===91&&w.bond>1){
+ if(index===103&&w.bond>1){
+   const f=gate(5.71,11.02,.92);
+   pose.reachR=[94+107*f,y-61-(143+45*sin(5*t))*f];
+   sink-=52*f;pose.moonRim=.81*f
+ }
+ if(index===101&&w.bond>1){
    const f=gate(6.89,10.49,.6),copy=sin(4.1*(t-.62));
+   sink-=9*swell;pose.moonRim=.83*f;
    pose.wave=0;pose.reachL=[-90-34*f,y-64-(109+42*copy)*f];pose.reachR=[90+34*f,y-64-(109-42*copy)*f];
  }
  if(index===36){
    const f=gate(4.5,9.78,.85)+gate(12.51,15.92,.76);
    pose.reachL=[-92,y-70-149*f+22*sin(u*6)*f];pose.reachR=[101,y-68-114*f-26*sin(u*6)*f]
  }
+ if(index===34&&t>13.48){
+   pose.wave=gate(16.63,23.28,.78);pose.lookY=-.98;
+   pose.lookX=t<20?1:-1;pose.mood='happy';
+   sink-=76*arch(18.03,19.4)
+ }
+ if(index===8&&w.bond>1){
+   sink-=96*arch(12.41,13.24);
+   env.sumiMelon=[x,base+y+sink-52];
+   pose.lookX=.96;pose.lookY=-.91*gate(11.02,12.93,.56);
+   if(win(12.63,14.26)){pose.mood='laugh';pose.wave=1}
+ }
  if(index===0&&w.bond>1){
+   sink-=113*arch(12.56,13.41);
    env.sumiLunch=[x,base+y+sink-52];
    pose.lookX=-.91;pose.lookY=1-1.96*gate(11.53,13.3,.57);
    if(win(12.81,14.31)){pose.mood='laugh';pose.wave=1}
@@ -262,16 +283,19 @@ moment('Mind That Tail!',15,()=>{
  const gait=gate(.42,4.98,1.16)+gate(8.97,10.26,.45)+gate(11.62,14.88,.75);
  const slide=gate(4.5,8,1.54),tug=gate(7.68,8.67,.35);
  const x=X-left*(481-112*nearCamera()),watch=gate(10.03,11.86,.43);
+ const distance=481-112*nearCamera(),stride=distance/(5*S);
+ // A print starts to darken when the heel takes weight. Once the foot
+ // lifts the print stays at the same coordinate, even after the turn.
  for(let i=0;i<5;i++){
-   const appear=gate(1.37+i*.87,12.16+i*.43,1.01);
+   const appear=smooth(((t>4.9?1:left)*5-i-.08)/.37)*(1-ease(11.15+i*.43,12.16+i*.43));
    if(appear>.01){
-     save(X-(.08+i*.206)*(481-112*nearCamera()),Y+8+12*(i%2),-.23+.29*(i%2),appear);
+     save(X-(i+.5)*distance/5-S*(i%2?-6:6),Y+3+5*(i%2),-.18+.24*(i%2),appear);
      e(0,0,42,15,'#843e49b9','#ffe7b3',5);
      for(const side of [-1,1])line('M-13 '+side*4+'h22','#5c3044',2.4);end()
    }
  }
  const turn=arch(8.27,9.39),notice=gate(7.56,9.58,.53);
- girl({dir:win(.75,8.83)?-1:1,front:turn,pivot:turn,tailAngle:.23*notice,sway:-22*turn,lookX:-notice,walk:gait,step:left*13,watchStep:watch,lean:.53*trip+.22*land+.22*watch,tilt:.19*trip+.17*watch,
+ girl({dir:win(.75,8.83)?-1:1,front:turn,pivot:turn,tailAngle:.23*notice,sway:-22*turn,lookX:-notice,walk:gait,step:left*5*PI,lockFeet:gate(.78,5.25,.78),stride,watchStep:watch,lean:.53*trip+.22*land+.22*watch,tilt:.19*trip+.17*watch,
    lookY:gate(3.8,9)+gate(9.33,12.69,.69),bend:38*land+14*watch,jump:87*trip+41*arch(8.36,8.82),tailTurn:1-.63*slide-.41*turn,
    lead:mixArm('hang','reach',slide+watch),near:mixArm('hip','out',trip+watch),
    rustle:-1.57*slide+1.6*arch(8.11,8.85),mood:pick([0,'happy'],[4.46,'curious'],[5.4,'surprised'],[7.3,'curious'],[8.14,'wink'],[9,'wink'],[9.89,'surprised'],[11.23,'happy'])},x,Y);
@@ -305,10 +329,10 @@ moment('A Nose for Weather',16,()=>{
    for(let i=0;i<4;i++){const q=clamp((t-3.1-i*2.1)/1.18);save(a.head[0]+84+34*q,a.head[1]-41+132*q*q,0,sin(q*PI));
      path('M0 -31Q-30 15 0 14Q27 11 0 -31','#5be5fc','#fff8d8',3);end()}
  }
- const snug=gate(6.27,15,2.31);
- crab({mood:gust>.4?'surprised':win(10.98,12.41)?'sleep':'happy',
+ const snug=gate(6.27,15,2.31),peek=gate(8.81,12.73,.92);
+ crab({mood:gust>.4?'surprised':win(11.52,12.41)?'sleep':'happy',lids:gate(10.71,12.93,.79),
    walk:arch(6.27,8.58)+arch(12.69,15),wave:aw*(1-gate(10.63,12.67,.35)),lift:gust,dance:blow?gust:0},
-   C-234*snug,H+68*snug-38*tuck);
+   C-234*snug,H+68*snug-38*tuck-32*peek);
  if(tuck>.003){
    if(env.world?.event==='aurora')glow(C-230,H-79,222,'#34f7ea',.62*tuck);
    save(X-77,Y-102-24*tuck,0,tuck,tuck);

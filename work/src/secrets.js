@@ -1,6 +1,6 @@
 // Optional small interactions in the browser viewer. Coordinates are kept
 // in the painting space, not in CSS pixels. The Windows host never wires them.
-globalThis.touchIsland=(context,kind,x,y,age,time,wide,nonce,unit=.30)=>{
+globalThis.touchIsland=(context,kind,x,y,age,time,wide,nonce,unit=.30,season='spring')=>{
   c=context;t=age;u=time;
   const scale=(wide?.565625:1)*unit;
   save(x,y,0,scale);
@@ -15,8 +15,22 @@ globalThis.touchIsland=(context,kind,x,y,age,time,wide,nonce,unit=.30)=>{
       if(alpha<.01)continue;
       save(dx,dy,13*d+i*.1,(1.8-.72*b)*alpha);
       const v=.24+.76*abs(cos(16*d+i));
-      c.scale(1,v);
-      path('M-9 0Q-5 -9 7 -6L5 -2L10 -1Q6 9 -9 0',i%3?'#ffc9df':'#ff829b','#ffeff0',1.18);end()
+      c.scale(1,season==='winter'?.77+.23*v:v);
+      if(season==='winter'){
+        if(i%3===0){
+          for(let petal=0;petal<3;petal++){
+            line('M-10 0H10 M-5 -3L-8 0L-5 3M5 -3L8 0L5 3','#f4ffff',2.2);
+            c.rotate(PI/3)
+          }
+        }else dot(0,0,i%2?4:6,'#fff','#b7edff',1.2)
+      }else if(season==='summer'){
+        path('M-12 0Q0 -13 14 0Q0 11 -12 0',i%3?'#97da5b':'#4dba70','#e9ffac',1.18);
+        line('M-14 1L6 0','#578e3f',1.42)
+      }else if(season==='autumn'){
+        path('M-7 0L-9 -8L-2 -6L0 -12L7 -5L14 0L6 5L0 12L-1 6L-10 9Z',i%3?'#ffb537':'#ed4e29','#fff0ad',1.23);
+        line('M-13 0H9','#bc461e',1.46)
+      }else path('M-9 0Q-5 -9 7 -6L5 -2L10 -1Q6 9 -9 0',i%3?'#ffc9df':'#ff829b','#ffeff0',1.18);
+      end()
     }
     burst(0,0,t,71)
   }else if(kind==='sea'){

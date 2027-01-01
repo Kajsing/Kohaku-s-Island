@@ -17,7 +17,7 @@ function positions(w,id,trip,unit,age=0){
   if(w.shell>=0&&![37,40,41].includes(n)){
     // Both repeat visits can pick the listening pose. Keep its landing spot
     // still while she kneels, then let the hermit resume his own clock.
-    const visit=n-108;
+    const visit=n-118;
     const listen=(visit===0||visit===1)&&(w.rituals&(4<<visit))&&
       (Math.floor(((w.sec??0)-age+.1)/19)+max(0,w.nestDays||0)+1+4*visit)%10===8;
     const settle=listen?pulse(age,10.38,1.52):0;
@@ -28,21 +28,23 @@ function positions(w,id,trip,unit,age=0){
       x+=(start.x-x)*still;y+=(start.y-y)*still;
       peek+=(start.peek-peek)*still
     }
-    const photo=n===108&&Math.floor(((w.sec??0)-age+.1)/19+Math.max(0,w.nestDays||0)+1)%10===7?pulse(age-9.83,6.17,.77):0;
+    const photo=n===118&&Math.floor(((w.sec??0)-age+.1)/19+Math.max(0,w.nestDays||0)+1)%10===7?pulse(age-9.83,6.17,.77):0;
     const shelter=n===10?pulse(age-6,11.06,1.64):photo;
     const hide=((1-smooth(w.shell/2.5))*.15+smooth(w.shell/25)*smooth((w.tide-.69)/.29))*(1-max(shelter,settle));
-    const dip=n===108&&(w.rituals&4)&&Math.floor(((w.sec??0)-age+.1)/19+Math.max(0,w.nestDays||0)+1)%10===9?Math.max(pulse(age,19,1.8),smooth((hide-.66)/.18)):0;
-    const swim=smooth(hide/.83)*dip,under=smooth((hide-.54)/.29)*dip;
-    x+=94*swim;y+=84*swim-4*Math.abs(sin(29*swim));
+    // Submerge at high tide. Story handoffs and a listening hand keep it on shore.
+    const water=smooth(w.shell/25)*smooth((w.tide-.69)/.29)*(1-max(shelter,settle));
     const q=trip?smooth(trip.age/trip.seconds):0;
     const arriving=n===36?.39*smooth((age-16.5)/7.5):trip?.story===36?.39*(1-q):0;
     const towards=arriving+(trip&&id===36?q:0);
     const home=trip?.story===37?1-q:0;
+    const free=1-smooth(max(home,towards)/.19);
+    const swim=smooth(water/.83)*free,under=smooth((water-.54)/.29)*free;
+    x+=94*swim;y+=84*swim-4*Math.abs(sin(29*swim));
     const target=1302-unit*(260+53*smooth((unit-.45)/.55)),step=sin(PI*towards);
     x+=(target-x)*towards+(663+254*unit-x)*home;
     y+=(832-y)*towards-5*step*Math.abs(sin(53*towards));
     const trail=trip?.story===36||n===36?towards:0;
-    if(hide<.99||home||towards||listen)props.push({kind:'shell',x,y,trail,under,swim,opacity:1-hide*(1-Math.max(home,towards,dip)),s:span,peek:max(peek,shelter,step,swim),...(listen?{settle,lift}:{}),rx:104,ry:118})
+    if(hide<.99||home||towards||listen)props.push({kind:'shell',x,y,trail,under,swim,opacity:1-(hide-water)*free,s:span,peek:max(peek,shelter,step,swim),...(listen?{settle,lift}:{}),rx:104,ry:118})
   }
   if(w.boat>=0&&![40,42,43,46,60].includes(n)){
     const water=smooth((w.tide-.17)/.7);

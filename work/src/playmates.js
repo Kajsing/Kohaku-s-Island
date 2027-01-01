@@ -21,7 +21,7 @@ function scuff(x,y,start,scale=1){
 function palmBook(p,size,page,lower,kick){
   if(size<.005)return;
   const [x,y]=point(p.lead,p.near,.5);
-  save(x,y,-.066+.12*lower-.32*kick,size*S);
+  save(x,y,-.066+.12*lower-.46*kick,size*S);
   for(const d of [-1,1]){
     save(0,0,0,d,1);
     path('M0 -43Q24 -60 81 -62L86 39Q23 40 0 52Z','#fff2c7',ink,4);
@@ -43,7 +43,7 @@ function palmBook(p,size,page,lower,kick){
     path('M0 -30Q-6 '+(-47-59*h)+' '+dx+' '+(-62-52*h)+'L'+dx+' -50Q9 -41 0 -29Z',cream,'#975537',2.4)
   }
   if(size>.89)for(const [a,b] of [p.lead,p.near]){
-    const theta=.066-.12*lower+.32*kick;
+    const theta=.066-.12*lower+.46*kick;
     const xx=((a-x)*cos(theta)-(b-y)*sin(theta))/S,yy=((a-x)*sin(theta)+(b-y)*cos(theta))/S;
     e(xx,yy,12,16,'#ffdcba',ink,2.4);line('M'+(xx-8)+' '+yy+'h14','#e09079',2.2)
   }
@@ -71,16 +71,22 @@ extra(51,'Just One More',24,()=>{
   // Invert the rolling curve at the outer corner of the cover. The same
   // impact must drive the nut, the wrist and the paper at every zoom.
   const touch=21.18-6.53*pow(clamp((202*S+50)/(x-291-gx+50)),1/2.54);
-  const kick=1.53*arch(touch,touch+.52)-.49*arch(touch+.52,touch+1.01);
+  const kick=1.65*arch(touch,touch+.65)-.43*arch(touch+.65,touch+1.14);
   const page=phase(4.43,5.51)+phase(9.26,10.05)+phase(13.07,13.89)+phase(20.64,21.46);
   const p=girl({rest:sit,tilt:.28*read-.31*lower+.18*nod-.12*kick,lean:.064*read-.16*arch(15.04,15.78)+.13*nod-.074*kick,
-    lookY:.91-.61*lower,lookX:lerp(.26+.43*sin(3*t),.98,lower),listen:arch(14.98,16.18)+arch(17.02,17.71),
+    lookY:.91-.61*lower,lookX:lerp(.26+.43*sin(3*t),.98,lower),listen:arch(14.98,16.18)+1.2*arch(touch-.48,touch-.03)-1.51*arch(touch-.03,touch+.51),
+    earLead:2*arch(touch,touch+.63),bend:-23*arch(touch,touch+.74),
     mood:pick([0,'happy'],[2,'neutral'],[6.15,'happy'],[10,'neutral'],[15.15,'surprised'],
       [16.03,'curious'],[18.84,together(51)?'wink':'smug'],[19.42,'laugh'],[20.55,'happy']),
     lead:mixArm('hang',[.23+.32*kick,1.87-.39*lower+.39*kick,1.5,'loose'],read),
     near:mixArm('hip',[-.72+.29*kick,1.24-.38*lower+.29*kick,1.48,'loose'],read),rustle:.64*nod},gx,gy);
   palmBook(p,read,fract(page),lower,kick);
-  if(win(touch,touch+.5))star(p.lead[0]+34,p.lead[1]-31,26*arch(touch,touch+.48),gold);shock(p.head[0]+82,p.head[1]-59,15.09,1,1.13);
+  if(win(touch,touch+.5)){
+    const flash=arch(touch,touch+.48);
+    glow(gx+203*S,y-4,78,'#ffc038',.61*flash);
+    star(gx+203*S,y-4,53*flash,cream,.36);
+  }
+  shock(p.head[0]+82,p.head[1]-59,15.09,1,1.13);
   // One short lob, a reach over Sumi's head and a much more ambitious throw.
   const kx=x+key([0,-109],[.57,-109],[1.61,-211],[2.43,-211],[3.38,-124],[4.32,-124],
     [5.74,-225],[6.58,-225],[7.34,-348],[8.46,-348],[9.81,-174],[10.61,-174],[11.27,-138],[13.2,-138],[14.23,-234],
@@ -206,7 +212,7 @@ extra(52,'Who’s the Tallest?',24,()=>{
     [16.08,277],[16.65,238],[17.31,279],[19.85,279],[20.33,218]);
   const ky=y+51*gate(4.81,8.07,.59)-lift*(ease(8.14,9.24)-ease(20.33,21.19))
     -130*hop(8.14,9.24)-155*hop(20.33,21.19);
-  const effort=arch(9.2,9.88)+arch(16.08,17.29),reach=gate(7.73,20.35,.62);
+  const effort=arch(9.2,9.88)+arch(16.08,17.29),reach=gate(7.73,20.99,.62);
   const platform=point([sx+95,sy-62],[x-143,y-lift-1],reach);
   const measure=gate(3.21,4.94,.44);
   const sWalk=gate(4.9,6.1)+gate(7.19,8.64)+gate(20.2,21.18);
@@ -358,7 +364,7 @@ function squirt(start,from,to,seconds,length,h,r){
     return
   }
   const path=piece(back,front);
-  line(path,'#0b638f',r*wide*1.28);line(path,'#d7ffff',r*wide*1.1);line(path,'#32cffa',r*wide*.82);
+  line(path,'#094675',r*wide*1.92);line(path,'#ffffff',r*wide*1.46);line(path,'#26c8fd',r*wide*.87);
   line(path,'#8effff',r*wide*.42);
   for(let i=0;i<15;i++){
     const d=(i+1)/16,f=lerp(back,front,d);
@@ -368,7 +374,7 @@ function squirt(start,from,to,seconds,length,h,r){
     if(i%3===0)line(piece(f,lerp(f,front,.09)),'#fff',3.3*q)
   }
   const [x,y]=tip(front);
-  dot(x,y,r*.76*wide,'#5ce8ff','#0d739d',2.8*wide);dot(x-r*.18,y-r*.27,r*.23*wide,'#efffff')
+  dot(x,y,r*.89*wide,'#5ce8ff','#094675',6.9*wide);dot(x-r*.18,y-r*.27,r*.23*wide,'#efffff')
 }
 function wet(x,y,start,size){
   for(let i=0;i<17;i++){

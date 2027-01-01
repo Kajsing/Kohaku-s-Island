@@ -5,19 +5,19 @@
 const {sin,cos,min,max,PI,pow,abs}=Math,turn=PI*2;
 const sat=x=>max(0,min(1,x)),soft=x=>(x=sat(x),x*x*(3-2*x));
 const seed=i=>{const x=sin(i*987.173+67.21)*6197.269;return x-Math.floor(x)};
-const is=i=>i>=60&&i<=74||i>=100&&i<=104;
+const is=i=>i>=60&&i<=74||i>=110&&i<=114;
 function extent(i,age,o){
  const opened=v=>is(v)&&v!==74;
  if(o.trip){
    const from=opened(o.source),to=is(i)&&i!==60;
    const progress=o.trip.age/max(.02,o.trip.seconds);
-   const f=o.source===74&&i>=100?0:o.source===74?soft((progress-.58)/.42):soft(progress);
+   const f=o.source===74&&i>=110?0:o.source===74?soft((progress-.58)/.42):soft(progress);
    return (+from)*(1-f)+(+to)*f
  }
  if(!is(i))return 0;
  if(i===60)return soft((age-1.11)/6.03);
  if(i===74)return 1-soft((age-11.94)/8.71);
- if(o.source===74&&i>=100)return soft(age/2.39);
+ if(o.source===74&&i>=110)return soft(age/2.39);
  if(o.source!=null&&!opened(o.source))return .001+ .999*soft((age+1.57)/1.57);
  return 1
 }
@@ -274,8 +274,8 @@ function draw(g,sec,o,no,age,q){
    g.save();g.beginPath();g.rect(1050,341,844,479);g.clip();
    g.globalAlpha*=soft(appear/.59);g.translate(0,305*(1-appear));
    cached[1](g);
-   const turn=Math.floor((w.shoreDays||0)/4)%5,quiet=slot>=100&&slot<105;
-   const shelled=quiet&&(slot-100+turn)%5===3,folded=quiet&&([1,4,0,2,3][slot-100]+turn*2)%5===2;
+   const turn=Math.floor((w.shoreDays||0)/4)%5,quiet=slot>=110&&slot<115;
+   const shelled=quiet&&(slot-110+turn)%5===3,folded=quiet&&([1,4,0,2,3][slot-110]+turn*2)%5===2;
    if(((bits&4)||slot>=62&&slot<75)&&!folded){
      globalThis.strandpost.letter(g,1502,680,.16,0,1,false);
      line('M1499 655l3 -4 3 4','#ffcb76',2);

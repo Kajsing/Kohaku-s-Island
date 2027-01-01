@@ -583,6 +583,7 @@
         };
     }
     function petals(c,t,o,near) {
+        if(o.season&&o.season!=='spring')return;
         const p=blossomPalette(o);
         const n=near ? 6 : 32;
         const wind = sat(o.wind??.25);

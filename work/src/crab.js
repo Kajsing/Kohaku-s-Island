@@ -130,7 +130,7 @@ var drawCrab = (() => {
     const asleep = mood === 'sleep';
     const breath = sin(t * (asleep ? 1.9 : 2.75));
     const pulse = n => max(0, 1 - abs(n) * 8) ** 0.65;
-    const blink = asleep ? 0 : pulse(t % 4.8 - 3.23) + pulse(t % 14.4 - 8.32);
+    const blink = asleep ? 0 : max(opt.lids || 0, pulse(t % 4.8 - 3.23) + pulse(t % 14.4 - 8.32));
     const glance = 1.2 * sin(t * 3) * max(0, sin(t * 1.67)) ** 6 + (opt.glance || 0);
     c.save();
     c.translate(swing, bob);
@@ -149,6 +149,7 @@ var drawCrab = (() => {
       oval(c, 23, -32, 1.05, 0.85, '#ffc477');
       c.restore();
     }
+    globalThis.IslandSeasons?.scarf(c,'kani',t);
     c.translate(dir * 1.5, asleep ? 3 : 0);
     leaf(c, 0.075 * sin(t * 2.9) + 0.11 * walk * sin(t * 15) + 0.23 * dance * sin(t * 7) + (asleep ? 0.47 : 0));
     if(opt.back){
